@@ -47,6 +47,21 @@
     window.D1 = d1; return out;
   }
   const Q = (SET === 'dw' ? buildDW() : SET === 'ss' ? buildSS() : WEEK).sort((a, b) => a.no - b.no);
+  // 디테일원 문제 유형 3단 표기 (대상·유형·관점) — data/dtag.js
+  { const T = (window.DTAG || {})[SET === 'dw' ? 'd' : SET === 'ss' ? 's' : 'w'] || {};
+    Q.forEach(x => { x.dtag = T[x.no] || ''; const d = (window.D1 || {})[x.no]; if (d && x.dtag) d.tag = x.dtag; });
+    // 디테일 용어설명 교재 유형·쪽·정의·핵단·대제목 (data/dbook.js 1~150, data/dbook_type.js 151~250·이번주)
+    const B = window.DBOOK || {}, BT = window.DBOOK_TYPE || { d: {}, w: {} }, DW0 = window.DW || {};
+    const w2d = {}; Object.keys(DW0).forEach(k => { if (DW0[k].ref) w2d[DW0[k].ref] = +k; });
+    Q.forEach(x => {
+      const dn = SET === 'dw' ? x.no : SET === 'week' ? w2d[x.no] : null;
+      x.book = dn && B[dn] ? B[dn] : null;
+      x.btype = (x.book && x.book.type) || (SET === 'dw' ? (BT.d || {})[x.no] : SET === 'week' ? (BT.d || {})[dn] || (BT.w || {})[x.no] : '') || '';
+      x.bkind = x.btype ? x.btype.split('(')[0] : ((x.dtag || '').split('·')[1] || '');
+      const F = ((window.FREQ || {})[SET === 'dw' ? 'd' : SET === 'ss' ? 's' : 'w'] || {})[x.no]
+        || (SET === 'week' && w2d[x.no] ? ((window.FREQ || {}).d || {})[w2d[x.no]] : null);
+      x.freq = F && F.r && F.r.length ? F : null;
+    }); }
   const $ = (s, el = document) => el.querySelector(s);
   // 온라인(공유 링크) 모드: 인쇄창·확인창·로컬 PDF 링크가 막힌 환경 → 해당 기능 숨김
   const ONLINE = !!window.AMG_ONLINE;
@@ -84,7 +99,7 @@
   };
   let srs = LS.get('amg_srs', {});
   let exam = LS.get('amg_exam', {});
-  let state = { tab: LS.get('amg_tab', 'simple'), cur: LS.get('amg_cur', Q[0] ? Q[0].no : 0), cat: '전체', q: '', czLv: 1 };
+  let state = { tab: LS.get('amg_tab', 'simple'), cur: LS.get('amg_cur', Q[0] ? Q[0].no : 0), cat: '전체', typ: '전체', q: '', czLv: 1 };
   if (!Q.find(x => x.no === state.cur) && Q[0]) state.cur = Q[0].no;
 
   // shared svg defs (arrow marker)
@@ -117,12 +132,15 @@
 
   // ---------- sidebar ----------
   function renderChips() {
-    $('#catChips').innerHTML = cats.map(c => `<button class="${c === state.cat ? 'on' : ''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+    const typs = ['전체', ...(Q.some(x => x.freq) ? ['🔥기출'] : []), ...Array.from(new Set(Q.map(x => x.bkind).filter(Boolean)))];
+    $('#catChips').innerHTML = cats.map(c => `<button class="${c === state.cat ? 'on' : ''}" data-c="${esc(c)}">${esc(c)}</button>`).join('') +
+      (typs.length > 1 ? '<div class="typrow"><b>유형</b>' + typs.map(t => `<button class="${t === state.typ ? 'on' : ''}" data-typ="${esc(t)}">${esc(t)}</button>`).join('') + '</div>' : '');
   }
   function filtered() {
     const q = state.q.trim().toLowerCase();
     return Q.filter(x => (state.cat === '전체' || x.cat === state.cat) &&
-      (!q || (x.no + ' ' + x.title + ' ' + arr(x.key).join(' ')).toLowerCase().includes(q)));
+      (state.typ === '전체' || (state.typ === '🔥기출' ? !!x.freq : x.bkind === state.typ)) &&
+      (!q || (x.no + ' ' + x.title + ' ' + (x.dtag || '') + ' ' + arr(x.key).join(' ')).toLowerCase().includes(q)));
   }
   function markList() {
     const on = document.querySelector('#list .li.on'); if (on) on.classList.remove('on');
@@ -136,7 +154,7 @@
     let html = '', last = '';
     filtered().forEach(x => {
       if (x.cat !== last) { html += `<div class="grp">${esc(x.cat)}</div>`; last = x.cat; }
-      html += `<div class="li ${x.no === state.cur ? 'on' : ''}" data-no="${x.no}"><span class="n">${x.no}</span><span>${esc(x.title)}</span><span class="dot lv${lvOf(x.no)}"></span></div>`;
+      html += `<div class="li ${x.no === state.cur ? 'on' : ''}" data-no="${x.no}"><span class="n">${x.no}</span><span>${esc(x.title)}${x.freq ? ' <i class="frqd">🔥' + x.freq.r.length + '</i>' : ''}</span><span class="dot lv${lvOf(x.no)}"></span></div>`;
     });
     $('#list').innerHTML = html || '<div class="grp">검색 결과 없음</div>';
   }
@@ -158,7 +176,7 @@
   }
   function sheet(x, mode) {
     const w = x.www || {};
-    let h = `<article class="sheet"><div class="qhead"><div class="meta"><span class="tag">No.${x.no}</span><span class="tag c">${esc(x.cat)}</span><span class="tag t">${esc(x.type || '용어')}</span>${x.freq ? `<span class="tag s">${esc(x.freq)}</span>` : ''}</div>` +
+    let h = `<article class="sheet"><div class="qhead"><div class="meta"><span class="tag">No.${x.no}</span><span class="tag c">${esc(x.cat)}</span>${x.dtag ? `<span class="tag s">${esc(x.dtag)}</span>` : ''}<span class="tag t">${esc(x.type || '용어')}</span>${x.freq ? `<span class="tag s">${esc(x.freq)}</span>` : ''}</div>` +
       `<h2>${esc(x.title)}</h2><div class="keys">${arr(x.key).map(k => `<span class="key">${esc(k)}</span>`).join('')}</div></div>`;
     if (x.www) h += `<div class="www"><div class="w1"><b>WHAT · 무엇</b>${fmt(w.what || '', mode)}</div><div class="w2"><b>WHY · 왜</b>${fmt(w.why || '', mode)}</div><div class="w3"><b>HOW · 어떻게</b>${fmt(w.how || '', mode)}</div></div>`;
     h += '<div class="body">' + arr(x.secs).map((s, i) => renderSec(s, i, mode)).join('');
@@ -437,7 +455,8 @@
     const wwh = (sp && sp.wwh) || d.wwh || (x.www ? [x.www.what, x.www.why, x.www.how] : null);
     const ah = ansHeads(x);
     return '<article class="spv' + (sp ? '' : ' auto') + '">' +
-      '<div class="sphead"><span class="spno">' + x.no + '</span><h2>' + esc(x.title) + '</h2></div>' +
+      '<div class="sphead"><span class="spno">' + x.no + '</span><h2>' + esc(x.title) + '</h2>' + (x.btype ? '<span class="dtag">' + esc(x.btype) + '</span>' : x.dtag ? '<span class="dtag">' + esc(x.dtag) + '</span>' : '') + '</div>' +
+      (x.book || x.dtag || x.freq ? '<div class="spbook">' + (x.freq ? '<span class="frq">🔥 기출 ' + x.freq.r.length + '회 (' + x.freq.r.join('·') + '회)</span> ' : '') + (x.book ? '📘 ' + esc(x.book.page) + ' · ' : '') + (x.dtag ? '디테일원 ' + esc(x.dtag) : '') + '</div>' : '') +
       (arr(x.key).length ? '<div class="spkey"><b>핵심키워드</b>' + arr(x.key).map(k => '<span>' + esc(plain(k)) + '</span>').join('') + '</div>' : '') +
       '<p class="one">' + fmt(one, 'read') + '</p>' +
       (wwh ? '<div class="spwwh">' + ['What', 'Why', 'How'].map((t, i) => '<div class="w' + i + '"><b>' + t + '</b><span>' + fmt(wwh[i] || '', 'read') + '</span></div>').join('') + '</div>' : '') +
@@ -446,6 +465,9 @@
       (flow && flow.length ? '<div class="spflow">' + flow.map(f => '<span>' + fmt(f, 'read') + '</span>').join('<i>→</i>') + '</div>' : '') +
       (arr(d.items).length ? '<div class="spitems"><b>🎯 핵아이템</b>' + arr(d.items).map(k => '<span>' + fmt(k, 'read') + '</span>').join('') + '</div>' : '') +
       (sp && sp.part3 ? '<div class="sppart3"><div class="spahT">▦ PART 3 구분 — ' + esc(sp.part3.by || '') + '</div><div class="p3">' + arr(sp.part3.cols).map((c, i) => '<div class="k' + (i + 3) + '"><b>' + esc(c.h) + '</b><ul>' + arr(c.k).map(k => '<li>' + fmt(k, 'read') + '</li>').join('') + '</ul></div>').join('') + '</div></div>' : '') +
+      (x.book ? '<div class="spbk"><div class="spahT">📘 디테일 용어설명 교재</div>' + (x.book.def ? '<p class="bkdef"><b>정의</b> ' + esc(x.book.def) + '</p>' : '') +
+        (x.book.wwh && x.book.wwh.length ? '<div class="bkwwh"><b>핵단</b>' + x.book.wwh.map(w => '<span><i>' + esc(w.k) + '</i> ' + esc(w.v) + '</span>').join('') + '</div>' : '') +
+        '<ol>' + x.book.heads.map(h => '<li>' + esc(h) + '</li>').join('') + '</ol></div>' : '') +
       (ah.length ? '<div class="spah"><div class="spahT">📋 합격답안 대제목</div><ol>' + ah.map(u => '<li><b>' + esc(u.h) + '</b>' + (u.k.length ? '<span>' + u.k.map(k => fmt(k, 'read')).join(' · ') + '</span>' : '') + '</li>').join('') + '</ol></div>'
         : '<div class="spheads">' + heads.map((u, i) => '<div class="k' + (i + 3) + '"><b>' + (i + 3) + '. ' + esc(u.h) + '</b><ul>' + arr(u.k).map(k => '<li>' + fmt(k, 'read') + '</li>').join('') + '</ul></div>').join('') + '</div>') +
       (arr(d.rel).length ? '<div class="sprel"><b>🔗 연관용어</b> ' + arr(d.rel).map(r => '<span>' + esc(plain(r)) + '</span>').join('') + '</div>' : '') +
@@ -661,7 +683,7 @@
     if (fsv && !t.closest('.hide') && !t.closest('.penpage')) { const fg = t.closest('figure'); const cap = fg && fg.querySelector('figcaption'); return openViewer(fsv, cap ? cap.textContent : ((document.querySelector('.d1 .figt, .al.h b') || {}).textContent || '')); }
     const tb = t.closest('#tabs button'); if (tb) return show(tb.dataset.tab);
     const li = t.closest('.li'); if (li) return open(li.dataset.no);
-    const ch = t.closest('#catChips button'); if (ch) { state.cat = ch.dataset.c; renderChips(); renderList(); return; }
+    const ch = t.closest('#catChips button'); if (ch) { if (ch.dataset.typ) state.typ = ch.dataset.typ; else state.cat = ch.dataset.c; renderChips(); renderList(); return; }
     const go = t.closest('[data-go]'); if (go && go.dataset.go) return open(go.dataset.go);
     const op = t.closest('[data-open]'); if (op) { state.tab = 'read'; return open(op.dataset.open); }
     if (t.classList.contains('cz')) return t.classList.toggle('open');

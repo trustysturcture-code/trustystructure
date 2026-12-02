@@ -187,7 +187,7 @@ window.SS = Object.assign(window.SS || {}, {
   cat: 'PC·모듈러',
   type: '공법·재료',
   key: ['Full PC', 'Half PC', '골조식·판식·상자식', 'Wet Joint', 'Dry Joint', '구조성능', '수밀·기밀성', 'Leveling', 'Cotter'],
-  rel: ['적층공법', 'HPC', 'Double Tee', 'RPC', '무수축 Mortar'],
+  rel: ['적층공법', 'HPC', 'Double Tee', 'RPC', '무수축 Mortar', 'Bearing Pad'],
   items: ['구조형식별 종류', '시공방식별 종류', '요구성능 3분류', 'Shop Dwg·BIM', 'Anchoring·Leveling', '접합부 방수'],
   wwh: ['PC 접합부', '일체성·수밀성', 'Wet·Dry 접합'],
   one: 'PC공법은 [[구조형식]]·[[시공방식]]별로 나뉘며 접합부는 [[구조·수밀·시공성]]을 Wet·Dry 접합으로 확보',
@@ -231,7 +231,7 @@ window.SS = Object.assign(window.SS || {}, {
       ['시공 중', '[[Anchoring]]·[[Leveling]]: Anchor 홀 청소, 무수축 Mortar 충전·보온 양생, 인접 기둥 Level 측정'],
       ['시공 중', '슬래브 접합: Cotter 면 거칠기, 토핑 타설 전 청소·습윤'],
       ['시공 중', '방수: 외벽 Back-up재 + Sealing 충전, 지붕 Slab 사이 Sheet 보강'],
-      ['시공 후', '습식 접합 양생 온도 유지, Sealing 건조 확인, 기둥·벽·보 정밀도 측정'] ] } },
+      ['시공 후', '습식 접합 양생 온도 유지, Sealing 건조 확인, 기둥·벽·보 정밀도 측정'], ['시공 전', '[[조립시공상세도]](조인트 종류별 보강근·배관 위치, 자체하중 분포도)·제품제작도(제품 크기, 층별 구조계산, 철근 배치, 전기·설비 매입자재 배치) 작성'], ['시공 전', '현장 반입검사: 휨 {{l/360 이하·최대 20mm}}, 뒤틀림 {{lx/180 이하}}(합격답안 값, 확인 필요), 공장 검사완료 표시·허용오차 확인, 운반 중 균열·파손 육안검사'], ['시공 중', '기둥 설치위치 정확한 먹매김(Core 벽체 기준선)·Anchoring, PC 접합부 Bearing Pad·무수축 Mortar(우레탄폼·Back-up재 후 충전), PC Girder 접합부 수평연결재·Support 보강'] ] }, ul2: ['[Half-PC 슬래브 하자 원인 — 합격답안] 설계(시공상세 오류, 전기·설비 간섭)·제작(Conc 품질관리, 운반·야적 불량)·시공(접합부 불량, Level 불량) → Topping Conc·PC Slab·PC Girder 접합부 전단력(연직처짐), 기둥 Level·수직도 관리가 핵심'] },
     { h: '관리기준', tbl: { head: ['항목', '기준', '비고'], rows: [
       ['Grout·Mortar', '무수축 Mortar, 충전 후 보양', '공극 없는 밀실 충전'],
       ['용접 접합', '설계 용접 길이·목두께 확보, 외관·비파괴 검사', 'Dry Joint'],
@@ -241,7 +241,7 @@ window.SS = Object.assign(window.SS || {}, {
   ],
   msg: '접합부가 PC 품질의 핵심 — 일체성·수밀성 확보',
   code: '판·골·상·복 / 요구성능 = 구조·수밀·시공 / 접합 = 습·건',
-  src: '근거: 기술지침 5.PC공사 p12~14(첨삭 Standard), p22~24(요구성능 3분류 보완본), p25·43(접합부 방수) — Grout 강도 등 수치는 설계도서 확인 필요'
+  src: '근거: 기술지침 5.PC공사 p12~14(첨삭 Standard), p22~24(요구성능 3분류 보완본), p25·43(접합부 방수) — Grout 강도 등 수치는 설계도서 확인 필요 / 스터디: 27-14 PCCW 합격자답안.pdf p1~2·p12~13 (공동주택 지하주차장 Half-PC 슬래브 하자원인·방지대책: 설계·제작·시공단계 원인, 조립시공상세도·제품제작도, 반입검사 휨 l/360·최대 20mm, 접합부 Bearing Pad·무수축 Mortar, Girder 접합부 수평연결재·Support — 손글씨 판독값, 확인 필요)'
 },
 45: {
   title: '모듈러 공법의 장·단점과 종류별 특징',
