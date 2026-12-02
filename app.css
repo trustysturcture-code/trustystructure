@@ -510,3 +510,7 @@ body.noside main{max-width:1000px;margin:0 auto}
 .rc .rclist{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px}
 .rcbtn{text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;line-height:1.35}
 .rcbtn b{color:var(--blue);margin-right:4px}
+
+.typeln{font-size:14px;font-weight:800;color:var(--purple);margin:0 0 6px}
+.typeln b{border:1.5px solid var(--purple);border-radius:5px;padding:0 6px;margin-right:6px;font-size:12px}
+.d1r .c3 small{font-weight:700;color:var(--mute);font-size:11px}

@@ -160,8 +160,11 @@
   }
 
   // ---------- answer renderer ----------
+  // 답안 유형 표기: 교재 유형(디테일 용어설명) · 디테일원 3단
+  function typeLabel(x) { return [x.btype, x.dtag].filter(Boolean).join(' │ '); }
   function renderSec(s, i, mode) {
     let h = `<div class="sec" data-i="${i}"><h3><span class="hn">${i + 1}</span>${esc(s.h)}</h3>`;
+    if (i === 0 && renderSec.x && typeLabel(renderSec.x)) h += `<div class="typeln"><b>유형</b> ${esc(typeLabel(renderSec.x))}</div>`;
     if (s.def) h += `<div class="def">${fmt(s.def, mode)}</div>`;
     if (s.p) h += `<p style="margin:4px 0">${fmt(s.p, mode)}</p>`;
     if (s.flow) h += `<div class="flow">${arr(s.flow).map(f => `<span>${fmt(f, mode)}</span>`).join('<i>→</i>')}</div>`;
@@ -176,9 +179,10 @@
   }
   function sheet(x, mode) {
     const w = x.www || {};
-    let h = `<article class="sheet"><div class="qhead"><div class="meta"><span class="tag">No.${x.no}</span><span class="tag c">${esc(x.cat)}</span>${x.dtag ? `<span class="tag s">${esc(x.dtag)}</span>` : ''}<span class="tag t">${esc(x.type || '용어')}</span>${x.freq ? `<span class="tag s">${esc(x.freq)}</span>` : ''}</div>` +
+    let h = `<article class="sheet"><div class="qhead"><div class="meta"><span class="tag">No.${x.no}</span><span class="tag c">${esc(x.cat)}</span>${x.btype ? `<span class="tag t">${esc(x.btype)}</span>` : ''}${x.dtag ? `<span class="tag s">${esc(x.dtag)}</span>` : ''}<span class="tag t">${esc(x.type || '용어')}</span>${x.freq ? `<span class="tag s">${esc(x.freq)}</span>` : ''}</div>` +
       `<h2>${esc(x.title)}</h2><div class="keys">${arr(x.key).map(k => `<span class="key">${esc(k)}</span>`).join('')}</div></div>`;
     if (x.www) h += `<div class="www"><div class="w1"><b>WHAT · 무엇</b>${fmt(w.what || '', mode)}</div><div class="w2"><b>WHY · 왜</b>${fmt(w.why || '', mode)}</div><div class="w3"><b>HOW · 어떻게</b>${fmt(w.how || '', mode)}</div></div>`;
+    renderSec.x = x;
     h += '<div class="body">' + arr(x.secs).map((s, i) => renderSec(s, i, mode)).join('');
     if (x.effect) h += `<div class="effect"><b>효과·목적 ▶</b> ${fmt(x.effect, mode)}</div>`;
     if (x.mnemo) h += `<div class="mnemo"><b>암기코드 ▶</b> ${fmt(x.mnemo, 'read')}</div>`;
@@ -193,7 +197,7 @@
     const W = ['WHAT', 'WHY', 'HOW'];
     return `<article class="d1 ${hide ? 'hide' : ''}">
       <div class="d1top">“그림으로 기억하고, Detail로 완성한다.”</div>
-      <div class="d1r q"><span class="c0">문 제</span><span class="c1">${x.no}</span><span class="c2"><b>${esc(x.title)}</b></span><span class="c3">${esc(d.tag || '')}</span></div>
+      <div class="d1r q"><span class="c0">문 제</span><span class="c1">${x.no}</span><span class="c2"><b>${esc(x.title)}</b></span><span class="c3">${esc(x.btype || d.tag || '')}${x.btype && x.dtag ? `<br><small>${esc(x.dtag)}</small>` : ''}</span></div>
       <div class="d1r"><span class="c0">1</span><span class="c1h">정 의</span><span class="c2 dd">${fmt(d.def, 'read')}</span></div>
       <div class="d1r"><span class="c0"></span><span class="c1h">W W H</span><span class="wwh">${arr(d.wwh).map((t, i) => `<i class="w${i}"><small>${W[i]}</small>${fmt(t, 'read')}</i>`).join('')}</span></div>
       <div class="d1r"><span class="c0">2</span><span class="c2 figt">${esc(d.figT || '원리 및 도해')}</span></div>
@@ -233,7 +237,7 @@
     const T = t => `<span class="tx">${t}</span>`;
     const S = arr(d.subs), W = ['What', 'Why', 'How'];
     return `<div class="ansz"><article class="asheet ${hide ? 'hide' : ''}"><div class="ahd"><span>국가기술자격 기술사 답안지 · 1면 22행 축척</span><span>No.${x.no} · ${esc(x.cat)}</span></div><div class="rule">` +
-      L(1, 'q', '', `<b>문제 ${x.no}.</b> <b>${esc(x.title)}</b><span class="tg">${esc(d.tag || '')}</span>`) +
+      L(1, 'q', '', `<b>문제 ${x.no}.</b> <b>${esc(x.title)}</b><span class="tg">${esc(typeLabel(x) || d.tag || '')}</span>`) +
       L(2, 'df', '1', `<b>정의</b> ${T(fmt(d.def, 'read'))}`) +
       L(1, 'w', '', arr(d.wwh).map((t, i) => `<span class="wc w${i}"><b>${W[i]}</b> ${T(fmt(t, 'read'))}</span>`).join('')) +
       L(1, 'h', '2', `<b>${esc(d.figT || '원리 및 도해')}</b>`) +

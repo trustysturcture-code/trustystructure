@@ -83,40 +83,16 @@ window.Q = (window.Q || []).concat([
     how: 'fcq = max(fck, fcd) → fcn = fcq + Tn → fcr = fcn + 표준편차 할증({{1.34s / 2.33s}})'
   },
   secs: [
-    { h: '정의', def: '[[설계기준압축강도(fck)]]는 구조계산의 기준이 되는 [[재령 28일]] 압축강도, [[호칭강도(fcn)]]는 [[품질기준강도(fcq)]](fck와 [[내구성기준압축강도(fcd)]] 중 큰 값)에 [[기온보정강도(Tn)]]를 더하여 레미콘 주문 시 사용하는 강도, [[배합강도(fcr)]]는 품질 변동([[표준편차(s)]])을 고려하여 배합을 정할 때 목표로 하는 강도이다.' },
-    { h: '원리 및 도해 — 강도 관계 / 정규분포',
-      fig: [
-        { svg: '<svg viewBox="0 0 560 230"><line x1="40" y1="200" x2="530" y2="200" class="ln"/><rect x="60" y="100" width="65" height="100" class="bx"/><rect x="150" y="115" width="65" height="85" class="bx"/><rect x="240" y="100" width="65" height="100" class="bx3"/><rect x="330" y="100" width="65" height="100" class="bx3"/><rect x="330" y="75" width="65" height="25" class="bx2"/><rect x="420" y="100" width="65" height="100" class="bx3"/><rect x="420" y="75" width="65" height="25" class="bx2"/><rect x="420" y="35" width="65" height="40" fill="url(#hatch)" class="ln2"/><line x1="40" y1="100" x2="500" y2="100" class="rd dash"/><text x="92" y="218" text-anchor="middle" class="b">fck</text><text x="182" y="218" text-anchor="middle" class="b">fcd</text><text x="272" y="218" text-anchor="middle" class="b">fcq</text><text x="362" y="218" text-anchor="middle" class="b">fcn</text><text x="452" y="218" text-anchor="middle" class="b">fcr</text><line x1="272" y1="105" x2="250" y2="60" class="ld"/><circle cx="250" cy="60" r="2" class="dotf"/><text x="200" y="52" class="s">max(fck, fcd)</text><line x1="390" y1="88" x2="410" y2="20" class="ld"/><circle cx="410" cy="20" r="2" class="dotf"/><text x="300" y="16" class="r">Tn 기온보정</text><line x1="485" y1="55" x2="520" y2="55" class="ld"/><circle cx="520" cy="55" r="2" class="dotf"/><text x="488" y="30" class="bl">1.34s/2.33s</text><line x1="92" y1="140" x2="30" y2="70" class="ld"/><circle cx="30" cy="70" r="2" class="dotf"/><text x="8" y="62" class="s">구조설계 기준</text></svg>',
-          cap: '[도해 1] fck·fcd → fcq(큰 값) → fcn(+Tn) → fcr(+표준편차 할증)' },
-        { svg: '<svg viewBox="0 0 560 220"><line x1="40" y1="195" x2="540" y2="195" class="ln"/><path d="M60,195 C190,195 230,45 300,45 C370,45 410,195 540,195" fill="none" class="bl"/><path d="M60,195 C120,195 165,183 200,160 L200,195 Z" fill="url(#hatch)"/><line x1="200" y1="40" x2="200" y2="195" class="rd dash"/><line x1="300" y1="40" x2="300" y2="195" class="ln2 dash"/><line x1="200" y1="70" x2="300" y2="70" class="ar"/><text x="215" y="64" class="bl">1.34s / 2.33s</text><text x="200" y="212" text-anchor="middle" class="r">fcn</text><text x="300" y="212" text-anchor="middle" class="b">fcr(평균)</text><line x1="180" y1="180" x2="120" y2="140" class="ld"/><circle cx="120" cy="140" r="2" class="dotf"/><text x="50" y="132" class="r">불합격 확률 1%</text><line x1="300" y1="45" x2="360" y2="25" class="ld"/><circle cx="360" cy="25" r="2" class="dotf"/><text x="365" y="29" class="s">강도분포(정규분포)</text><line x1="380" y1="120" x2="450" y2="110" class="ld"/><circle cx="450" cy="110" r="2" class="dotf"/><text x="455" y="114" class="s">표준편차 s</text></svg>',
-          cap: '[도해 2] 강도 정규분포 — fcr을 fcn보다 표준편차 배수만큼 높여 불합격 확률 1% 이하' } ] },
-    { h: '산정식 (KCS 14 20 10)', tbl: { head: ['구분', '산정식'], rows: [
-      ['품질기준강도', '{{fcq = max(fck, fcd)}}'],
-      ['호칭강도', '{{fcn = fcq + Tn}} (MPa)'],
-      ['배합강도 fcn ≤ 35MPa', '{{fcr = max[ fcn + 1.34s , (fcn − 3.5) + 2.33s ]}}'],
-      ['배합강도 fcn > 35MPa', '{{fcr = max[ fcn + 1.34s , 0.9fcn + 2.33s ]}}']] },
-      ul2: [ '1.34s: 연속 3회 평균이 fcn 미만일 확률 1% / 2.33s: 1회 값이 기준 미만일 확률 1%', '시험횟수 30회 미만 시 표준편차 보정계수 적용, 기록 없으면 규정 할증값 적용' ] },
-    { h: '기온보정강도 Tn (재령 28일)', tbl: { head: ['시멘트 종류', '예상 평균기온 범위', '', ''], rows: [
-      ['보통포틀랜드', '18℃ 이상', '8℃ 이상~18℃ 미만', '4℃ 이상~8℃ 미만'],
-      ['플라이애시 2종', '18℃ 이상', '10℃ 이상~18℃ 미만', '4℃ 이상~10℃ 미만'],
-      ['고로슬래그 2종', '18℃ 이상', '13℃ 이상~18℃ 미만', '4℃ 이상~13℃ 미만'],
-      ['Tn (MPa)', '{{0}}', '{{3}}', '{{6}}']] } },
-    { h: '압축강도 관리기준 (KCS 14 20 10)', tbl: { head: ['항목', '기준'], rows: [
-      ['공시체', '{{Ø150×300mm}} 또는 {{Ø100×200mm}} (D:H = 1:2), {{20±2℃}} 표준양생, [[재령 28일]]'],
-      ['시험 빈도', '{{1회/일}}, 구조물 규모에 따라 {{120m³마다 1회}}, 배합 변경 시마다 (1회 = 공시체 3개 평균)'],
-      ['판정 fcn ≤ 35MPa', '연속 3회 평균 ≥ {{fcn}}, 1회 시험값 ≥ {{fcn − 3.5MPa}}'],
-      ['판정 fcn > 35MPa', '연속 3회 평균 ≥ {{fcn}}, 1회 시험값 ≥ {{0.9fcn}}']] },
-      ul2: [ '호칭강도로 주문한 레미콘은 fcn 기준, 현장 배치플랜트(품질기준강도로 배합)는 fcq 기준으로 판정' ] },
-    { h: '관리 시 유의사항 및 개선방안', ul: [
-      '배합강도는 20±2℃ 표준양생 공시체 [[재령 28일]] 압축강도 기준',
-      '기온보정 누락 시 동절기 강도 미달 → 타설 시기별 Tn 반영 주문',
-      '레미콘 공장 [[표준편차(s)]] 실적 관리 → 과다 할증(비경제)·과소 할증(강도 미달) 방지',
-      '개선: 적산온도 기반 강도 예측, 품질관리 데이터 통계 관리' ] }
+    { h: '정의', def: '[[설계기준압축강도(fck)]]는 구조설계에서 기준으로 하는 콘크리트의 [[압축강도]]로 일반적으로 [[재령 28일]] 압축강도를 기준으로 하며, [[호칭강도(fcn)]]는 [[품질기준강도(fcq)]](fck와 [[내구성기준압축강도(fcd)]] 중 큰 값)에 [[기온보정강도(Tn)]]를 더하여 레미콘 주문 시 사용하는 강도, [[배합강도(fcr)]]는 품질 변동([[표준편차(s)]])을 고려하여 배합을 정할 때 목표로 하는 강도이다.' },
+    { h: '강도의 기준', fig: [{ svg: '<svg viewBox="0 0 560 230"><line x1="40" y1="200" x2="530" y2="200" class="ln"/><rect x="60" y="100" width="65" height="100" class="bx"/><rect x="150" y="115" width="65" height="85" class="bx"/><rect x="240" y="100" width="65" height="100" class="bx3"/><rect x="330" y="100" width="65" height="100" class="bx3"/><rect x="330" y="75" width="65" height="25" class="bx2"/><rect x="420" y="100" width="65" height="100" class="bx3"/><rect x="420" y="75" width="65" height="25" class="bx2"/><rect x="420" y="35" width="65" height="40" fill="url(#hatch)" class="ln2"/><line x1="40" y1="100" x2="500" y2="100" class="rd dash"/><text x="92" y="218" text-anchor="middle" class="b">fck</text><text x="182" y="218" text-anchor="middle" class="b">fcd</text><text x="272" y="218" text-anchor="middle" class="b">fcq</text><text x="362" y="218" text-anchor="middle" class="b">fcn</text><text x="452" y="218" text-anchor="middle" class="b">fcr</text><line x1="272" y1="105" x2="250" y2="60" class="ld"/><circle cx="250" cy="60" r="2" class="dotf"/><text x="200" y="52" class="s">max(fck, fcd)</text><line x1="390" y1="88" x2="410" y2="20" class="ld"/><circle cx="410" cy="20" r="2" class="dotf"/><text x="300" y="16" class="r">Tn 기온보정</text><line x1="485" y1="55" x2="520" y2="55" class="ld"/><circle cx="520" cy="55" r="2" class="dotf"/><text x="488" y="30" class="bl">1.34s/2.33s</text><line x1="92" y1="140" x2="30" y2="70" class="ld"/><circle cx="30" cy="70" r="2" class="dotf"/><text x="8" y="62" class="s">구조설계 기준</text></svg>', cap: '[도해 1] fck·fcd → fcq(큰 값) → fcn(+Tn) → fcr(+표준편차 할증)' }, { svg: '<svg viewBox="0 0 560 220"><line x1="40" y1="195" x2="540" y2="195" class="ln"/><path d="M60,195 C190,195 230,45 300,45 C370,45 410,195 540,195" fill="none" class="bl"/><path d="M60,195 C120,195 165,183 200,160 L200,195 Z" fill="url(#hatch)"/><line x1="200" y1="40" x2="200" y2="195" class="rd dash"/><line x1="300" y1="40" x2="300" y2="195" class="ln2 dash"/><line x1="200" y1="70" x2="300" y2="70" class="ar"/><text x="215" y="64" class="bl">1.34s / 2.33s</text><text x="200" y="212" text-anchor="middle" class="r">fcn</text><text x="300" y="212" text-anchor="middle" class="b">fcr(평균)</text><line x1="180" y1="180" x2="120" y2="140" class="ld"/><circle cx="120" cy="140" r="2" class="dotf"/><text x="50" y="132" class="r">불합격 확률 1%</text><line x1="300" y1="45" x2="360" y2="25" class="ld"/><circle cx="360" cy="25" r="2" class="dotf"/><text x="365" y="29" class="s">강도분포(정규분포)</text><line x1="380" y1="120" x2="450" y2="110" class="ld"/><circle cx="450" cy="110" r="2" class="dotf"/><text x="455" y="114" class="s">표준편차 s</text></svg>', cap: '[도해 2] 강도 정규분포 — fcr을 fcn보다 표준편차 배수만큼 높여 불합격 확률 1% 이하' }], tbl: [{ head: ['구분', '산정식'], rows: [['품질기준강도', '{{fcq = max(fck, fcd)}}'], ['호칭강도', '{{fcn = fcq + Tn}} (MPa)'], ['배합강도 fcn ≤ 35MPa', '{{fcr = max[ fcn + 1.34s , (fcn − 3.5) + 2.33s ]}}'], ['배합강도 fcn > 35MPa', '{{fcr = max[ fcn + 1.34s , 0.9fcn + 2.33s ]}}']] }, { head: ['시멘트 종류', '예상 평균기온 범위', '', ''], rows: [['보통포틀랜드', '18℃ 이상', '8℃ 이상~18℃ 미만', '4℃ 이상~8℃ 미만'], ['플라이애시 2종', '18℃ 이상', '10℃ 이상~18℃ 미만', '4℃ 이상~10℃ 미만'], ['고로슬래그 2종', '18℃ 이상', '13℃ 이상~18℃ 미만', '4℃ 이상~13℃ 미만'], ['Tn (MPa)', '{{0}}', '{{3}}', '{{6}}']] }], ul2: ['1.34s: 연속 3회 평균이 fcn 미만일 확률 1% / 2.33s: 1회 값이 기준 미만일 확률 1%', '시험횟수 30회 미만 시 표준편차 보정계수 적용, 기록 없으면 규정 할증값 적용'] },
+    { h: '압축강도에 의한 콘크리트의 품질검사', tbl: { head: ['항목', '기준'], rows: [['공시체', '{{Ø150×300mm}} 또는 {{Ø100×200mm}} (D:H = 1:2), {{20±2℃}} 표준양생, [[재령 28일]]'], ['시험 빈도', '{{1회/일}}, 구조물 규모에 따라 {{120m³마다 1회}}, 배합 변경 시마다 (1회 = 공시체 3개 평균)'], ['판정 fcn ≤ 35MPa', '연속 3회 평균 ≥ {{fcn}}, 1회 시험값 ≥ {{fcn − 3.5MPa}}'], ['판정 fcn > 35MPa', '연속 3회 평균 ≥ {{fcn}}, 1회 시험값 ≥ {{0.9fcn}}']] }, ul2: ['호칭강도로 주문한 레미콘은 fcn 기준, 현장 배치플랜트(품질기준강도로 배합)는 fcq 기준으로 판정'] },
+    { h: '강도별 적용목적', ul: ['[[설계기준압축강도(fck)]]: 구조계산(부재 단면·철근량 산정)의 기준 강도', '[[내구성기준압축강도(fcd)]]: 노출범주·등급별 내구성 확보를 위한 최소 강도', '[[품질기준강도(fcq)]]: fck와 fcd 중 큰 값 → 현장 배치플랜트 배합·품질 판정 기준', '[[호칭강도(fcn)]]: 기온보정(Tn) 반영 → 레미콘 주문·받아들이기 판정 기준', '[[배합강도(fcr)]]: 표준편차 할증 → 배합설계(시험비빔)의 목표 강도'] },
+    { h: '레미콘 주문 시 유의사항', ul: ['호칭방법(KS F 4009): 굵은골재 최대치수 - 호칭강도 - 슬럼프 순 지정 (예: 25 - 24 - 150)', '배합강도는 20±2℃ 표준양생 공시체 [[재령 28일]] 압축강도 기준', '기온보정 누락 시 동절기 강도 미달 → 타설 시기별 Tn 반영 주문', '레미콘 공장 [[표준편차(s)]] 실적 관리 → 과다 할증(비경제)·과소 할증(강도 미달) 방지', '개선: 적산온도 기반 강도 예측, 품질관리 데이터 통계 관리'] }
   ],
   effect: '강도 변동과 기온 영향을 반영하여 구조체 콘크리트의 설계강도 확보와 경제적 배합을 동시에 달성한다.',
   mnemo: '설(fck)·내(fcd) → 품(fcq) → 호(+Tn) → 배(+1.34s/2.33s) “설내품호배”',
   img: [],
-  src: '디테일용어300 No.81 · 한솔 시크릿 마법지 4-3 배합설계 순서, 핵·마-1 압축강도 판정기준 · 기술지침 12.용어 p16(공시체·검사빈도, 현장 배치플랜트 fcq) · KCS 14 20 10'
+  src: '디테일용어300 No.81 · 한솔 시크릿 마법지 4-3 배합설계 순서, 핵·마-1 압축강도 판정기준 · 기술지침 12.용어 p16(공시체·검사빈도, 현장 배치플랜트 fcq) · KCS 14 20 10 · 교재: 디테일 용어설명(상) p.512'
 },
 {
   no: 133, cat: '콘크리트 재료·배합', type: '용어',
@@ -128,32 +104,16 @@ window.Q = (window.Q || []).concat([
     how: '[[AE제]]로 미세 [[연행공기]] 도입 → 보통 {{4.5±1.5%}} 관리 → 받아들이기 공기량 시험(공기실 압력법)'
   },
   secs: [
-    { h: '정의', def: '[[공기량]]이란 콘크리트 내부 기포의 체적합을 전체 용적에 대한 백분율로 나타낸 값으로, 비빔 시 자연적으로 생기는 [[갇힌공기]](Entrapped air)와 [[AE제]] 등에 의해 의도적으로 도입한 미세한 [[연행공기]](Entrained air)로 구분하며, 보통콘크리트는 {{4.5±1.5%}}로 관리한다.' },
-    { h: '원리 및 도해 — 공기량에 따른 물성 변화',
-      fig: { svg: '<svg viewBox="0 0 560 235"><line x1="60" y1="200" x2="520" y2="200" class="ar"/><line x1="60" y1="200" x2="60" y2="25" class="ar"/><text x="70" y="22" class="s">내구지수 / 강도</text><text x="470" y="218" class="s">공기량(%)</text><rect x="192" y="30" width="132" height="170" fill="url(#hatch)"/><path d="M60,190 C130,180 180,60 258,48 C300,44 330,60 360,90 C400,130 450,150 510,160" fill="none" class="bl"/><line x1="60" y1="55" x2="510" y2="175" class="rd"/><line x1="258" y1="48" x2="258" y2="200" class="ln2 dash"/><text x="192" y="214" text-anchor="middle" class="s">3</text><text x="258" y="214" text-anchor="middle" class="s">4.5</text><text x="324" y="214" text-anchor="middle" class="s">6</text><line x1="300" y1="120" x2="400" y2="40" class="ld"/><circle cx="400" cy="40" r="2" class="dotf"/><text x="405" y="44" class="b">적정 4.5±1.5%</text><line x1="160" y1="110" x2="110" y2="70" class="ld"/><circle cx="110" cy="70" r="2" class="dotf"/><text x="70" y="62" class="bl">내구지수(동결융해)</text><line x1="450" y1="159" x2="470" y2="120" class="ld"/><circle cx="470" cy="120" r="2" class="dotf"/><text x="430" y="112" class="r">압축강도</text></svg>',
-        cap: '[도해] 공기량 증가 → 내구지수는 약 4~6%에서 최대, 압축강도는 직선적 감소' },
-      tbl: { head: ['공기량 1% 증가 시', '변화'], rows: [['슬럼프', '{{약 20mm 증가}}'], ['단위수량', '{{약 3% 감소}}'], ['압축강도', '[[압축강도 4~6% 감소]]']] } },
-    { h: '공기량 관리기준 (KS F 4009 레미콘 · KCS 14 20 10 / 마법지)', tbl: { head: ['구분', '공기량(%)', '허용오차'], rows: [
-      ['보통 콘크리트', '{{4.5}}', '{{±1.5}}'],
-      ['경량골재 콘크리트', '{{5.5}}', '{{±1.5}}'],
-      ['포장 콘크리트', '{{4.5}}', '{{±1.5}}'],
-      ['고강도 콘크리트', '{{3.5}}', '{{±1.5}}']] } },
-    { h: '특징 — 공기량 규정 목적 / 영향 요인', ul: [
-      '목적: [[Ball Bearing]] 작용 → 시공연도 개선 / 기포가 팽창압 흡수 → [[동결융해 저항성]] 향상 / 재료분리·블리딩·레이턴스 감소',
-      '온도: 고온일수록 공기량 감소(서중 콘크리트 주의)',
-      '골재: 잔골재 미립분(0.15~0.6mm) 많을수록 증가, 잔골재율 클수록 증가',
-      '비빔시간: 적정시간까지 증가, 초과 시 기포 파괴로 감소',
-      '혼화재: 플라이애시 미연탄소 많으면 AE제 흡착 → 공기량 감소' ] },
-    { h: '시공 시 유의사항 및 개선방안', ul: [
-      '받아들이기 검사: 공기량 시험(KS F 2421 공기실 압력법)·슬럼프 시험 병행, 허용차 {{±1.5%}}',
-      '운반·펌프 압송 중 공기량 손실 고려 → 타설 위치 기준 관리',
-      '과다 공기량 → 강도 저하, 과소 → 동해 위험: 허용오차 초과 시 반송',
-      '개선: 기포간격계수 측정(경화 콘크리트), 플라이애시 품질(강열감량) 관리로 공기량 안정화' ] }
+    { h: '정의', def: '[[공기량]]이란 콘크리트 전체 용적에서 점유하는 [[기포의 전체용적]]의 비율을 [[백분율]]로 표시한 값으로, 비빔 시 자연적으로 생기는 [[갇힌공기]](Entrapped air)와 [[AE제]] 등에 의해 의도적으로 도입한 미세한 [[연행공기]](Entrained air)로 구분하며, 보통콘크리트는 {{4.5±1.5%}}로 관리한다.' },
+    { h: '공기량에 따른 물성변화', ul: ['목적: [[Ball Bearing]] 작용 → 시공연도 개선 / 기포가 팽창압 흡수 → [[동결융해 저항성]] 향상 / 재료분리·블리딩·레이턴스 감소'], fig: { svg: '<svg viewBox="0 0 560 235"><line x1="60" y1="200" x2="520" y2="200" class="ar"/><line x1="60" y1="200" x2="60" y2="25" class="ar"/><text x="70" y="22" class="s">내구지수 / 강도</text><text x="470" y="218" class="s">공기량(%)</text><rect x="192" y="30" width="132" height="170" fill="url(#hatch)"/><path d="M60,190 C130,180 180,60 258,48 C300,44 330,60 360,90 C400,130 450,150 510,160" fill="none" class="bl"/><line x1="60" y1="55" x2="510" y2="175" class="rd"/><line x1="258" y1="48" x2="258" y2="200" class="ln2 dash"/><text x="192" y="214" text-anchor="middle" class="s">3</text><text x="258" y="214" text-anchor="middle" class="s">4.5</text><text x="324" y="214" text-anchor="middle" class="s">6</text><line x1="300" y1="120" x2="400" y2="40" class="ld"/><circle cx="400" cy="40" r="2" class="dotf"/><text x="405" y="44" class="b">적정 4.5±1.5%</text><line x1="160" y1="110" x2="110" y2="70" class="ld"/><circle cx="110" cy="70" r="2" class="dotf"/><text x="70" y="62" class="bl">내구지수(동결융해)</text><line x1="450" y1="159" x2="470" y2="120" class="ld"/><circle cx="470" cy="120" r="2" class="dotf"/><text x="430" y="112" class="r">압축강도</text></svg>', cap: '[도해] 공기량 증가 → 내구지수는 약 4~6%에서 최대, 압축강도는 직선적 감소' }, tbl: { head: ['공기량 1% 증가 시', '변화'], rows: [['슬럼프', '{{약 20mm 증가}}'], ['단위수량', '{{약 3% 감소}}'], ['압축강도', '[[압축강도 4~6% 감소]]']] } },
+    { h: '공기연행콘크리트의 공기량', ul: ['[[AE제]]·AE감수제로 미세한 독립기포([[연행공기]])를 균일하게 분포 → 보통콘크리트 {{4.5%}} 표준'], tbl: { head: ['구분', '공기량(%)', '허용오차'], rows: [['보통 콘크리트', '{{4.5}}', '{{±1.5}}'], ['경량골재 콘크리트', '{{5.5}}', '{{±1.5}}'], ['포장 콘크리트', '{{4.5}}', '{{±1.5}}'], ['고강도 콘크리트', '{{3.5}}', '{{±1.5}}']] } },
+    { h: '공기량의 영향요소', ul: ['온도: 고온일수록 공기량 감소(서중 콘크리트 주의)', '골재: 잔골재 미립분(0.15~0.6mm) 많을수록 증가, 잔골재율 클수록 증가', '비빔시간: 적정시간까지 증가, 초과 시 기포 파괴로 감소', '혼화재: 플라이애시 미연탄소 많으면 AE제 흡착 → 공기량 감소', 'AE제 사용량: 많을수록 증가(과다 시 강도 저하)', '진동다짐: 과도한 진동 시 기포 소실로 감소'] },
+    { h: '공기량 관리 시 유의사항', ul: ['받아들이기 검사: 공기량 시험(KS F 2421 공기실 압력법)·슬럼프 시험 병행, 허용차 {{±1.5%}}', '운반·펌프 압송 중 공기량 손실 고려 → 타설 위치 기준 관리', '과다 공기량 → 강도 저하, 과소 → 동해 위험: 허용오차 초과 시 반송', '개선: 기포간격계수 측정(경화 콘크리트), 플라이애시 품질(강열감량) 관리로 공기량 안정화'] }
   ],
   effect: '적정 공기량 확보로 워커빌리티와 동결융해 저항성을 높이고, 과다 공기량에 의한 강도 저하를 방지한다.',
   mnemo: '갇·연 / 4.5±1.5 / 1%↑ → 슬20↑·수3↓·강4~6↓ “슬이수삼강사육”',
   img: [],
-  src: '디테일용어300 No.83 · 한솔 시크릿 마법지 핵·마-1(공기량 함유량·허용오차, 1% 증가 시 변화) · KCS 14 20 10'
+  src: '디테일용어300 No.83 · 한솔 시크릿 마법지 핵·마-1(공기량 함유량·허용오차, 1% 증가 시 변화) · KCS 14 20 10 · 교재: 디테일 용어설명(상) p.516'
 },
 {
   no: 134, cat: '콘크리트 재료·배합', type: '용어',
@@ -165,29 +125,16 @@ window.Q = (window.Q || []).concat([
     how: 'S/a = 잔골재 절대용적 / 전체골재 절대용적 × 100, 시험비빔으로 최적 S/a 결정(통상 {{35~45%}})'
   },
   secs: [
-    { h: '정의', def: '[[잔골재율]](S/a)이란 골재 중 [[5mm체]]를 통과하는 부분을 잔골재, 5mm체에 남는 부분을 굵은골재로 보고 산출한 잔골재량의 전체 골재량에 대한 [[절대용적비]](%)로, 소요 [[워커빌리티]]를 얻는 범위 내에서 [[단위수량]]이 최소가 되도록 정한다.' },
-    { h: '원리 및 도해 — S/a와 단위수량 관계',
-      fig: { svg: '<svg viewBox="0 0 560 230"><line x1="60" y1="200" x2="520" y2="200" class="ar"/><line x1="60" y1="200" x2="60" y2="25" class="ar"/><text x="68" y="22" class="s">단위수량(W)</text><text x="460" y="218" class="s">잔골재율 S/a(%)</text><rect x="230" y="30" width="100" height="170" fill="url(#hatch)"/><path d="M90,50 C170,170 240,175 280,175 C330,175 400,160 490,50" fill="none" class="bl"/><line x1="280" y1="175" x2="280" y2="200" class="rd dash"/><text x="280" y="215" text-anchor="middle" class="r">최적 S/a</text><line x1="110" y1="80" x2="140" y2="45" class="ld"/><circle cx="140" cy="45" r="2" class="dotf"/><text x="145" y="42" class="s">S/a 小: 거칠고 재료분리</text><line x1="470" y1="75" x2="420" y2="40" class="ld"/><circle cx="420" cy="40" r="2" class="dotf"/><text x="350" y="32" class="s">S/a 大: W·C 증가</text><line x1="320" y1="150" x2="390" y2="130" class="ld"/><circle cx="390" cy="130" r="2" class="dotf"/><text x="395" y="134" class="b">35~45% 적정범위</text></svg>',
-        cap: '[도해] 단위수량이 최소가 되는 최적 잔골재율 존재' },
-      ul: [ '산정식: {{S/a = 잔골재 절대용적 / (잔골재 + 굵은골재) 절대용적 × 100(%)}}' ] },
-    { h: '특징 — S/a 크기에 따른 영향', tbl: { head: ['구분', 'S/a 小', 'S/a 大'], rows: [
-      ['단위수량·시멘트량', '감소(경제적)', '증가 → 건조수축·수화열 ↑'],
-      ['워커빌리티', '거칠어짐, 재료분리·블리딩', '점성 증가, 마감성 양호'],
-      ['펌프 압송', '공극 ↑ → 관내 Plug(폐색) 우려', '압송성 양호(과다 시 압송 부하)'],
-      ['영향 요인', '잔골재 입도·[[조립률 ±0.2]], 공기량, 단위시멘트량, 혼화제 종류', '']] } },
-    { h: '산정 시 유의사항', ul: [
-      '소요 워커빌리티 범위 내 [[단위수량]] 최소가 되도록 시험비빔으로 결정',
-      '잔골재 조립률이 {{±0.2 이상}} 변동 시 배합 보정(잔골재율 재조정)',
-      '[[고성능 AE감수제]] 사용 시 S/a를 {{1~2%}} 크게 적용',
-      '굵은골재 최대치수 클수록, 공기량 클수록 S/a 감소 보정' ] },
-    { h: '개선방안', ul: [
-      '잔골재 입도 정기시험 → 현장배합 보정 자동화(배치플랜트 연동)',
-      '부순모래·혼합모래 입도 조정으로 미립분 관리' ] }
+    { h: '정의', def: '[[잔골재율]](S/a)이란 골재 중 [[5mm체]]를 통과한 부분을 잔골재, 5mm체에 남는 부분을 굵은골재로 보아 산출한 [[잔골재량]]의 전체 골재량에 대한 [[절대용적비]]를 백분율(%)로 나타낸 것으로, 소요 [[워커빌리티]]를 얻는 범위 내에서 [[단위수량]]이 최소가 되도록 정한다.' },
+    { h: '잔골재율 산정', ul: ['산정식: {{S/a = 잔골재 절대용적 / (잔골재 + 굵은골재) 절대용적 × 100(%)}}'], fig: { svg: '<svg viewBox="0 0 560 230"><line x1="60" y1="200" x2="520" y2="200" class="ar"/><line x1="60" y1="200" x2="60" y2="25" class="ar"/><text x="68" y="22" class="s">단위수량(W)</text><text x="460" y="218" class="s">잔골재율 S/a(%)</text><rect x="230" y="30" width="100" height="170" fill="url(#hatch)"/><path d="M90,50 C170,170 240,175 280,175 C330,175 400,160 490,50" fill="none" class="bl"/><line x1="280" y1="175" x2="280" y2="200" class="rd dash"/><text x="280" y="215" text-anchor="middle" class="r">최적 S/a</text><line x1="110" y1="80" x2="140" y2="45" class="ld"/><circle cx="140" cy="45" r="2" class="dotf"/><text x="145" y="42" class="s">S/a 小: 거칠고 재료분리</text><line x1="470" y1="75" x2="420" y2="40" class="ld"/><circle cx="420" cy="40" r="2" class="dotf"/><text x="350" y="32" class="s">S/a 大: W·C 증가</text><line x1="320" y1="150" x2="390" y2="130" class="ld"/><circle cx="390" cy="130" r="2" class="dotf"/><text x="395" y="134" class="b">35~45% 적정범위</text></svg>', cap: '[도해] 단위수량이 최소가 되는 최적 잔골재율 존재' } },
+    { h: 'S/a에 영향을 주는 요인', ul: ['잔골재 입도: [[조립률 ±0.2]] 이상 변동 시 S/a 보정', '굵은골재 최대치수: 클수록 S/a 감소', '굵은골재 형상: 부순돌(각진 골재)일수록 S/a 증가', '공기량: 클수록 S/a 감소', '단위시멘트량·혼화제 종류([[고성능 AE감수제]] 사용 시 S/a 증가)'] },
+    { h: '콘크리트에 미치는 영향', tbl: { head: ['구분', 'S/a 小', 'S/a 大'], rows: [['단위수량·시멘트량', '감소(경제적)', '증가 → 건조수축·수화열 ↑'], ['워커빌리티', '거칠어짐, 재료분리·블리딩', '점성 증가, 마감성 양호'], ['펌프 압송', '공극 ↑ → 관내 Plug(폐색) 우려', '압송성 양호(과다 시 압송 부하)']] } },
+    { h: '잔골재율 산정 시 유의사항', ul: ['소요 워커빌리티 범위 내 [[단위수량]] 최소가 되도록 시험비빔으로 결정', '잔골재 조립률이 {{±0.2 이상}} 변동 시 배합 보정(잔골재율 재조정)', '[[고성능 AE감수제]] 사용 시 S/a를 {{1~2%}} 크게 적용', '굵은골재 최대치수 클수록, 공기량 클수록 S/a 감소 보정', '개선: 잔골재 입도 정기시험 → 현장배합 보정 자동화(배치플랜트 연동)', '개선: 부순모래·혼합모래 입도 조정으로 미립분 관리'] }
   ],
   effect: '최적 잔골재율로 단위수량·시멘트량을 줄여 건조수축·수화열을 저감하고 워커빌리티·펌프 압송성을 확보한다.',
   mnemo: 'S/a 小 = 수↓·분리↑ / 大 = 수↑·점성↑ / 조립률 0.2 · AE감수제 +1~2 “영이 일이”',
   img: [],
-  src: '디테일용어300 No.84 · 한솔 시크릿 마법지 4-3 배합설계 순서(잔골재율) · KCS 14 20 10'
+  src: '디테일용어300 No.84 · 한솔 시크릿 마법지 4-3 배합설계 순서(잔골재율) · KCS 14 20 10 · 교재: 디테일 용어설명(상) p.517'
 },
 {
   no: 135, cat: '콘크리트 재료·배합', type: '용어',
@@ -270,33 +217,16 @@ window.Q = (window.Q || []).concat([
     how: '[[전단력 작은 위치]]·[[압축력 직각]] 계획 → [[레이턴스 제거]]·습윤 → [[전단키(Shear Key)]]·[[지수판(Water Stop)]] → 다짐 일체화'
   },
   secs: [
-    { h: '정의', def: '[[시공이음]]이란 콘크리트 타설 구획, 작업 중단 등 시공상 이유로 경화된 콘크리트에 새 콘크리트를 이어 칠 때 생기는 계획된 이음으로, [[전단력 작은 위치]]에 부재의 [[압축력 직각]] 방향으로 설치하며 구조적 연속성·강도·수밀성을 확보하도록 처리한다.' },
-    { h: '원리 및 도해 — 시공이음 위치',
-      fig: { svg: '<svg viewBox="0 0 560 255"><rect x="40" y="40" width="20" height="120" class="conc"/><rect x="500" y="40" width="20" height="120" class="conc"/><rect x="40" y="60" width="480" height="10" class="conc"/><rect x="60" y="70" width="440" height="22" class="conc"/><rect x="270" y="70" width="20" height="10" class="bx3"/><line x1="230" y1="55" x2="230" y2="95" class="rd dash"/><line x1="330" y1="55" x2="330" y2="95" class="rd dash"/><line x1="60" y1="28" x2="500" y2="28" class="ln2"/><line x1="170" y1="22" x2="170" y2="34" class="ln2"/><line x1="280" y1="22" x2="280" y2="34" class="ln2"/><line x1="390" y1="22" x2="390" y2="34" class="ln2"/><text x="115" y="20" text-anchor="middle" class="s">L/4</text><text x="225" y="20" text-anchor="middle" class="s">L/4</text><text x="335" y="20" text-anchor="middle" class="s">L/4</text><text x="445" y="20" text-anchor="middle" class="s">L/4</text><circle cx="62" cy="80" r="14" fill="none" class="rd dash"/><line x1="40" y1="205" x2="520" y2="205" class="ln2"/><line x1="60" y1="170" x2="500" y2="240" class="bl"/><text x="62" y="165" class="s">+V</text><text x="480" y="250" class="s">−V</text><line x1="62" y1="94" x2="90" y2="130" class="ld"/><circle cx="90" cy="130" r="2" class="dotf"/><text x="95" y="134" class="r">기둥·보 접합부(고정단) 이음 금지</text><line x1="330" y1="95" x2="380" y2="130" class="ld"/><circle cx="380" cy="130" r="2" class="dotf"/><text x="385" y="134" class="s">작은보 폭 b의 2배 이격</text><line x1="280" y1="205" x2="300" y2="180" class="ld"/><circle cx="300" cy="180" r="2" class="dotf"/><text x="305" y="178" class="bl">경간 중앙부 V≈0</text><line x1="280" y1="70" x2="280" y2="48" class="ld"/><circle cx="280" cy="48" r="2" class="dotf"/><text x="286" y="50" class="s">작은보</text></svg>',
-        cap: '[도해 1] 보·슬래브 이음 — 전단력이 작은 경간 중앙부, 작은보 교차 시 작은보 폭 2배 떨어진 곳' },
-      ul: [ '바닥틀(보·슬래브): [[경간 중앙부]] 부근에서 수직 이음', '큰보에 작은보가 교차: 작은보 폭의 {{2배}} 거리 떨어진 곳([[작은보 폭 2배]])', '기둥·벽 수평이음: 기초·바닥판 상면에서 수평 처리', '부득이 전단력 큰 위치: 장부·홈(전단키) 또는 철근 보강' ] },
-    { h: '이음면 처리 도해 — 수직 시공이음',
-      fig: { svg: '<svg viewBox="0 0 560 210"><rect x="60" y="50" width="200" height="110" class="conc"/><rect x="290" y="50" width="200" height="110" class="bx3"/><path d="M260,50 L260,85 L280,85 L280,120 L260,120 L260,160" fill="none" class="ln"/><line x1="270" y1="55" x2="270" y2="155" class="rd dash"/><line x1="60" y1="75" x2="490" y2="75" class="ln"/><line x1="60" y1="140" x2="490" y2="140" class="ln"/><rect x="250" y="148" width="40" height="5" class="bx2"/><text x="160" y="110" text-anchor="middle" class="b">기존 콘크리트</text><text x="390" y="110" text-anchor="middle" class="b">신규 콘크리트</text><line x1="270" y1="100" x2="330" y2="25" class="ld"/><circle cx="330" cy="25" r="2" class="dotf"/><text x="335" y="29" class="r">전단키(Shear Key)·Metal Lath</text><line x1="400" y1="75" x2="440" y2="60" class="ld"/><circle cx="440" cy="60" r="2" class="dotf"/><text x="446" y="64" class="s">관통 철근</text><line x1="285" y1="152" x2="320" y2="190" class="ld"/><circle cx="320" cy="190" r="2" class="dotf"/><text x="325" y="194" class="bl">지수판(Water Stop)</text><line x1="255" y1="65" x2="190" y2="30" class="ld"/><circle cx="190" cy="30" r="2" class="dotf"/><text x="60" y="28" class="s">레이턴스 제거·습윤</text></svg>',
-        cap: '[도해 2] 수직 시공이음 — 전단키·지수판·관통철근으로 일체화·수밀 확보' } },
-    { h: '시간 관리기준 (KCS 14 20 10)', tbl: { head: ['구분', '외기온 25℃ 초과', '외기온 25℃ 이하'], rows: [
-      ['허용 이어치기 시간간격', '{{2.0시간}}', '{{2.5시간}}'],
-      ['비비기 ~ 타설 종료', '{{1.5시간}} (90분, 25℃ 이상)', '{{2.0시간}} (120분, 25℃ 미만)']] },
-      ul2: [ '허용 이어치기 시간간격: 하층 비비기 시작 ~ 상층 타설 완료까지의 시간 → 초과 시 Cold Joint', '레미콘 운반(KS F 4009): 비비기 ~ 현장 도착(배출) {{90분}} 이내', '온도 ↑ → 경화속도 ↑ → 이어치기 허용시간 ↓' ] },
-    { h: '시공 시 유의사항', ul: [
-      '이어치기면 [[레이턴스 제거]]·오염물 제거, 표면 거칠게 처리 후 충분히 습윤',
-      '수평이음: 시멘트 페이스트·모르타르 도포 후 신 콘크리트 타설, 충분한 다짐으로 일체화',
-      '허용 이어치기 시간 간격 준수: 외기 25℃ 초과 {{2.0시간}}, 25℃ 이하 {{2.5시간}} 이내 → Cold Joint 방지',
-      '지하 외벽·수조: [[지수판(Water Stop)]]·지수 Tape 설치로 방수 보강',
-      '수직이음 막음판: Metal Lath·Rib Lath 사용 → 거친면 확보, 거푸집 탈형 용이' ] },
-    { h: '개선방안', ul: [
-      '타설계획서에 이음 위치·순서 사전 반영(구조기술자 협의)',
-      '이음면 지연제(표면 응결지연제) 도포 → 고압수 세척으로 거친면 형성',
-      '수팽창 지수재 병용으로 이음부 누수 저감' ] }
+    { h: '정의', def: '[[시공이음]](Construction Joint)이란 시공과정 중 [[작업관계]]로 굳은 콘크리트에 새로운 콘크리트를 [[이어붓기]]함으로써 일체화되지 못해 발생되는 joint로, [[전단력 작은 위치]]에 부재의 [[압축력 직각]] 방향으로 계획·설치하며 구조적 연속성·강도·수밀성을 확보하도록 처리한다.' },
+    { h: '이음위치', ul: ['원칙: [[전단력 작은 위치]]에 설치, 부재의 [[압축력 직각]] 방향으로 이음', '부득이 전단력 큰 위치: 장부·홈(전단키) 또는 철근 보강'], fig: { svg: '<svg viewBox="0 0 560 255"><rect x="40" y="40" width="20" height="120" class="conc"/><rect x="500" y="40" width="20" height="120" class="conc"/><rect x="40" y="60" width="480" height="10" class="conc"/><rect x="60" y="70" width="440" height="22" class="conc"/><rect x="270" y="70" width="20" height="10" class="bx3"/><line x1="230" y1="55" x2="230" y2="95" class="rd dash"/><line x1="330" y1="55" x2="330" y2="95" class="rd dash"/><line x1="60" y1="28" x2="500" y2="28" class="ln2"/><line x1="170" y1="22" x2="170" y2="34" class="ln2"/><line x1="280" y1="22" x2="280" y2="34" class="ln2"/><line x1="390" y1="22" x2="390" y2="34" class="ln2"/><text x="115" y="20" text-anchor="middle" class="s">L/4</text><text x="225" y="20" text-anchor="middle" class="s">L/4</text><text x="335" y="20" text-anchor="middle" class="s">L/4</text><text x="445" y="20" text-anchor="middle" class="s">L/4</text><circle cx="62" cy="80" r="14" fill="none" class="rd dash"/><line x1="40" y1="205" x2="520" y2="205" class="ln2"/><line x1="60" y1="170" x2="500" y2="240" class="bl"/><text x="62" y="165" class="s">+V</text><text x="480" y="250" class="s">−V</text><line x1="62" y1="94" x2="90" y2="130" class="ld"/><circle cx="90" cy="130" r="2" class="dotf"/><text x="95" y="134" class="r">기둥·보 접합부(고정단) 이음 금지</text><line x1="330" y1="95" x2="380" y2="130" class="ld"/><circle cx="380" cy="130" r="2" class="dotf"/><text x="385" y="134" class="s">작은보 폭 b의 2배 이격</text><line x1="280" y1="205" x2="300" y2="180" class="ld"/><circle cx="300" cy="180" r="2" class="dotf"/><text x="305" y="178" class="bl">경간 중앙부 V≈0</text><line x1="280" y1="70" x2="280" y2="48" class="ld"/><circle cx="280" cy="48" r="2" class="dotf"/><text x="286" y="50" class="s">작은보</text></svg>', cap: '[도해 1] 보·슬래브 이음 — 전단력이 작은 경간 중앙부, 작은보 교차 시 작은보 폭 2배 떨어진 곳' } },
+    { h: '부위별 시공이음', ul: ['바닥틀(보·슬래브): [[경간 중앙부]] 부근에서 수직 이음', '큰보에 작은보가 교차: 작은보 폭의 {{2배}} 거리 떨어진 곳([[작은보 폭 2배]])', '기둥·벽 수평이음: 기초·바닥판 상면에서 수평 처리', '아치: 아치 축에 직각 방향으로 설치', '지하 외벽·수조: 수평 이음부 [[지수판(Water Stop)]] 설치로 수밀성 확보'] },
+    { h: '시공줄눈의 시공방법', ul: ['이어치기면 [[레이턴스 제거]]·오염물 제거, 표면 거칠게 처리 후 충분히 습윤', '수평이음: 시멘트 페이스트·모르타르 도포 후 신 콘크리트 타설, 충분한 다짐으로 일체화', '허용 이어치기 시간 간격 준수: 외기 25℃ 초과 {{2.0시간}}, 25℃ 이하 {{2.5시간}} 이내 → Cold Joint 방지', '지하 외벽·수조: [[지수판(Water Stop)]]·지수 Tape 설치로 방수 보강', '수직이음 막음판: Metal Lath·Rib Lath 사용 → 거친면 확보, 거푸집 탈형 용이'], fig: { svg: '<svg viewBox="0 0 560 210"><rect x="60" y="50" width="200" height="110" class="conc"/><rect x="290" y="50" width="200" height="110" class="bx3"/><path d="M260,50 L260,85 L280,85 L280,120 L260,120 L260,160" fill="none" class="ln"/><line x1="270" y1="55" x2="270" y2="155" class="rd dash"/><line x1="60" y1="75" x2="490" y2="75" class="ln"/><line x1="60" y1="140" x2="490" y2="140" class="ln"/><rect x="250" y="148" width="40" height="5" class="bx2"/><text x="160" y="110" text-anchor="middle" class="b">기존 콘크리트</text><text x="390" y="110" text-anchor="middle" class="b">신규 콘크리트</text><line x1="270" y1="100" x2="330" y2="25" class="ld"/><circle cx="330" cy="25" r="2" class="dotf"/><text x="335" y="29" class="r">전단키(Shear Key)·Metal Lath</text><line x1="400" y1="75" x2="440" y2="60" class="ld"/><circle cx="440" cy="60" r="2" class="dotf"/><text x="446" y="64" class="s">관통 철근</text><line x1="285" y1="152" x2="320" y2="190" class="ld"/><circle cx="320" cy="190" r="2" class="dotf"/><text x="325" y="194" class="bl">지수판(Water Stop)</text><line x1="255" y1="65" x2="190" y2="30" class="ld"/><circle cx="190" cy="30" r="2" class="dotf"/><text x="60" y="28" class="s">레이턴스 제거·습윤</text></svg>', cap: '[도해 2] 수직 시공이음 — 전단키·지수판·관통철근으로 일체화·수밀 확보' } },
+    { h: '이음부위의 요구성능', ul: ['구조적 일체성: 전단·휨 응력 전달([[전단키(Shear Key)]]·철근 연속)', '수밀성: 이음부 누수 방지(지수판·지수재)', '내구성: 레이턴스·Cold Joint 없는 밀실한 부착', '외관: 이음선 정렬·마감 일체'], tbl: { head: ['구분', '외기온 25℃ 초과', '외기온 25℃ 이하'], rows: [['허용 이어치기 시간간격', '{{2.0시간}}', '{{2.5시간}}'], ['비비기 ~ 타설 종료', '{{1.5시간}} (90분, 25℃ 이상)', '{{2.0시간}} (120분, 25℃ 미만)']] }, ul2: ['허용 이어치기 시간간격: 하층 비비기 시작 ~ 상층 타설 완료까지의 시간 → 초과 시 Cold Joint', '레미콘 운반(KS F 4009): 비비기 ~ 현장 도착(배출) {{90분}} 이내', '온도 ↑ → 경화속도 ↑ → 이어치기 허용시간 ↓', '개선: 타설계획서에 이음 위치·순서 사전 반영(구조기술자 협의)', '개선: 이음면 지연제(표면 응결지연제) 도포 → 고압수 세척으로 거친면 형성', '개선: 수팽창 지수재 병용으로 이음부 누수 저감'] }
   ],
   effect: '이음부의 구조적 일체성과 수밀성을 확보하여 누수·균열·내력 저하를 방지한다.',
   mnemo: '위치 = 전작·압직·중앙·작보2배 / 처리 = 레·습·키·지 “레습키지”',
   img: [],
-  src: '디테일용어300 No.92 · 한솔 시크릿 마법지 4-3 이음, 핵·마-1 이어치기 한도(25℃ 초과 2.0h / 이하 2.5h) · 기술지침 12.용어 p175(시공이음 위치·처리), 4-4 p8(운반시간 KS F 4009 90분 / KCS 25℃ 이상 90분·미만 120분), 4-3 p52(온도↑ → 이어치기 허용시간↓) · KCS 14 20 10'
+  src: '디테일용어300 No.92 · 한솔 시크릿 마법지 4-3 이음, 핵·마-1 이어치기 한도(25℃ 초과 2.0h / 이하 2.5h) · 기술지침 12.용어 p175(시공이음 위치·처리), 4-4 p8(운반시간 KS F 4009 90분 / KCS 25℃ 이상 90분·미만 120분), 4-3 p52(온도↑ → 이어치기 허용시간↓) · KCS 14 20 10 · 교재: 디테일 용어설명(상) p.552'
 },
 {
   no: 138, cat: '줄눈·양생', type: '용어',
@@ -308,31 +238,16 @@ window.Q = (window.Q || []).concat([
     how: '하중·형상 변화부, 증축부에 설치 → 이격(분리) → [[채움재]]·[[실란트]]·[[지수판]]·[[다웰바]]·커버 설치'
   },
   secs: [
-    { h: '정의', def: '[[Expansion Joint]](신축이음)란 [[온도변화]]에 의한 팽창·수축, [[부동침하]], 진동 등에 의한 구조물의 변형을 흡수하기 위하여 기초 상부부터 구조물을 [[구조체 완전 분리]]하여 설치하는 이음으로, 구속응력을 완화하여 불규칙한 균열을 방지한다.' },
-    { h: '원리 및 도해 — 설치 위치',
-      fig: { svg: '<svg viewBox="0 0 560 220"><rect x="20" y="130" width="110" height="50" class="bx"/><rect x="134" y="50" width="45" height="130" class="bx3"/><rect x="130" y="50" width="4" height="130" class="bx2"/><text x="100" y="200" text-anchor="middle" class="s">(a) 저층·고층 접합</text><rect x="215" y="40" width="50" height="140" class="bx3"/><rect x="269" y="110" width="80" height="70" class="bx"/><rect x="265" y="40" width="4" height="140" class="bx2"/><text x="240" y="36" text-anchor="middle" class="s">Old</text><text x="309" y="105" text-anchor="middle" class="s">New(증축)</text><text x="282" y="200" text-anchor="middle" class="s">(b) 신·구 건축물</text><rect x="380" y="50" width="40" height="130" class="bx3"/><rect x="424" y="130" width="40" height="50" class="bx"/><rect x="468" y="130" width="40" height="50" class="bx"/><rect x="512" y="50" width="40" height="130" class="bx3"/><rect x="420" y="50" width="4" height="130" class="bx2"/><rect x="464" y="130" width="4" height="50" class="bx2"/><rect x="508" y="50" width="4" height="130" class="bx2"/><text x="466" y="200" text-anchor="middle" class="s">(c) 견고한 구조체 사이</text><line x1="20" y1="180" x2="552" y2="180" class="ln"/><line x1="132" y1="90" x2="80" y2="70" class="ld"/><circle cx="80" cy="70" r="2" class="dotf"/><text x="20" y="62" class="r">하중·높이 변화부</text><line x1="267" y1="80" x2="310" y2="60" class="ld"/><circle cx="310" cy="60" r="2" class="dotf"/><text x="300" y="52" class="r">증축 접합부</text><line x1="466" y1="135" x2="466" y2="95" class="ld"/><circle cx="466" cy="95" r="2" class="dotf"/><text x="440" y="88" class="r">E.J</text></svg>',
-        cap: '[도해 1] 하중조건·높이 상이부, 신·구 건물 접합부, 견고한 구조체 사이 저층부' } },
-    { h: '구성요소 도해 — 바닥 신축이음 단면',
-      fig: { svg: '<svg viewBox="0 0 560 200"><rect x="40" y="60" width="220" height="70" class="conc"/><rect x="300" y="60" width="220" height="70" class="conc"/><rect x="260" y="68" width="40" height="62" class="bx3"/><rect x="260" y="60" width="40" height="8" class="bx2"/><path d="M265,130 L265,150 Q280,165 295,150 L295,130" fill="none" class="ln"/><line x1="180" y1="100" x2="380" y2="100" class="ln"/><rect x="300" y="96" width="80" height="8" fill="none" class="ln2 dash"/><text x="150" y="165" class="s">구조체 분리(이격)</text><line x1="280" y1="64" x2="300" y2="25" class="ld"/><circle cx="300" cy="25" r="2" class="dotf"/><text x="305" y="29" class="r">실란트(Sealant)</text><line x1="280" y1="85" x2="200" y2="40" class="ld"/><circle cx="200" cy="40" r="2" class="dotf"/><text x="90" y="36" class="bl">채움재(Filler)</text><line x1="295" y1="150" x2="360" y2="175" class="ld"/><circle cx="360" cy="175" r="2" class="dotf"/><text x="365" y="179" class="s">지수판(Water Stop)</text><line x1="350" y1="100" x2="420" y2="150" class="ld"/><circle cx="420" cy="150" r="2" class="dotf"/><text x="425" y="154" class="s">다웰바(슬리브 측 미끄럼)</text></svg>',
-        cap: '[도해 2] 채움재·실란트·지수판·다웰바 — 수평 이동 허용, 수직 단차 방지' } },
-    { h: '특징 — 줄눈 비교', tbl: { head: ['구분', 'Expansion Joint', 'Control Joint', 'Construction Joint'], rows: [
-      ['목적', '변형 흡수(완전 분리)', '균열 유도', '타설 구획'],
-      ['구조체', '기초 상부부터 분리', '단면 결손', '일체화'],
-      ['원인 대응', '[[온도변화]]·[[부동침하]]·진동', '건조수축·수화열', '작업 중단']] } },
-    { h: '시공 시 유의사항', ul: [
-      '양측 구조체가 서로 구속되지 않도록 이격폭 확보(온도·지진 변위량 산정)',
-      '[[채움재]]·[[실란트]]: 내후성·내구성·방수·방화 성능 고려 선정, 실란트 2면 접착',
-      '지하·지붕부 [[지수판]] 연속 설치, 이음부 누수 방지',
-      '마감재(E.J Cover)는 벽·바닥·천장 선형과 동일하게 처리, 레벨 고려',
-      '[[다웰바]] 한쪽 슬리브·윤활 처리 → 수평 이동 허용' ] },
-    { h: '개선방안', ul: [
-      '내진 E.J: 지진 시 층간변위 고려 이격거리·커버 설계',
-      '설계 단계 구조·건축·설비(배관 신축관) 통합 검토' ] }
+    { h: '정의', def: '[[Expansion Joint]](신축이음)란 콘크리트의 [[건조수축]]과 팽창, 계절의 [[온도변화]]에 의한 변위, 지진, 풍력에 의한 움직임(Wind Sway), 기초의 [[부동침하]] 등으로 인한 [[균열]]을 사전에 방지하기 위해 균열이 예상되는 위치에 [[신축이음재]]를 설치하여 기초 상부부터 [[구조체 완전 분리]]하는 Joint이다.' },
+    { h: '설치 위치', fig: { svg: '<svg viewBox="0 0 560 220"><rect x="20" y="130" width="110" height="50" class="bx"/><rect x="134" y="50" width="45" height="130" class="bx3"/><rect x="130" y="50" width="4" height="130" class="bx2"/><text x="100" y="200" text-anchor="middle" class="s">(a) 저층·고층 접합</text><rect x="215" y="40" width="50" height="140" class="bx3"/><rect x="269" y="110" width="80" height="70" class="bx"/><rect x="265" y="40" width="4" height="140" class="bx2"/><text x="240" y="36" text-anchor="middle" class="s">Old</text><text x="309" y="105" text-anchor="middle" class="s">New(증축)</text><text x="282" y="200" text-anchor="middle" class="s">(b) 신·구 건축물</text><rect x="380" y="50" width="40" height="130" class="bx3"/><rect x="424" y="130" width="40" height="50" class="bx"/><rect x="468" y="130" width="40" height="50" class="bx"/><rect x="512" y="50" width="40" height="130" class="bx3"/><rect x="420" y="50" width="4" height="130" class="bx2"/><rect x="464" y="130" width="4" height="50" class="bx2"/><rect x="508" y="50" width="4" height="130" class="bx2"/><text x="466" y="200" text-anchor="middle" class="s">(c) 견고한 구조체 사이</text><line x1="20" y1="180" x2="552" y2="180" class="ln"/><line x1="132" y1="90" x2="80" y2="70" class="ld"/><circle cx="80" cy="70" r="2" class="dotf"/><text x="20" y="62" class="r">하중·높이 변화부</text><line x1="267" y1="80" x2="310" y2="60" class="ld"/><circle cx="310" cy="60" r="2" class="dotf"/><text x="300" y="52" class="r">증축 접합부</text><line x1="466" y1="135" x2="466" y2="95" class="ld"/><circle cx="466" cy="95" r="2" class="dotf"/><text x="440" y="88" class="r">E.J</text></svg>', cap: '[도해 1] 하중조건·높이 상이부, 신·구 건물 접합부, 견고한 구조체 사이 저층부' } },
+    { h: '설치목적 및 효과', ul: ['구속응력 완화 → [[건조수축]]·[[온도변화]]에 의한 불규칙 균열 방지', '[[부동침하]]·지진·풍력에 의한 상대변위 흡수 → 구조체 손상 방지', '이음부 수밀·내구성 확보 → 누수 방지, 보수·유지관리비 절감'], tbl: { head: ['구분', 'Expansion Joint', 'Control Joint', 'Construction Joint'], rows: [['목적', '변형 흡수(완전 분리)', '균열 유도', '타설 구획'], ['구조체', '기초 상부부터 분리', '단면 결손', '일체화'], ['원인 대응', '[[온도변화]]·[[부동침하]]·진동', '건조수축·수화열', '작업 중단']] } },
+    { h: '설치기준', ul: ['기초 상부부터 상부 구조까지 [[구조체 완전 분리]](보·슬래브·벽 모두 분리)', '이격폭: 온도·지진 변위량을 산정하여 결정', '구성: [[채움재]]·[[실란트]]·[[지수판]]·[[다웰바]]·E.J Cover'], fig: { svg: '<svg viewBox="0 0 560 200"><rect x="40" y="60" width="220" height="70" class="conc"/><rect x="300" y="60" width="220" height="70" class="conc"/><rect x="260" y="68" width="40" height="62" class="bx3"/><rect x="260" y="60" width="40" height="8" class="bx2"/><path d="M265,130 L265,150 Q280,165 295,150 L295,130" fill="none" class="ln"/><line x1="180" y1="100" x2="380" y2="100" class="ln"/><rect x="300" y="96" width="80" height="8" fill="none" class="ln2 dash"/><text x="150" y="165" class="s">구조체 분리(이격)</text><line x1="280" y1="64" x2="300" y2="25" class="ld"/><circle cx="300" cy="25" r="2" class="dotf"/><text x="305" y="29" class="r">실란트(Sealant)</text><line x1="280" y1="85" x2="200" y2="40" class="ld"/><circle cx="200" cy="40" r="2" class="dotf"/><text x="90" y="36" class="bl">채움재(Filler)</text><line x1="295" y1="150" x2="360" y2="175" class="ld"/><circle cx="360" cy="175" r="2" class="dotf"/><text x="365" y="179" class="s">지수판(Water Stop)</text><line x1="350" y1="100" x2="420" y2="150" class="ld"/><circle cx="420" cy="150" r="2" class="dotf"/><text x="425" y="154" class="s">다웰바(슬리브 측 미끄럼)</text></svg>', cap: '[도해 2] 채움재·실란트·지수판·다웰바 — 수평 이동 허용, 수직 단차 방지' } },
+    { h: '시공 시 유의사항', ul: ['양측 구조체가 서로 구속되지 않도록 이격폭 확보(온도·지진 변위량 산정)', '[[채움재]]·[[실란트]]: 내후성·내구성·방수·방화 성능 고려 선정, 실란트 2면 접착', '지하·지붕부 [[지수판]] 연속 설치, 이음부 누수 방지', '마감재(E.J Cover)는 벽·바닥·천장 선형과 동일하게 처리, 레벨 고려', '[[다웰바]] 한쪽 슬리브·윤활 처리 → 수평 이동 허용', '개선: 내진 E.J: 지진 시 층간변위 고려 이격거리·커버 설계', '개선: 설계 단계 구조·건축·설비(배관 신축관) 통합 검토'] }
   ],
   effect: '구조체 분리로 온도·침하·진동 변형을 흡수하여 균열과 누수를 방지하고 구조물 내구성을 확보한다.',
   mnemo: '위치 = 하·증·사(하중변화·증축·사이) / 구성 = 채·실·지·다 “채실지다”',
   img: [],
-  src: '디테일용어300 No.93 · 한솔 시크릿 마법지 4-3 이음, 4-5 면진(이격거리 E/J), 9-1 각 공종 설계(E/J) · KCS 14 20 10'
+  src: '디테일용어300 No.93 · 한솔 시크릿 마법지 4-3 이음, 4-5 면진(이격거리 E/J), 9-1 각 공종 설계(E/J) · KCS 14 20 10 · 교재: 디테일 용어설명(상) p.554'
 },
 {
   no: 139, cat: '줄눈·양생', type: '용어',
@@ -344,32 +259,16 @@ window.Q = (window.Q || []).concat([
     how: '[[개구부 주위]] 등 응력집중부에 줄눈 깊이 [[벽두께 1/5 이상]] 결손 → [[균열 유도]] → [[코킹(실링)]] 처리'
   },
   secs: [
-    { h: '정의', def: '[[Control Joint]](조절줄눈, Dummy Joint)란 구조물의 [[건조수축]]·온도변화 등에 의한 균열을 [[단면 결손]]을 둔 일정 위치로 [[균열 유도]]하여 구조물 단면 및 외관 손상을 최소화하는 줄눈으로, 일반 벽체는 줄눈 깊이(단면 결손 합계) [[벽두께 1/5 이상]], 매스콘크리트는 [[단면 결손율 35% 이상]]·간격 {{4~5m}}로 한다.' },
-    { h: '원리 및 도해 — 설치기준(벽 단면)',
-      fig: { svg: '<svg viewBox="0 0 560 220"><rect x="30" y="70" width="480" height="70" class="conc"/><path d="M110,140 L118,124 L132,124 L140,140 Z" class="bx3"/><line x1="125" y1="70" x2="125" y2="124" class="rd dash"/><path d="M250,70 L258,84 L266,70 Z" class="bx3"/><path d="M243,140 L251,124 L265,124 L273,140 Z" class="bx3"/><line x1="258" y1="84" x2="258" y2="124" class="rd dash"/><path d="M390,70 L398,84 L406,70 Z" class="bx3"/><circle cx="398" cy="105" r="8" class="bx2"/><path d="M383,140 L391,124 L405,124 L413,140 Z" class="bx3"/><line x1="398" y1="84" x2="398" y2="97" class="rd dash"/><line x1="398" y1="113" x2="398" y2="124" class="rd dash"/><line x1="520" y1="70" x2="520" y2="140" class="ln2"/><text x="526" y="110" class="s">t</text><text x="125" y="165" text-anchor="middle" class="bl">t1 ≥ t/5</text><text x="258" y="165" text-anchor="middle" class="bl">t1+t2 ≥ t/5</text><text x="398" y="165" text-anchor="middle" class="bl">t1+t2+t3 ≥ t/5</text><line x1="258" y1="74" x2="300" y2="35" class="ld"/><circle cx="300" cy="35" r="2" class="dotf"/><text x="305" y="39" class="r">Control Joint(V형 홈)</text><line x1="404" y1="105" x2="450" y2="190" class="ld"/><circle cx="450" cy="190" r="2" class="dotf"/><text x="455" y="194" class="s">연질 Pipe</text><line x1="125" y1="100" x2="80" y2="35" class="ld"/><circle cx="80" cy="35" r="2" class="dotf"/><text x="30" y="30" class="r">유도 균열</text><line x1="134" y1="132" x2="170" y2="195" class="ld"/><circle cx="170" cy="195" r="2" class="dotf"/><text x="175" y="199" class="s">줄눈대(홈)·코킹</text></svg>',
-        cap: '[도해 1] 단면 결손 합계 ≥ 벽두께의 1/5 → 결손부로 균열 유도' },
-      flow: ['건조수축·온도응력 발생', '단면 결손부 응력 집중', '줄눈 위치 균열 유도', '타 부위 균열 억제', '코킹 방수'] },
-    { h: '설치 위치 도해 — 벽 입면',
-      fig: { svg: '<svg viewBox="0 0 560 200"><rect x="30" y="30" width="500" height="150" class="conc"/><rect x="110" y="70" width="80" height="60" class="bx"/><rect x="330" y="60" width="70" height="120" class="bx"/><line x1="110" y1="30" x2="110" y2="180" class="rd"/><line x1="190" y1="30" x2="190" y2="180" class="rd"/><line x1="330" y1="30" x2="330" y2="60" class="rd"/><line x1="400" y1="30" x2="400" y2="60" class="rd"/><line x1="470" y1="30" x2="470" y2="180" class="rd"/><text x="150" y="105" text-anchor="middle" class="s">창</text><text x="365" y="125" text-anchor="middle" class="s">문</text><line x1="190" y1="150" x2="240" y2="165" class="ld"/><circle cx="240" cy="165" r="2" class="dotf"/><text x="246" y="169" class="r">개구부 양측</text><line x1="470" y1="100" x2="500" y2="18" class="ld"/><circle cx="500" cy="18" r="2" class="dotf"/><text x="420" y="14" class="r">일정 간격</text><line x1="400" y1="45" x2="440" y2="45" class="ld"/><circle cx="440" cy="45" r="2" class="dotf"/><text x="420" y="58" class="s">문 상부</text></svg>',
-        cap: '[도해 2] 외벽 개구부 주위·일정 간격에 수직 줄눈 배치' },
-      ul: [ '설치 위치: 외벽 [[개구부 주위]](창·문틀), 벽 길이·높이 변화부, 기초·옹벽 등 장대 부위, 배수구 주위', '기능: 건조수축·열팽창 변형 대응, 수화열·온습도 수축 균열 유도' ] },
-    { h: '설치 관리기준 (일반 벽체 / 매스콘크리트)', tbl: { head: ['구분', '단면 결손 기준', '간격·비고'], rows: [
-      ['일반 벽체(건축)', '(t1+t2+t3)/t ≥ {{1/5}} (20%) — [[벽두께 1/5 이상]]', '개구부 주위·변화부·장대부, 외벽 실링'],
-      ['매스콘크리트 벽체(KCS 14 20 42)', '(t1+t2)/T ≥ {{35%}} — [[단면 결손율 35% 이상]]', '간격 {{4~5m}} 기준, 온도균열 확실히 유도']] },
-      ul2: [ '단면 결손율 = 줄눈 결손 깊이 합(t1+t2+…) / 벽 두께(t·T) × 100' ] },
-    { h: '시공 시 유의사항', ul: [
-      '일반 벽체와 매스콘크리트의 결손 기준을 혼동하지 말 것 — 매스에 1/5 기재 시 첨삭 X(기술지침 4-4)',
-      '[[코킹(실링)]]: 외벽 색과 유사한 실링재, 끊김 없이 연속 시공 → 누수 방지',
-      '줄눈 위치 철근 피복두께 확보(줄눈대 깊이만큼 피복 감소 고려)',
-      '줄눈대 설치 시 수직·수평 선형 정렬, 타설 시 변위 방지 고정' ] },
-    { h: '개선방안', ul: [
-      '균열유도재(연질 Pipe·유도판) 매립으로 단면 결손 확보 + 외관 개선',
-      '설계 단계 온도응력 해석으로 줄눈 간격·위치 최적화' ] }
+    { h: '정의', def: '[[Control Joint]](조절줄눈, Dummy Joint)란 구조물의 온도변화에 따른 [[건조수축]] 등에 의한 균열을 일정한 곳으로 유도하기 위해 [[단면 결손]]부위로 [[균열 유도]]하여 구조물의 단면 및 [[외관손상]]을 최소화하는 joint로, 일반 벽체는 줄눈 깊이(단면 결손 합계) [[벽두께 1/5 이상]], 매스콘크리트는 [[단면 결손율 35% 이상]]·간격 {{4~5m}}로 한다.' },
+    { h: '설치 기준', flow: ['건조수축·온도응력 발생', '단면 결손부 응력 집중', '줄눈 위치 균열 유도', '타 부위 균열 억제', '코킹 방수'], fig: { svg: '<svg viewBox="0 0 560 220"><rect x="30" y="70" width="480" height="70" class="conc"/><path d="M110,140 L118,124 L132,124 L140,140 Z" class="bx3"/><line x1="125" y1="70" x2="125" y2="124" class="rd dash"/><path d="M250,70 L258,84 L266,70 Z" class="bx3"/><path d="M243,140 L251,124 L265,124 L273,140 Z" class="bx3"/><line x1="258" y1="84" x2="258" y2="124" class="rd dash"/><path d="M390,70 L398,84 L406,70 Z" class="bx3"/><circle cx="398" cy="105" r="8" class="bx2"/><path d="M383,140 L391,124 L405,124 L413,140 Z" class="bx3"/><line x1="398" y1="84" x2="398" y2="97" class="rd dash"/><line x1="398" y1="113" x2="398" y2="124" class="rd dash"/><line x1="520" y1="70" x2="520" y2="140" class="ln2"/><text x="526" y="110" class="s">t</text><text x="125" y="165" text-anchor="middle" class="bl">t1 ≥ t/5</text><text x="258" y="165" text-anchor="middle" class="bl">t1+t2 ≥ t/5</text><text x="398" y="165" text-anchor="middle" class="bl">t1+t2+t3 ≥ t/5</text><line x1="258" y1="74" x2="300" y2="35" class="ld"/><circle cx="300" cy="35" r="2" class="dotf"/><text x="305" y="39" class="r">Control Joint(V형 홈)</text><line x1="404" y1="105" x2="450" y2="190" class="ld"/><circle cx="450" cy="190" r="2" class="dotf"/><text x="455" y="194" class="s">연질 Pipe</text><line x1="125" y1="100" x2="80" y2="35" class="ld"/><circle cx="80" cy="35" r="2" class="dotf"/><text x="30" y="30" class="r">유도 균열</text><line x1="134" y1="132" x2="170" y2="195" class="ld"/><circle cx="170" cy="195" r="2" class="dotf"/><text x="175" y="199" class="s">줄눈대(홈)·코킹</text></svg>', cap: '[도해 1] 단면 결손 합계 ≥ 벽두께의 1/5 → 결손부로 균열 유도' }, tbl: { head: ['구분', '단면 결손 기준', '간격·비고'], rows: [['일반 벽체(건축)', '(t1+t2+t3)/t ≥ {{1/5}} (20%) — [[벽두께 1/5 이상]]', '개구부 주위·변화부·장대부, 외벽 실링'], ['매스콘크리트 벽체(KCS 14 20 42)', '(t1+t2)/T ≥ {{35%}} — [[단면 결손율 35% 이상]]', '간격 {{4~5m}} 기준, 온도균열 확실히 유도']] }, ul2: ['단면 결손율 = 줄눈 결손 깊이 합(t1+t2+…) / 벽 두께(t·T) × 100'] },
+    { h: '기 능', ul: ['기능: 건조수축·열팽창 변형 대응, 수화열·온습도 수축 균열 유도', '줄눈부에 균열을 집중시켜 타 부위 불규칙 균열 억제 → 단면·[[외관손상]] 최소화', '균열 위치가 정해져 [[코킹(실링)]] 방수·보수 용이'] },
+    { h: '설치위치', ul: ['설치 위치: 외벽 [[개구부 주위]](창·문틀), 벽 길이·높이 변화부, 기초·옹벽 등 장대 부위, 배수구 주위'], fig: { svg: '<svg viewBox="0 0 560 200"><rect x="30" y="30" width="500" height="150" class="conc"/><rect x="110" y="70" width="80" height="60" class="bx"/><rect x="330" y="60" width="70" height="120" class="bx"/><line x1="110" y1="30" x2="110" y2="180" class="rd"/><line x1="190" y1="30" x2="190" y2="180" class="rd"/><line x1="330" y1="30" x2="330" y2="60" class="rd"/><line x1="400" y1="30" x2="400" y2="60" class="rd"/><line x1="470" y1="30" x2="470" y2="180" class="rd"/><text x="150" y="105" text-anchor="middle" class="s">창</text><text x="365" y="125" text-anchor="middle" class="s">문</text><line x1="190" y1="150" x2="240" y2="165" class="ld"/><circle cx="240" cy="165" r="2" class="dotf"/><text x="246" y="169" class="r">개구부 양측</text><line x1="470" y1="100" x2="500" y2="18" class="ld"/><circle cx="500" cy="18" r="2" class="dotf"/><text x="420" y="14" class="r">일정 간격</text><line x1="400" y1="45" x2="440" y2="45" class="ld"/><circle cx="440" cy="45" r="2" class="dotf"/><text x="420" y="58" class="s">문 상부</text></svg>', cap: '[도해 2] 외벽 개구부 주위·일정 간격에 수직 줄눈 배치' } },
+    { h: '시공 시 유의사항', ul: ['일반 벽체와 매스콘크리트의 결손 기준을 혼동하지 말 것 — 매스에 1/5 기재 시 첨삭 X(기술지침 4-4)', '[[코킹(실링)]]: 외벽 색과 유사한 실링재, 끊김 없이 연속 시공 → 누수 방지', '줄눈 위치 철근 피복두께 확보(줄눈대 깊이만큼 피복 감소 고려)', '줄눈대 설치 시 수직·수평 선형 정렬, 타설 시 변위 방지 고정', '개선: 균열유도재(연질 Pipe·유도판) 매립으로 단면 결손 확보 + 외관 개선', '개선: 설계 단계 온도응력 해석으로 줄눈 간격·위치 최적화'] }
   ],
   effect: '불규칙 균열을 줄눈 위치로 유도하여 구조체·외관 손상과 누수를 방지하고 보수비를 절감한다.',
   mnemo: '일반 1/5↑ · 매스 35%↑·4~5m / 위치 = 개·변·장·배 “개변장배”',
   img: [],
-  src: '디테일용어300 No.94 · 한솔 시크릿 마법지 4-3 이음, 4-4 매스(수축이음) · 기술지침 4-4 특수콘크리트 p3·p5(매스 Control Joint: (t1+t2)/T 35% 이상·4~5m 간격, 1/5 기재는 첨삭 X) · KCS 14 20 10, KCS 14 20 42 (원문 “1/5 이하” → 첨삭대로 이상; 1/5는 일반 벽체 기준, 35%는 매스 기준으로 구분)'
+  src: '디테일용어300 No.94 · 한솔 시크릿 마법지 4-3 이음, 4-4 매스(수축이음) · 기술지침 4-4 특수콘크리트 p3·p5(매스 Control Joint: (t1+t2)/T 35% 이상·4~5m 간격, 1/5 기재는 첨삭 X) · KCS 14 20 10, KCS 14 20 42 (원문 “1/5 이하” → 첨삭대로 이상; 1/5는 일반 벽체 기준, 35%는 매스 기준으로 구분) · 교재: 디테일 용어설명(상) p.559'
 },
 {
   no: 140, cat: '줄눈·양생', type: '용어',
@@ -381,31 +280,16 @@ window.Q = (window.Q || []).concat([
     how: 'A·B 구간 타설 → [[Lap Bar]]로 철근 연결 유지 → 약 {{4주 후}} Strip 타설'
   },
   secs: [
-    { h: '정의', def: '[[Delay Joint]](지연줄눈)란 콘크리트 수축 시 구속을 받지 않도록 {{600~900mm}} 폭의 [[Shrinkage Strip]]을 남기고 타설한 후, [[초기 건조수축]]이 상당 부분 진행된 약 [[4주 후 타설]](1개월 내 전체 건조수축의 [[약 40%]] 발생)하여 일체화하는 줄눈으로, 장스팬 건물에서 Expansion Joint를 대체하여 건조수축 균열을 저감한다.' },
-    { h: '원리 및 도해 — 시공방법',
-      fig: [
-        { svg: '<svg viewBox="0 0 560 200"><rect x="30" y="70" width="210" height="50" class="conc"/><rect x="320" y="70" width="210" height="50" class="conc"/><rect x="240" y="70" width="80" height="50" fill="url(#hatch)" class="ln2"/><line x1="40" y1="92" x2="300" y2="92" class="ln"/><line x1="260" y1="98" x2="520" y2="98" class="ln"/><line x1="240" y1="45" x2="320" y2="45" class="ln2"/><line x1="240" y1="40" x2="240" y2="70" class="ln2"/><line x1="320" y1="40" x2="320" y2="70" class="ln2"/><text x="280" y="38" text-anchor="middle" class="r">600~900mm</text><line x1="260" y1="145" x2="300" y2="145" class="ln2"/><text x="135" y="100" text-anchor="middle" class="b">A 구간</text><text x="425" y="112" text-anchor="middle" class="b">B 구간</text><line x1="280" y1="80" x2="380" y2="30" class="ld"/><circle cx="380" cy="30" r="2" class="dotf"/><text x="385" y="34" class="s">Shrinkage Strip(후타설)</text><line x1="280" y1="95" x2="280" y2="145" class="ld"/><circle cx="280" cy="145" r="2" class="dotf"/><text x="250" y="162" class="bl">Lap Bar(겹침이음)</text><line x1="240" y1="110" x2="170" y2="170" class="ld"/><circle cx="170" cy="170" r="2" class="dotf"/><text x="60" y="185" class="s">Metal Lath 막음·청소</text></svg>',
-          cap: '[도해 1] A·B 구간 선타설 → Strip 구간 약 4주 후 타설' },
-        { svg: '<svg viewBox="0 0 560 210"><line x1="60" y1="180" x2="520" y2="180" class="ar"/><line x1="60" y1="180" x2="60" y2="25" class="ar"/><text x="68" y="22" class="s">건조수축량(%)</text><text x="470" y="198" class="s">재령</text><path d="M60,180 C120,110 170,95 220,90 C300,75 400,58 510,50" fill="none" class="bl"/><line x1="200" y1="92" x2="200" y2="180" class="rd dash"/><line x1="60" y1="128" x2="200" y2="128" class="ln2 dash"/><text x="200" y="196" text-anchor="middle" class="r">4주</text><line x1="200" y1="92" x2="250" y2="60" class="ld"/><circle cx="250" cy="60" r="2" class="dotf"/><text x="255" y="58" class="r">Strip 타설 시점</text><line x1="130" y1="110" x2="110" y2="60" class="ld"/><circle cx="110" cy="60" r="2" class="dotf"/><text x="70" y="52" class="s">초기 급속 수축</text><line x1="420" y1="56" x2="440" y2="100" class="ld"/><circle cx="440" cy="100" r="2" class="dotf"/><text x="400" y="118" class="s">이후 수축 완만</text></svg>',
-          cap: '[도해 2] 1개월 내 전체 건조수축의 약 40% 발생 → 이후 타설로 구속 수축 감소' } ] },
-    { h: '특징', tbl: { head: ['장점', '단점'], rows: [
-      ['[[신축줄눈 대체]] → E.J 마감·유지관리비 저감', '거푸집·동바리 존치기간 길어짐'],
-      ['초기 건조수축 균열 저감', 'Strip 부위 오염·이물질 유입 우려'],
-      ['구조 일체성 확보(최종)', '기상조건·후속공정 간섭, 공정 관리 복잡']] } },
-    { h: '시공 시 유의사항', ul: [
-      '선타설 단부 Metal Lath 막음 → 거친면 확보, 타설 전 이음부 청소 철저',
-      '노출 철근·[[Lap Bar]] 보양(녹·오염 방지), 이음길이 확보',
-      'Strip 하부 동바리는 Strip 타설·강도 발현 후 해체',
-      '접합부 방수 처리는 내·외부 모두 실시, 무수축 콘크리트(팽창재) 적용 검토',
-      '타설 시 선타설면보다 약간 높게 타설 후 마감 → 단차·침하 방지' ] },
-    { h: '개선방안', ul: [
-      '팽창재·수축저감제 사용으로 Strip 콘크리트 수축 최소화',
-      'BIM 공정계획에 Strip 타설 시기·동바리 존치 반영' ] }
+    { h: '정의', def: '[[Delay Joint]](지연줄눈)란 콘크리트가 [[건조수축]]에 대해서 내·외부의 구속을 받지 않도록 {{600~900mm}} 폭의 [[Shrinkage Strip]]을 두고 콘크리트를 타설하고 [[초기수축]]을 기다린 후(약 [[4주 후 타설]], 1개월 내 전체 건조수축의 [[약 40%]] 발생) 남겨둔 부분을 콘크리트로 [[채워 처리]]하는 joint로, 장스팬 건물에서 Expansion Joint를 대체하여 건조수축 균열을 저감한다.' },
+    { h: '설치 방법', ul: ['장스팬 구조물 중간에 [[Shrinkage Strip]] 폭 {{600~900mm}}를 남김', '양측 구간 철근은 [[Lap Bar]]로 연결 유지, 선타설 단부 Metal Lath 막음', 'Strip 하부 동바리는 Strip 타설·강도 발현 후 해체'], fig: { svg: '<svg viewBox="0 0 560 200"><rect x="30" y="70" width="210" height="50" class="conc"/><rect x="320" y="70" width="210" height="50" class="conc"/><rect x="240" y="70" width="80" height="50" fill="url(#hatch)" class="ln2"/><line x1="40" y1="92" x2="300" y2="92" class="ln"/><line x1="260" y1="98" x2="520" y2="98" class="ln"/><line x1="240" y1="45" x2="320" y2="45" class="ln2"/><line x1="240" y1="40" x2="240" y2="70" class="ln2"/><line x1="320" y1="40" x2="320" y2="70" class="ln2"/><text x="280" y="38" text-anchor="middle" class="r">600~900mm</text><line x1="260" y1="145" x2="300" y2="145" class="ln2"/><text x="135" y="100" text-anchor="middle" class="b">A 구간</text><text x="425" y="112" text-anchor="middle" class="b">B 구간</text><line x1="280" y1="80" x2="380" y2="30" class="ld"/><circle cx="380" cy="30" r="2" class="dotf"/><text x="385" y="34" class="s">Shrinkage Strip(후타설)</text><line x1="280" y1="95" x2="280" y2="145" class="ld"/><circle cx="280" cy="145" r="2" class="dotf"/><text x="250" y="162" class="bl">Lap Bar(겹침이음)</text><line x1="240" y1="110" x2="170" y2="170" class="ld"/><circle cx="170" cy="170" r="2" class="dotf"/><text x="60" y="185" class="s">Metal Lath 막음·청소</text></svg>', cap: '[도해 1] A·B 구간 선타설 → Strip 구간 약 4주 후 타설' } },
+    { h: 'Delay Joint의 시공순서', flow: ['A·B 구간 선타설', 'Strip 존치(Lap Bar·동바리 유지)', '초기 건조수축 진행(약 4주)', '이음부 청소·습윤', 'Strip 콘크리트 타설·양생', '동바리 해체'], fig: { svg: '<svg viewBox="0 0 560 210"><line x1="60" y1="180" x2="520" y2="180" class="ar"/><line x1="60" y1="180" x2="60" y2="25" class="ar"/><text x="68" y="22" class="s">건조수축량(%)</text><text x="470" y="198" class="s">재령</text><path d="M60,180 C120,110 170,95 220,90 C300,75 400,58 510,50" fill="none" class="bl"/><line x1="200" y1="92" x2="200" y2="180" class="rd dash"/><line x1="60" y1="128" x2="200" y2="128" class="ln2 dash"/><text x="200" y="196" text-anchor="middle" class="r">4주</text><line x1="200" y1="92" x2="250" y2="60" class="ld"/><circle cx="250" cy="60" r="2" class="dotf"/><text x="255" y="58" class="r">Strip 타설 시점</text><line x1="130" y1="110" x2="110" y2="60" class="ld"/><circle cx="110" cy="60" r="2" class="dotf"/><text x="70" y="52" class="s">초기 급속 수축</text><line x1="420" y1="56" x2="440" y2="100" class="ld"/><circle cx="440" cy="100" r="2" class="dotf"/><text x="400" y="118" class="s">이후 수축 완만</text></svg>', cap: '[도해 2] 1개월 내 전체 건조수축의 약 40% 발생 → 이후 타설로 구속 수축 감소' } },
+    { h: '특징', tbl: { head: ['장점', '단점'], rows: [['[[신축줄눈 대체]] → E.J 마감·유지관리비 저감', '거푸집·동바리 존치기간 길어짐'], ['초기 건조수축 균열 저감', 'Strip 부위 오염·이물질 유입 우려'], ['구조 일체성 확보(최종)', '기상조건·후속공정 간섭, 공정 관리 복잡']] } },
+    { h: '시공 시 유의사항', ul: ['선타설 단부 Metal Lath 막음 → 거친면 확보, 타설 전 이음부 청소 철저', '노출 철근·[[Lap Bar]] 보양(녹·오염 방지), 이음길이 확보', 'Strip 하부 동바리는 Strip 타설·강도 발현 후 해체', '접합부 방수 처리는 내·외부 모두 실시, 무수축 콘크리트(팽창재) 적용 검토', '타설 시 선타설면보다 약간 높게 타설 후 마감 → 단차·침하 방지', '개선: 팽창재·수축저감제 사용으로 Strip 콘크리트 수축 최소화', '개선: BIM 공정계획에 Strip 타설 시기·동바리 존치 반영'] }
   ],
   effect: '초기 건조수축을 구속 없이 해소하여 장스팬 구조물의 균열을 저감하고 신축줄눈 설치·유지 비용을 줄인다.',
   mnemo: '6~9백 · 4주 · 40% “육구사사” / 장 = 대체·균열↓, 단 = 동바리·오염',
   img: [],
-  src: '디테일용어300 No.95 · 한솔 시크릿 마법지 4-3 이음(Delay Joint) · KCS 14 20 10'
+  src: '디테일용어300 No.95 · 한솔 시크릿 마법지 4-3 이음(Delay Joint) · KCS 14 20 10 · 교재: 디테일 용어설명(상) p.560'
 },
 {
   no: 141, cat: '줄눈·양생', type: '용어',
@@ -417,64 +301,37 @@ window.Q = (window.Q || []).concat([
     how: '[[살수·습포]]·담수·막양생으로 [[수분 증발 방지]], 15℃ 이상 기준 [[보통포틀랜드 5일]]·[[혼합시멘트 7일]]·[[조강 3일]]'
   },
   secs: [
-    { h: '정의', def: '[[습윤양생]]기간이란 콘크리트 타설 후 경화에 필요한 수분을 공급·유지하기 위하여 습윤 상태를 보존해야 하는 최소 기간으로, 수화속도가 다른 시멘트 종류와 [[일평균기온]]에 따라 정하며 일평균 15℃ 이상에서 [[보통포틀랜드 5일]], [[혼합시멘트 7일]], [[조강 3일]] 이상이다.' },
-    { h: '습윤양생 기간 표준 (KCS 14 20 10)', tbl: { head: ['일평균기온', '보통포틀랜드', '고로슬래그·플라이애시 시멘트(2종)', '조강포틀랜드'], rows: [
-      ['15℃ 이상', '{{5일}}', '{{7일}}', '{{3일}}'],
-      ['10℃ 이상', '{{7일}}', '{{9일}}', '{{4일}}'],
-      ['5℃ 이상', '{{9일}}', '{{12일}}', '{{5일}}']] } },
-    { h: '원리 및 도해 — 기간 비교',
-      fig: { svg: '<svg viewBox="0 0 560 240"><line x1="50" y1="200" x2="530" y2="200" class="ln"/><line x1="50" y1="200" x2="50" y2="40" class="ln"/><text x="56" y="36" class="s">기간(일)</text><rect x="80" y="164" width="34" height="36" class="bx3"/><rect x="118" y="140" width="34" height="60" class="bx"/><rect x="156" y="116" width="34" height="84" class="bx2"/><rect x="240" y="152" width="34" height="48" class="bx3"/><rect x="278" y="116" width="34" height="84" class="bx"/><rect x="316" y="92" width="34" height="108" class="bx2"/><rect x="400" y="140" width="34" height="60" class="bx3"/><rect x="438" y="92" width="34" height="108" class="bx"/><rect x="476" y="56" width="34" height="144" class="bx2"/><text x="135" y="218" text-anchor="middle" class="b">15℃ 이상</text><text x="295" y="218" text-anchor="middle" class="b">10℃ 이상</text><text x="455" y="218" text-anchor="middle" class="b">5℃ 이상</text><text x="97" y="160" text-anchor="middle" class="s">3</text><text x="135" y="136" text-anchor="middle" class="s">5</text><text x="173" y="112" text-anchor="middle" class="s">7</text><text x="257" y="148" text-anchor="middle" class="s">4</text><text x="295" y="112" text-anchor="middle" class="s">7</text><text x="333" y="88" text-anchor="middle" class="s">9</text><text x="417" y="136" text-anchor="middle" class="s">5</text><text x="455" y="88" text-anchor="middle" class="s">9</text><text x="493" y="52" text-anchor="middle" class="s">12</text><line x1="97" y1="180" x2="70" y2="70" class="ld"/><circle cx="70" cy="70" r="2" class="dotf"/><text x="64" y="62" class="g">조강(최단)</text><line x1="135" y1="170" x2="200" y2="60" class="ld"/><circle cx="200" cy="60" r="2" class="dotf"/><text x="160" y="52" class="b">보통포틀랜드</text><line x1="493" y1="100" x2="420" y2="40" class="ld"/><circle cx="420" cy="40" r="2" class="dotf"/><text x="330" y="36" class="r">혼합시멘트(최장)</text></svg>',
-        cap: '[도해] 기온이 낮을수록·혼합시멘트일수록 습윤양생기간 증가 (조강 < 보통 < 혼합)' },
-      ul: [ '혼합시멘트: 잠재수경성·포졸란 반응이 느려 장기간 수분 필요', '저온: 수화속도 저하 → 기간 연장' ] },
-    { h: '시공 시 유의사항', ul: [
-      '타설 후 경화 전까지 직사광선·바람에 의한 [[수분 증발 방지]](양생포·시트 덮기)',
-      '표면을 손상하지 않을 정도로 경화하면 [[살수·습포]]·담수로 습윤 유지',
-      '거푸집판 건조 우려 시 거푸집에도 살수, 막양생제는 블리딩 종료 후 살포',
-      '양생 기간 중 진동·충격·과하중 금지',
-      '서중콘크리트: {{24시간}} 노출면 습윤 + {{5일 이상}} 습윤양생' ] },
-    { h: '개선방안', ul: [
-      '자동 살수(스프링클러)·보습 양생포 사용으로 습윤 유지 품질 균일화',
-      '무선 온·습도 센서로 양생 이력 관리, 적산온도 연계 양생기간 판단' ] }
+    { h: '정의', def: '[[습윤양생]]이란 구조적 안전성, [[소요의 강도]], 내구성, 수밀성, 균열저항성, 철근 혹은 강재 보호성능, 경제성 등을 얻을 수 있도록 응결이 끝난 후 물을 [[직접 뿌리는]] 양생으로, 습윤 상태를 보존해야 하는 최소 기간은 수화속도가 다른 시멘트 종류와 [[일평균기온]]에 따라 정하며 일평균 15℃ 이상에서 [[보통포틀랜드 5일]], [[혼합시멘트 7일]], [[조강 3일]] 이상이다.' },
+    { h: '습윤양생 방법', ul: ['살수: 표면을 손상하지 않을 정도로 경화한 후 물을 직접 뿌림', '습포: 양생포·마대를 덮고 수시 살수하여 습윤 유지', '담수: 슬래브 상면에 물을 가두어 양생', '막양생: 살수 곤란 부위는 양생제 살포로 수분 증발 방지'] },
+    { h: '습윤양생 기간의 표준', ul: ['혼합시멘트: 잠재수경성·포졸란 반응이 느려 장기간 수분 필요', '저온: 수화속도 저하 → 기간 연장'], fig: { svg: '<svg viewBox="0 0 560 240"><line x1="50" y1="200" x2="530" y2="200" class="ln"/><line x1="50" y1="200" x2="50" y2="40" class="ln"/><text x="56" y="36" class="s">기간(일)</text><rect x="80" y="164" width="34" height="36" class="bx3"/><rect x="118" y="140" width="34" height="60" class="bx"/><rect x="156" y="116" width="34" height="84" class="bx2"/><rect x="240" y="152" width="34" height="48" class="bx3"/><rect x="278" y="116" width="34" height="84" class="bx"/><rect x="316" y="92" width="34" height="108" class="bx2"/><rect x="400" y="140" width="34" height="60" class="bx3"/><rect x="438" y="92" width="34" height="108" class="bx"/><rect x="476" y="56" width="34" height="144" class="bx2"/><text x="135" y="218" text-anchor="middle" class="b">15℃ 이상</text><text x="295" y="218" text-anchor="middle" class="b">10℃ 이상</text><text x="455" y="218" text-anchor="middle" class="b">5℃ 이상</text><text x="97" y="160" text-anchor="middle" class="s">3</text><text x="135" y="136" text-anchor="middle" class="s">5</text><text x="173" y="112" text-anchor="middle" class="s">7</text><text x="257" y="148" text-anchor="middle" class="s">4</text><text x="295" y="112" text-anchor="middle" class="s">7</text><text x="333" y="88" text-anchor="middle" class="s">9</text><text x="417" y="136" text-anchor="middle" class="s">5</text><text x="455" y="88" text-anchor="middle" class="s">9</text><text x="493" y="52" text-anchor="middle" class="s">12</text><line x1="97" y1="180" x2="70" y2="70" class="ld"/><circle cx="70" cy="70" r="2" class="dotf"/><text x="64" y="62" class="g">조강(최단)</text><line x1="135" y1="170" x2="200" y2="60" class="ld"/><circle cx="200" cy="60" r="2" class="dotf"/><text x="160" y="52" class="b">보통포틀랜드</text><line x1="493" y1="100" x2="420" y2="40" class="ld"/><circle cx="420" cy="40" r="2" class="dotf"/><text x="330" y="36" class="r">혼합시멘트(최장)</text></svg>', cap: '[도해] 기온이 낮을수록·혼합시멘트일수록 습윤양생기간 증가 (조강 < 보통 < 혼합)' }, tbl: { head: ['일평균기온', '보통포틀랜드', '고로슬래그·플라이애시 시멘트(2종)', '조강포틀랜드'], rows: [['15℃ 이상', '{{5일}}', '{{7일}}', '{{3일}}'], ['10℃ 이상', '{{7일}}', '{{9일}}', '{{4일}}'], ['5℃ 이상', '{{9일}}', '{{12일}}', '{{5일}}']] } },
+    { h: '습윤양생의 영향', ul: ['충분한 습윤: 수화반응 지속 → 강도·수밀성·내구성 향상', '[[초기 건조]]: 수화 정지 → 강도 저하, 소성수축·건조수축 균열', '표면 건조: 표층부 공극 증가 → 중성화·염해 저항성 저하'] },
+    { h: '양생 시 유의사항', ul: ['타설 후 경화 전까지 직사광선·바람에 의한 [[수분 증발 방지]](양생포·시트 덮기)', '표면을 손상하지 않을 정도로 경화하면 [[살수·습포]]·담수로 습윤 유지', '거푸집판 건조 우려 시 거푸집에도 살수, 막양생제는 블리딩 종료 후 살포', '양생 기간 중 진동·충격·과하중 금지', '서중콘크리트: {{24시간}} 노출면 습윤 + {{5일 이상}} 습윤양생', '개선: 자동 살수(스프링클러)·보습 양생포 사용으로 습윤 유지 품질 균일화', '개선: 무선 온·습도 센서로 양생 이력 관리, 적산온도 연계 양생기간 판단'] }
   ],
   effect: '충분한 수분 공급으로 수화반응을 지속시켜 강도·수밀성을 확보하고 초기 건조수축 균열을 방지한다.',
   mnemo: '15℃ = 보5·혼7·조3 / 10℃ = 7·9·4 / 5℃ = 9·12·5 “오칠삼 칠구사 구십이오”',
   img: [],
-  src: '디테일용어300 (원본 답안 없음) · 한솔 시크릿 마법지 4-3 양생(습윤양생) · KCS 14 20 10 습윤양생 표준기간'
+  src: '디테일용어300 (원본 답안 없음) · 한솔 시크릿 마법지 4-3 양생(습윤양생) · KCS 14 20 10 습윤양생 표준기간 · 교재: 디테일 용어설명(상) p.565'
 },
 {
   no: 142, cat: '줄눈·양생', type: '용어',
   title: '현장 봉함(밀봉)양생',
   key: ['봉함양생', '수분 증발 억제', '비닐 Sheet 양생', '피막(막)양생', '블리딩 종료 후', '2회 교차 도포', '초기 건조수축', '수화작용 지속'],
   www: {
-    what: '콘크리트 표면을 시트·피막으로 덮어 외기와 차단하는 [[봉함양생]](Sealed curing)',
+    what: '공사현장에서 기온 변화에 따르며 수분 발산이 없는 상태로 행하는 [[봉함양생]](공시체·구조체 밀봉 양생)',
     why: '[[수분 증발 억제]]로 [[수화작용 지속]], [[초기 건조수축]]·소성수축 균열 방지',
     how: '[[비닐 Sheet 양생]](물리적 차단) 또는 [[블리딩 종료 후]] 양생제 [[2회 교차 도포]]하는 [[피막(막)양생]](화학적 차단)'
   },
   secs: [
-    { h: '정의', def: '[[봉함양생]]이란 콘크리트 타설 후 표면을 비닐 시트 등의 덮개나 양생제 피막으로 외기와 차단하여 내부 수분의 [[수분 증발 억제]]를 통해 [[수화작용 지속]]과 [[초기 건조수축]]·균열 방지를 도모하는 양생 방법으로, 살수가 곤란한 대면적·연직면에 유리하다.' },
-    { h: '원리 및 도해 — 종류',
-      fig: { svg: '<svg viewBox="0 0 560 215"><rect x="20" y="110" width="230" height="55" class="conc"/><path d="M20,104 Q60,94 100,104 T180,104 T250,104" fill="none" class="bl"/><path d="M20,98 Q60,88 100,98 T180,98 T250,98" fill="none" class="bl"/><rect x="18" y="92" width="16" height="14" class="bx2"/><rect x="236" y="92" width="16" height="14" class="bx2"/><line x1="30" y1="140" x2="240" y2="140" class="ln2 dash"/><text x="135" y="190" text-anchor="middle" class="b">비닐 Sheet 양생</text><rect x="300" y="110" width="230" height="55" class="conc"/><line x1="300" y1="107" x2="530" y2="107" class="rd"/><rect x="405" y="25" width="20" height="18" class="bx"/><line x1="415" y1="43" x2="390" y2="95" class="ar"/><line x1="415" y1="43" x2="415" y2="95" class="ar"/><line x1="415" y1="43" x2="440" y2="95" class="ar"/><line x1="310" y1="140" x2="520" y2="140" class="ln2 dash"/><text x="415" y="190" text-anchor="middle" class="b">피막(막)양생</text><line x1="100" y1="96" x2="120" y2="50" class="ld"/><circle cx="120" cy="50" r="2" class="dotf"/><text x="80" y="42" class="bl">이중 비닐 Sheet(겹침)</text><line x1="244" y1="96" x2="270" y2="70" class="ld"/><circle cx="270" cy="70" r="2" class="dotf"/><text x="230" y="62" class="s">단부 고정</text><line x1="500" y1="107" x2="520" y2="70" class="ld"/><circle cx="520" cy="70" r="2" class="dotf"/><text x="470" y="62" class="r">피막</text><line x1="425" y1="34" x2="470" y2="25" class="ld"/><circle cx="470" cy="25" r="2" class="dotf"/><text x="475" y="29" class="s">분무기 2회 교차</text><line x1="340" y1="107" x2="320" y2="70" class="ld"/><circle cx="320" cy="70" r="2" class="dotf"/><text x="300" y="62" class="s">블리딩 종료 후</text></svg>',
-        cap: '[도해] 비닐 Sheet(물리적 차단) / 피막양생제 분무(화학적 차단)' } },
-    { h: '특징 — 종류별 비교', tbl: { head: ['구분', '[[비닐 Sheet 양생]]', '[[피막(막)양생]]'], rows: [
-      ['원리', '물리적으로 수분·공기 차단', '양생제 피막으로 화학적 수분 차단'],
-      ['적용', 'Slab·기초 등 평탄한 면', '도로 포장·대면적·연직면'],
-      ['장점', '저렴, 보온 효과 병행', '살수 곤란 부위 적용, 인력 절감'],
-      ['단점', '바람에 의한 들뜸·찢어짐', '후속 마감(타일·방수) 부착력 저하 우려']] } },
-    { h: '시공 시 유의사항', ul: [
-      '피막양생제는 [[블리딩 종료 후]] 표면 물기가 없어진 직후 살포, [[2회 교차 도포]]로 균일 피막',
-      'Sheet는 겹침부 밀착·단부 고정, 찢어짐·들뜸 즉시 보수',
-      '타설·보양 후 충격·진동·보행 금지',
-      '설계기준 습윤양생 기간 준수(보통포틀랜드 15℃ 이상 {{5일}})',
-      '후속 마감 부위는 피막 제거 또는 부착성 확인 후 시공' ] },
-    { h: '목적 및 개선방안', ul: [
-      '목적: 소요 강도·내구성 확보, 균열·동해 방지, 수밀성 향상',
-      '개선: 보습 양생포(흡수층+차단층) 사용으로 습윤·봉함 동시 확보',
-      '개선: 수분 증발량 측정(증발률 관리)으로 양생 착수 시점 판단' ] }
+    { h: '정의', def: '[[현장 봉함양생]]이란 공사현장에서 콘크리트 온도가 [[기온의 변화]]에 따르도록 하면서 콘크리트로부터 [[수분의 발산이 없는]] 상태에서 행하는 [[콘크리트 공시체의 양생]]으로, 구조체와 같은 온도이력을 주어 구조체 강도 추정·거푸집 해체시기 판단에 쓰며, 구조체에 적용하는 봉함(밀봉)양생은 표면을 비닐 시트나 양생제 피막으로 외기와 차단하여 [[수분 증발 억제]]로 [[수화작용 지속]]과 [[초기 건조수축]]·균열 방지를 도모한다.' },
+    { h: '양생의 종류', tbl: { head: ['구분', '방법', '용도'], rows: [['표준양생', '{{20±2℃}} 수중 또는 습윤 상태', '배합강도·받아들이기 품질검사'], ['현장 수중양생', '현장 수조에서 기온 변화에 따르는 수중 양생', '구조체 강도 추정'], ['[[현장 봉함양생]]', '공시체를 밀봉하여 수분 발산 없이 기온 변화에 따라 양생', '구조체 강도 추정·거푸집 해체시기 판단']] }, ul2: ['구조체 양생: 습윤양생 / 봉함(밀봉)양생 / 보온·가열양생 / 증기양생'] },
+    { h: '밀봉양생 종류', fig: { svg: '<svg viewBox="0 0 560 215"><rect x="20" y="110" width="230" height="55" class="conc"/><path d="M20,104 Q60,94 100,104 T180,104 T250,104" fill="none" class="bl"/><path d="M20,98 Q60,88 100,98 T180,98 T250,98" fill="none" class="bl"/><rect x="18" y="92" width="16" height="14" class="bx2"/><rect x="236" y="92" width="16" height="14" class="bx2"/><line x1="30" y1="140" x2="240" y2="140" class="ln2 dash"/><text x="135" y="190" text-anchor="middle" class="b">비닐 Sheet 양생</text><rect x="300" y="110" width="230" height="55" class="conc"/><line x1="300" y1="107" x2="530" y2="107" class="rd"/><rect x="405" y="25" width="20" height="18" class="bx"/><line x1="415" y1="43" x2="390" y2="95" class="ar"/><line x1="415" y1="43" x2="415" y2="95" class="ar"/><line x1="415" y1="43" x2="440" y2="95" class="ar"/><line x1="310" y1="140" x2="520" y2="140" class="ln2 dash"/><text x="415" y="190" text-anchor="middle" class="b">피막(막)양생</text><line x1="100" y1="96" x2="120" y2="50" class="ld"/><circle cx="120" cy="50" r="2" class="dotf"/><text x="80" y="42" class="bl">이중 비닐 Sheet(겹침)</text><line x1="244" y1="96" x2="270" y2="70" class="ld"/><circle cx="270" cy="70" r="2" class="dotf"/><text x="230" y="62" class="s">단부 고정</text><line x1="500" y1="107" x2="520" y2="70" class="ld"/><circle cx="520" cy="70" r="2" class="dotf"/><text x="470" y="62" class="r">피막</text><line x1="425" y1="34" x2="470" y2="25" class="ld"/><circle cx="470" cy="25" r="2" class="dotf"/><text x="475" y="29" class="s">분무기 2회 교차</text><line x1="340" y1="107" x2="320" y2="70" class="ld"/><circle cx="320" cy="70" r="2" class="dotf"/><text x="300" y="62" class="s">블리딩 종료 후</text></svg>', cap: '[도해] 비닐 Sheet(물리적 차단) / 피막양생제 분무(화학적 차단)' }, tbl: { head: ['구분', '[[비닐 Sheet 양생]]', '[[피막(막)양생]]'], rows: [['원리', '물리적으로 수분·공기 차단', '양생제 피막으로 화학적 수분 차단'], ['적용', 'Slab·기초 등 평탄한 면', '도로 포장·대면적·연직면'], ['장점', '저렴, 보온 효과 병행', '살수 곤란 부위 적용, 인력 절감'], ['단점', '바람에 의한 들뜸·찢어짐', '후속 마감(타일·방수) 부착력 저하 우려']] } },
+    { h: '밀봉양생의 적용', ul: ['공시체: 구조체와 같은 온도이력 → 구조체 강도 추정, 거푸집·동바리 해체시기 판단', '구조체: 살수가 곤란한 대면적 Slab·연직면·도로 포장', '한중기: 보온 Sheet 병용으로 수분·열 손실 동시 차단', '목적: 소요 강도·내구성 확보, 균열·동해 방지, 수밀성 향상'] },
+    { h: '양생 시 유의사항', ul: ['피막양생제는 [[블리딩 종료 후]] 표면 물기가 없어진 직후 살포, [[2회 교차 도포]]로 균일 피막', 'Sheet는 겹침부 밀착·단부 고정, 찢어짐·들뜸 즉시 보수', '타설·보양 후 충격·진동·보행 금지', '설계기준 습윤양생 기간 준수(보통포틀랜드 15℃ 이상 {{5일}})', '후속 마감 부위는 피막 제거 또는 부착성 확인 후 시공', '개선: 보습 양생포(흡수층+차단층) 사용으로 습윤·봉함 동시 확보', '개선: 수분 증발량 측정(증발률 관리)으로 양생 착수 시점 판단'] }
   ],
   effect: '표면 수분 증발을 차단하여 수화를 지속시키고 초기 건조수축·소성수축 균열을 예방한다.',
   mnemo: '시트 = 물리·평면 / 피막 = 화학·대면적·블리딩 후·2회 “시물피화”',
   img: [],
-  src: '디테일용어300 No.96 · 한솔 시크릿 마법지 4-3 양생(피막양생) · KCS 14 20 10'
+  src: '디테일용어300 No.96 · 한솔 시크릿 마법지 4-3 양생(피막양생) · KCS 14 20 10 · 교재: 디테일 용어설명(상) p.566'
 },
 {
   no: 143, cat: '특수콘크리트', type: '용어',
@@ -486,31 +343,16 @@ window.Q = (window.Q || []).concat([
     how: '[[AE콘크리트]]·[[W/B 60% 이하]] → [[타설온도 5~20℃]] → 보온·가열양생으로 [[초기강도 5MPa]] 확보 → [[적산온도]] 관리'
   },
   secs: [
-    { h: '정의', def: '[[한중콘크리트]]란 타설일의 [[일평균기온 4℃ 이하]] 또는 타설 완료 후 {{24시간}} 동안 일최저기온 {{0℃ 이하}}가 예상되는 조건에서 시공하는 콘크리트로, 응결·경화 지연 및 [[초기동해]]의 우려가 있으므로 [[AE콘크리트]] 사용, [[타설온도 5~20℃]] 확보, 압축강도 [[초기강도 5MPa]] 이상이 될 때까지 보온양생해야 한다.' },
-    { h: '원리 및 도해 — 월별 기온과 적용범위',
-      fig: { svg: '<svg viewBox="0 0 560 230"><line x1="50" y1="30" x2="50" y2="205" class="ln"/><line x1="50" y1="160" x2="520" y2="160" class="ln2"/><text x="44" y="44" text-anchor="end" class="s">30</text><text x="44" y="84" text-anchor="end" class="s">20</text><text x="44" y="124" text-anchor="end" class="s">10</text><text x="44" y="164" text-anchor="end" class="s">0</text><text x="44" y="204" text-anchor="end" class="s">-10</text><text x="56" y="24" class="s">기온(℃)</text><rect x="60" y="144" width="75" height="40" fill="url(#hatch)"/><rect x="468" y="144" width="40" height="40" fill="url(#hatch)"/><rect x="292" y="40" width="58" height="20" fill="url(#hatch)"/><polyline points="60,172 100,164 140,140 180,112 220,92 260,72 300,58 340,54 380,76 420,104 460,132 500,160" fill="none" class="bl"/><line x1="50" y1="144" x2="520" y2="144" class="rd dash"/><line x1="50" y1="60" x2="520" y2="60" class="rd dash"/><text x="60" y="222" class="s">1월</text><text x="290" y="222" class="s">7월</text><text x="490" y="222" class="s">12월</text><text x="525" y="148" class="r">4℃</text><text x="525" y="64" class="r">25℃</text><line x1="90" y1="170" x2="120" y2="195" class="ld"/><circle cx="120" cy="195" r="2" class="dotf"/><text x="126" y="199" class="r">한중(일평균 4℃ 이하)</text><line x1="320" y1="50" x2="380" y2="30" class="ld"/><circle cx="380" cy="30" r="2" class="dotf"/><text x="385" y="34" class="r">서중(일평균 25℃ 초과)</text><line x1="200" y1="102" x2="160" y2="70" class="ld"/><circle cx="160" cy="70" r="2" class="dotf"/><text x="110" y="62" class="g">보통 콘크리트</text><line x1="488" y1="150" x2="470" y2="115" class="ld"/><circle cx="470" cy="115" r="2" class="dotf"/><text x="440" y="108" class="r">한중</text></svg>',
-        cap: '[도해] 일평균기온 4℃ 이하 구간(12~3월 전후) = 한중콘크리트 적용' } },
-    { h: '관리기준 및 시공 시 유의사항 (KCS 14 20 40)', tbl: { head: ['구분', '내용'], rows: [
-      ['적용범위', '[[일평균기온 4℃ 이하]] 또는 타설 후 {{24시간}} 일최저기온 {{0℃ 이하}} 예상'],
-      ['재료·배합', '[[AE콘크리트]] 원칙(AE제·AE감수제), 조강시멘트, [[W/B 60% 이하]], 단위수량 최소화'],
-      ['재료 가열', '물·골재 가열(시멘트 직접 가열 금지), 동결 골재 사용 금지'],
-      ['타설', '[[타설온도 5~20℃]], 기상 가혹·얇은 부재 최저 {{10℃}} 정도 확보'],
-      ['초기양생', '압축강도 {{5MPa}} 확보까지 콘크리트 온도 {{5℃ 이상}} 유지 → 이후 {{2일간}} {{0℃ 이상}} 유지(보온·가열양생)'],
-      ['배합강도', '[[적산온도]] 방식 M ≥ {{210°D·D}} 일 때 적용']] },
-      ul2: [ '국가별 적용범위: 한국 일평균 4℃ 이하 / 미국(ACI) 약 4.5℃(40°F) 이하' ] },
-    { h: '중점관리사항', ul: [
-      '[[초기동해]] 방지: 초기강도 확보 전 동결 시 영구적 강도·내구성 손실',
-      '보온양생: 단열양생(보온 시트) / 가열양생(열풍기·전열) — 국부 가열·급격한 건조 금지',
-      '양생 종료 후 급랭 방지(서서히 외기온도에 순응)',
-      '현장양생 공시체·온도 계측으로 거푸집 해체 시기 판단' ] },
-    { h: '개선방안', ul: [
-      '방동·내한제 사용으로 저온 강도발현 촉진',
-      '무선 온도센서 + 적산온도 실시간 강도 추정 시스템' ] }
+    { h: '정의', def: '[[한중콘크리트]]란 타설일의 [[일평균기온 4℃ 이하]] 또는 콘크리트 타설 완료 후 {{24시간}} 동안 [[일최저기온]] {{0℃ 이하}}가 예상되는 조건이거나 그 이후라도 [[초기동해]] 위험이 있는 경우 시공하는 콘크리트로, 응결·경화 지연 및 초기동해의 우려가 있으므로 [[AE콘크리트]] 사용, [[타설온도 5~20℃]] 확보, 압축강도 [[초기강도 5MPa]] 이상이 될 때까지 보온양생해야 한다.' },
+    { h: '지역별 적용기간', ul: ['적용기간은 지역별 기상자료의 일평균기온 4℃ 이하(또는 일최저 0℃ 이하) 예상 기간으로 결정 — 중부 내륙일수록 길고 남부·해안일수록 짧음'], fig: { svg: '<svg viewBox="0 0 560 230"><line x1="50" y1="30" x2="50" y2="205" class="ln"/><line x1="50" y1="160" x2="520" y2="160" class="ln2"/><text x="44" y="44" text-anchor="end" class="s">30</text><text x="44" y="84" text-anchor="end" class="s">20</text><text x="44" y="124" text-anchor="end" class="s">10</text><text x="44" y="164" text-anchor="end" class="s">0</text><text x="44" y="204" text-anchor="end" class="s">-10</text><text x="56" y="24" class="s">기온(℃)</text><rect x="60" y="144" width="75" height="40" fill="url(#hatch)"/><rect x="468" y="144" width="40" height="40" fill="url(#hatch)"/><rect x="292" y="40" width="58" height="20" fill="url(#hatch)"/><polyline points="60,172 100,164 140,140 180,112 220,92 260,72 300,58 340,54 380,76 420,104 460,132 500,160" fill="none" class="bl"/><line x1="50" y1="144" x2="520" y2="144" class="rd dash"/><line x1="50" y1="60" x2="520" y2="60" class="rd dash"/><text x="60" y="222" class="s">1월</text><text x="290" y="222" class="s">7월</text><text x="490" y="222" class="s">12월</text><text x="525" y="148" class="r">4℃</text><text x="525" y="64" class="r">25℃</text><line x1="90" y1="170" x2="120" y2="195" class="ld"/><circle cx="120" cy="195" r="2" class="dotf"/><text x="126" y="199" class="r">한중(일평균 4℃ 이하)</text><line x1="320" y1="50" x2="380" y2="30" class="ld"/><circle cx="380" cy="30" r="2" class="dotf"/><text x="385" y="34" class="r">서중(일평균 25℃ 초과)</text><line x1="200" y1="102" x2="160" y2="70" class="ld"/><circle cx="160" cy="70" r="2" class="dotf"/><text x="110" y="62" class="g">보통 콘크리트</text><line x1="488" y1="150" x2="470" y2="115" class="ld"/><circle cx="470" cy="115" r="2" class="dotf"/><text x="440" y="108" class="r">한중</text></svg>', cap: '[도해] 일평균기온 4℃ 이하 구간(12~3월 전후) = 한중콘크리트 적용' }, tbl: { head: ['구분', '내용'], rows: [['적용범위', '[[일평균기온 4℃ 이하]] 또는 타설 후 {{24시간}} 일최저기온 {{0℃ 이하}} 예상']] }, ul2: ['국가별 적용범위: 한국 일평균 4℃ 이하 / 미국(ACI) 약 4.5℃(40°F) 이하'] },
+    { h: '한중콘크리트의 특성변화', ul: ['응결·경화 지연 → 초기강도 발현 지연, 거푸집 존치기간 증가', '[[초기동해]] 방지: 초기강도 확보 전 동결 시 영구적 강도·내구성 손실 (경화 전 수분 동결팽창)', '동결융해 반복 → 표면 박리(Scaling)·균열'] },
+    { h: '자재', tbl: { head: ['구분', '내용'], rows: [['재료·배합', '[[AE콘크리트]] 원칙(AE제·AE감수제), 조강시멘트, [[W/B 60% 이하]], 단위수량 최소화'], ['재료 가열', '물·골재 가열(시멘트 직접 가열 금지), 동결 골재 사용 금지'], ['배합강도', '[[적산온도]] 방식 M ≥ {{210°D·D}} 일 때 적용']] } },
+    { h: '시공', ul: ['보온양생: 단열양생(보온 시트) / 가열양생(열풍기·전열) — 국부 가열·급격한 건조 금지', '양생 종료 후 급랭 방지(서서히 외기온도에 순응)', '현장양생 공시체·온도 계측으로 거푸집 해체 시기 판단', '개선: 방동·내한제 사용으로 저온 강도발현 촉진', '개선: 무선 온도센서 + 적산온도 실시간 강도 추정 시스템'], tbl: { head: ['구분', '내용'], rows: [['타설', '[[타설온도 5~20℃]], 기상 가혹·얇은 부재 최저 {{10℃}} 정도 확보'], ['초기양생', '압축강도 {{5MPa}} 확보까지 콘크리트 온도 {{5℃ 이상}} 유지 → 이후 {{2일간}} {{0℃ 이상}} 유지(보온·가열양생)']] } }
   ],
   effect: '초기동해와 강도발현 지연을 방지하여 동절기에도 소요 강도와 내구성을 확보한다.',
   mnemo: '4℃↓ · 5~20℃ · 5MPa · W/B 60 · M 210 “사오오육이일공”',
   img: [],
-  src: '디테일용어300 No.116 · 한솔 시크릿 마법지 4-4 한중(일평균 4℃ 이하, M 210°D·D, 5~20℃·최저 10℃) · 기술지침 12.용어 p177(24시간 일최저 0℃, 한국 4℃/미국 4.5℃), 4-3 p65~66(5~20℃, 5MPa까지 5℃↑·이후 2일 0℃↑) · KCS 14 20 40'
+  src: '디테일용어300 No.116 · 한솔 시크릿 마법지 4-4 한중(일평균 4℃ 이하, M 210°D·D, 5~20℃·최저 10℃) · 기술지침 12.용어 p177(24시간 일최저 0℃, 한국 4℃/미국 4.5℃), 4-3 p65~66(5~20℃, 5MPa까지 5℃↑·이후 2일 0℃↑) · KCS 14 20 40 · 교재: 디테일 용어설명(상) p.641'
 },
 {
   no: 144, cat: '특수콘크리트', type: '용어',
@@ -522,33 +364,16 @@ window.Q = (window.Q || []).concat([
     how: '[[M = Σ(θ+10)Δt]] 산정 → 강도–적산온도 관계식으로 강도 추정 → 양생기간·해체시기·W/B 보정'
   },
   secs: [
-    { h: '정의', def: '[[적산온도]](Maturity)란 콘크리트 강도가 양생온도와 시간의 함수라는 원리에 따라 [[일평균 양생온도]] θ에 [[기준온도 −10℃]]를 고려한 (θ+10)과 시간의 곱을 누적한 값 {{M = Σ(θ+10)Δt}}(°D·D)로, [[한중콘크리트]]의 배합강도 결정, [[압축강도 추정]], [[거푸집 해체시기]] 판단에 활용한다.' },
-    { h: '원리 및 도해 — 적산온도 산정 / 강도 추정',
-      fig: [
-        { svg: '<svg viewBox="0 0 560 215"><line x1="60" y1="190" x2="400" y2="190" class="ln"/><line x1="60" y1="190" x2="60" y2="40" class="ln"/><text x="66" y="36" class="s">양생온도(℃)</text><line x1="60" y1="150" x2="400" y2="150" class="ln2 dash"/><line x1="60" y1="190" x2="400" y2="190" class="rd dash"/><text x="54" y="154" text-anchor="end" class="s">0</text><text x="54" y="194" text-anchor="end" class="s">-10</text><text x="54" y="114" text-anchor="end" class="s">10</text><rect x="75" y="118" width="45" height="72" class="bx3"/><rect x="128" y="130" width="45" height="60" class="bx3"/><rect x="181" y="142" width="45" height="48" class="bx3"/><rect x="234" y="126" width="45" height="64" class="bx3"/><rect x="287" y="110" width="45" height="80" class="bx3"/><rect x="340" y="102" width="45" height="88" class="bx3"/><text x="230" y="208" text-anchor="middle" class="s">재령 Δt(일)</text><line x1="97" y1="118" x2="120" y2="70" class="ld"/><circle cx="120" cy="70" r="2" class="dotf"/><text x="80" y="62" class="bl">일평균 양생온도 θ</text><line x1="310" y1="160" x2="430" y2="120" class="ld"/><circle cx="430" cy="120" r="2" class="dotf"/><text x="420" y="112" class="b">(θ+10)·Δt 면적합</text><line x1="380" y1="190" x2="430" y2="170" class="ld"/><circle cx="430" cy="170" r="2" class="dotf"/><text x="420" y="164" class="r">기준온도 −10℃</text><text x="420" y="60" class="bl">M = Σ(θ+10)Δt</text><text x="420" y="78" class="s">단위 °D·D</text></svg>',
-          cap: '[도해 1] −10℃를 기준으로 (θ+10)×일수 면적을 누적 = 적산온도' },
-        { svg: '<svg viewBox="0 0 560 215"><line x1="60" y1="185" x2="480" y2="185" class="ar"/><line x1="60" y1="185" x2="60" y2="25" class="ar"/><text x="66" y="22" class="s">압축강도비(%)</text><text x="420" y="205" class="s">적산온도 M(°D·D)</text><path d="M60,185 C120,90 200,60 300,50 C380,44 430,42 470,41" fill="none" class="bl"/><line x1="200" y1="185" x2="200" y2="62" class="ar"/><line x1="200" y1="62" x2="62" y2="62" class="ar"/><line x1="140" y1="185" x2="140" y2="90" class="rd dash"/><text x="140" y="200" text-anchor="middle" class="r">210</text><line x1="200" y1="62" x2="250" y2="100" class="ld"/><circle cx="250" cy="100" r="2" class="dotf"/><text x="255" y="104" class="s">강도–M 관계곡선</text><line x1="62" y1="62" x2="90" y2="35" class="ld"/><circle cx="90" cy="35" r="2" class="dotf"/><text x="95" y="38" class="bl">추정 강도비</text><line x1="140" y1="130" x2="230" y2="150" class="ld"/><circle cx="230" cy="150" r="2" class="dotf"/><text x="236" y="154" class="r">적용 하한 210°D·D</text></svg>',
-          cap: '[도해 2] 적산온도 산정 → 관계곡선에서 압축강도비 추정' } ],
-      flow: ['양생온도 계측', '적산온도 M 산정', '압축강도 추정', '양생기간·해체시기 결정', '배합강도(W/B) 보정'] },
-    { h: '특징 — 활용', tbl: { head: ['활용', '내용'], rows: [
-      ['[[압축강도 추정]]', '양생온도 이력으로 현재 강도 예측(비파괴적)'],
-      ['초기양생 기간', '초기강도 {{5MPa}} 도달 시점 판단 → 보온양생 종료'],
-      ['[[거푸집 해체시기]]', '측면 {{5MPa}}·슬래브 하부 설계강도 2/3 도달 시점 예측'],
-      ['배합 보정', '한중 배합강도 결정 — M ≥ [[210°D·D]] 일 때 적용, W/B 보정']] } },
-    { h: '활용 시 유의사항', ul: [
-      '초기 양생온도가 0℃ 이하로 내려가지 않도록 관리(동결 시 관계식 성립 안 함)',
-      '현장 실제 양생온도를 계측하여 산정(외기온도 대용 시 과대평가 우려)',
-      '가열양생·고온양생 시 관계곡선 오차 → 현장양생 공시체로 검증',
-      '시멘트 종류·W/B별 강도–적산온도 관계식 별도 작성',
-      '매스콘크리트는 수화열로 내부온도가 외기·표면과 달라 적용 곤란(기술지침 12.용어)' ] },
-    { h: '개선방안', ul: [
-      '매립형 무선 온도센서(Maturity Sensor)로 실시간 강도 모니터링',
-      'BIM·공정관리 연계로 해체·후속공정 자동 판단' ] }
+    { h: '정의', def: '[[적산온도]](Maturity)란 콘크리트 [[양생온도]]와 [[양생시간의 곱]]의 적분함수로 나타낸 값으로, [[일평균 양생온도]] θ에 [[기준온도 −10℃]]를 고려하여 {{M = Σ(θ+10)Δt}}(°D·D)로 산정하며, 이를 이용하여 [[한중콘크리트]]의 계획배합(물-결합재비)과 양생온도·양생기간을 정하고 [[압축강도 추정]]·[[거푸집 해체시기]] 판단에 활용한다.' },
+    { h: '한중환경에서 적산온도 방식에 의한 배합강도 결정방법', ul: ['타설일부터 재령 28일까지 예상 일평균기온으로 {{M = Σ(θ+10)Δt}} 산정', 'M ≥ [[210°D·D]] 일 때 적용(KCS 14 20 40)', 'M에 대응하는 강도비(표준양생 28일 강도 대비)로 배합강도 보정 → 물-결합재비 결정'], fig: { svg: '<svg viewBox="0 0 560 215"><line x1="60" y1="190" x2="400" y2="190" class="ln"/><line x1="60" y1="190" x2="60" y2="40" class="ln"/><text x="66" y="36" class="s">양생온도(℃)</text><line x1="60" y1="150" x2="400" y2="150" class="ln2 dash"/><line x1="60" y1="190" x2="400" y2="190" class="rd dash"/><text x="54" y="154" text-anchor="end" class="s">0</text><text x="54" y="194" text-anchor="end" class="s">-10</text><text x="54" y="114" text-anchor="end" class="s">10</text><rect x="75" y="118" width="45" height="72" class="bx3"/><rect x="128" y="130" width="45" height="60" class="bx3"/><rect x="181" y="142" width="45" height="48" class="bx3"/><rect x="234" y="126" width="45" height="64" class="bx3"/><rect x="287" y="110" width="45" height="80" class="bx3"/><rect x="340" y="102" width="45" height="88" class="bx3"/><text x="230" y="208" text-anchor="middle" class="s">재령 Δt(일)</text><line x1="97" y1="118" x2="120" y2="70" class="ld"/><circle cx="120" cy="70" r="2" class="dotf"/><text x="80" y="62" class="bl">일평균 양생온도 θ</text><line x1="310" y1="160" x2="430" y2="120" class="ld"/><circle cx="430" cy="120" r="2" class="dotf"/><text x="420" y="112" class="b">(θ+10)·Δt 면적합</text><line x1="380" y1="190" x2="430" y2="170" class="ld"/><circle cx="430" cy="170" r="2" class="dotf"/><text x="420" y="164" class="r">기준온도 −10℃</text><text x="420" y="60" class="bl">M = Σ(θ+10)Δt</text><text x="420" y="78" class="s">단위 °D·D</text></svg>', cap: '[도해 1] −10℃를 기준으로 (θ+10)×일수 면적을 누적 = 적산온도' } },
+    { h: '적산온도의 활용', tbl: { head: ['활용', '내용'], rows: [['[[압축강도 추정]]', '양생온도 이력으로 현재 강도 예측(비파괴적)'], ['초기양생 기간', '초기강도 {{5MPa}} 도달 시점 판단 → 보온양생 종료'], ['[[거푸집 해체시기]]', '측면 {{5MPa}}·슬래브 하부 설계강도 2/3 도달 시점 예측'], ['배합 보정', '한중 배합강도 결정 — M ≥ [[210°D·D]] 일 때 적용, W/B 보정']] } },
+    { h: '적산온도에 의한 강도추정', flow: ['양생온도 계측', '적산온도 M 산정', '압축강도 추정', '양생기간·해체시기 결정', '배합강도(W/B) 보정'], ul: ['강도–적산온도 관계식(fc = a + b·log M)을 시멘트 종류·W/B별로 작성하여 강도 추정'], fig: { svg: '<svg viewBox="0 0 560 215"><line x1="60" y1="185" x2="480" y2="185" class="ar"/><line x1="60" y1="185" x2="60" y2="25" class="ar"/><text x="66" y="22" class="s">압축강도비(%)</text><text x="420" y="205" class="s">적산온도 M(°D·D)</text><path d="M60,185 C120,90 200,60 300,50 C380,44 430,42 470,41" fill="none" class="bl"/><line x1="200" y1="185" x2="200" y2="62" class="ar"/><line x1="200" y1="62" x2="62" y2="62" class="ar"/><line x1="140" y1="185" x2="140" y2="90" class="rd dash"/><text x="140" y="200" text-anchor="middle" class="r">210</text><line x1="200" y1="62" x2="250" y2="100" class="ld"/><circle cx="250" cy="100" r="2" class="dotf"/><text x="255" y="104" class="s">강도–M 관계곡선</text><line x1="62" y1="62" x2="90" y2="35" class="ld"/><circle cx="90" cy="35" r="2" class="dotf"/><text x="95" y="38" class="bl">추정 강도비</text><line x1="140" y1="130" x2="230" y2="150" class="ld"/><circle cx="230" cy="150" r="2" class="dotf"/><text x="236" y="154" class="r">적용 하한 210°D·D</text></svg>', cap: '[도해 2] 적산온도 산정 → 관계곡선에서 압축강도비 추정' } },
+    { h: '적용 시 유의사항', ul: ['초기 양생온도가 0℃ 이하로 내려가지 않도록 관리(동결 시 관계식 성립 안 함)', '현장 실제 양생온도를 계측하여 산정(외기온도 대용 시 과대평가 우려)', '가열양생·고온양생 시 관계곡선 오차 → 현장양생 공시체로 검증', '시멘트 종류·W/B별 강도–적산온도 관계식 별도 작성', '매스콘크리트는 수화열로 내부온도가 외기·표면과 달라 적용 곤란(기술지침 12.용어)', '개선: 매립형 무선 온도센서(Maturity Sensor)로 실시간 강도 모니터링', '개선: BIM·공정관리 연계로 해체·후속공정 자동 판단'] }
   ],
   effect: '양생온도 이력으로 강도를 정량 예측하여 동해 방지·거푸집 해체 시기 최적화와 공기 단축을 달성한다.',
   mnemo: 'M = Σ(θ+10)Δt / 210 / 활용 = 강·양·해·보 “강양해보”',
   img: [],
-  src: '디테일용어300 No.117 · 한솔 시크릿 마법지 4-4 한중(적산온도방식 M ≥ 210°D·D) · 기술지침 12.용어 p141(M = Σ(θ+A)Δt, A = 10, 활용 4가지, Mass 적용 불가) · KCS 14 20 40'
+  src: '디테일용어300 No.117 · 한솔 시크릿 마법지 4-4 한중(적산온도방식 M ≥ 210°D·D) · 기술지침 12.용어 p141(M = Σ(θ+A)Δt, A = 10, 활용 4가지, Mass 적용 불가) · KCS 14 20 40 · 교재: 디테일 용어설명(상) p.644'
 },
 {
   no: 145, cat: '특수콘크리트', type: '용어',
@@ -560,36 +385,16 @@ window.Q = (window.Q || []).concat([
     how: '[[지연형 감수제]]·저발열 시멘트 → [[타설온도 35℃ 이하]]·비비기 후 [[1.5시간 이내]] 타설 → [[5일 이상 습윤양생]]'
   },
   secs: [
-    { h: '정의', def: '[[서중콘크리트]]란 타설일의 [[일평균기온 25℃ 초과]] 또는 타설 후 {{24시간}} 이내 일최고기온 {{30℃ 초과}}가 예상되어 [[슬럼프 저하]], 수분의 급격한 증발, 응결 촉진 등의 우려가 있을 때 시공하는 콘크리트로, [[타설온도 35℃ 이하]], 비비기부터 타설 종료까지 [[1.5시간 이내]]로 관리한다.' },
-    { h: '원리 및 도해 — 기온별 적용기간',
-      fig: { svg: '<svg viewBox="0 0 560 230"><line x1="50" y1="30" x2="50" y2="205" class="ln"/><line x1="50" y1="160" x2="520" y2="160" class="ln2"/><text x="44" y="44" text-anchor="end" class="s">30</text><text x="44" y="84" text-anchor="end" class="s">20</text><text x="44" y="124" text-anchor="end" class="s">10</text><text x="44" y="164" text-anchor="end" class="s">0</text><text x="56" y="24" class="s">일평균기온(℃)</text><rect x="292" y="40" width="58" height="20" fill="url(#hatch)"/><polyline points="60,172 100,164 140,140 180,112 220,92 260,72 300,58 340,54 380,76 420,104 460,132 500,160" fill="none" class="bl"/><line x1="50" y1="60" x2="520" y2="60" class="rd dash"/><line x1="220" y1="30" x2="220" y2="205" class="ln2 dash"/><line x1="420" y1="30" x2="420" y2="205" class="ln2 dash"/><text x="60" y="222" class="s">1월</text><text x="210" y="222" class="s">5월</text><text x="410" y="222" class="s">10월</text><text x="490" y="222" class="s">12월</text><text x="525" y="64" class="r">25℃</text><line x1="320" y1="52" x2="370" y2="22" class="ld"/><circle cx="370" cy="22" r="2" class="dotf"/><text x="375" y="26" class="r">서중(25℃ 초과)</text><line x1="180" y1="112" x2="120" y2="95" class="ld"/><circle cx="120" cy="95" r="2" class="dotf"/><text x="64" y="88" class="g">보통 콘크리트</text><line x1="460" y1="132" x2="470" y2="185" class="ld"/><circle cx="470" cy="185" r="2" class="dotf"/><text x="420" y="200" class="bl">평균기온 곡선</text></svg>',
-        cap: '[도해] 일평균기온 25℃ 초과 구간(7~8월 전후) = 서중콘크리트 적용' },
-      ul: [ '타설일 일평균기온 {{25℃ 초과}} 예상 시 적용(마법지·KCS 14 20 41)', '특성 변화: [[슬럼프 저하]]·공기량 감소·응결시간 단축·[[Cold Joint]]·소성수축균열', '기온 {{10℃}} 상승 시 슬럼프 약 {{10~20mm}} 저하, 공기량 약 {{20%}} 감소(기술지침 4-4)' ] },
-    { h: '서중콘크리트 관리기준', tbl: { head: ['항목', '기준', '근거'], rows: [
-      ['적용범위', '일평균 {{25℃ 초과}} (또는 24h 내 최고 {{30℃ 초과}})', 'KCS 14 20 41 · 기술지침'],
-      ['타설온도', '{{35℃ 이하}}', 'KCS 14 20 41'],
-      ['비비기 ~ 타설 종료', '{{1.5시간(90분) 이내}} (지연형 감수제 사용 시도 동일)', 'KCS 14 20 41'],
-      ['레미콘 운반', '비비기 ~ 현장 도착 {{90분}} 이내', 'KS F 4009'],
-      ['허용 이어치기 시간간격', '외기 25℃ 초과 {{2.0시간}} 이내', 'KCS 14 20 10'],
-      ['습윤양생', '타설 후 {{24시간}} 노출면 습윤 → {{5일 이상}} 습윤양생', 'KCS 14 20 41']] },
-      ul2: [ '콘크리트 온도 {{1℃}} 낮추려면: 골재 {{2℃}} · 물 {{4℃}} · 시멘트 {{8℃}} 낮춤 → 골재 냉각 효과가 가장 큼(Pre-cooling)' ] },
-    { h: '시공 시 고려사항 (재료 → 시공 → 양생)', tbl: { head: ['단계', '내용'], rows: [
-      ['재료', '중용열·저열·혼합시멘트, [[지연형 감수제]]·AE감수제(단위수량 최소화), 골재 살수·차양으로 냉각, 냉각수 사용'],
-      ['시공', '[[타설온도 35℃ 이하]], 비비기~타설 종료 [[1.5시간 이내]], 1회 타설량 제한(Cold Joint 방지)·연속타설, 기타설 이음부 습윤 유지'],
-      ['양생', '타설 후 {{24시간}} 노출면 습윤(살수·양생포), 최소 {{5일 이상}} 습윤양생, 초기 진동·충격 금지']] } },
-    { h: '시공 시 유의사항', ul: [
-      '타설 전 거푸집·철근·지반에 살수하여 흡수·온도 상승 방지',
-      '운반 중 슬럼프 손실 고려 — 현장 가수 절대 금지(유동화제 후첨가로 대응)',
-      '펌프 배관 차양·젖은 천 덮기로 온도 상승 억제',
-      '마감 직후 피막양생·Sheet 보양으로 소성수축균열 방지' ] },
-    { h: '개선방안', ul: [
-      'Pre-cooling(냉각수·얼음·액체질소)으로 타설온도 저감',
-      '야간 타설·타설 시간 조정, 실시간 온도 계측 관리' ] }
+    { h: '정의', def: '[[서중콘크리트]]란 높은 [[외부기온]]으로 인하여 콘크리트의 [[슬럼프 저하]](슬럼프 플로 저하)나 수분의 급격한 증발 등의 우려가 있을 경우에 시공하는 콘크리트로, 타설일의 [[일평균기온 25℃ 초과]] 시 적용하며 [[타설온도 35℃ 이하]], 비비기부터 타설 종료까지 [[1.5시간 이내]]로 관리한다.' },
+    { h: '기온별 적용기간', ul: ['타설일 일평균기온 {{25℃ 초과}} 예상 시 적용(마법지·KCS 14 20 41)'], fig: { svg: '<svg viewBox="0 0 560 230"><line x1="50" y1="30" x2="50" y2="205" class="ln"/><line x1="50" y1="160" x2="520" y2="160" class="ln2"/><text x="44" y="44" text-anchor="end" class="s">30</text><text x="44" y="84" text-anchor="end" class="s">20</text><text x="44" y="124" text-anchor="end" class="s">10</text><text x="44" y="164" text-anchor="end" class="s">0</text><text x="56" y="24" class="s">일평균기온(℃)</text><rect x="292" y="40" width="58" height="20" fill="url(#hatch)"/><polyline points="60,172 100,164 140,140 180,112 220,92 260,72 300,58 340,54 380,76 420,104 460,132 500,160" fill="none" class="bl"/><line x1="50" y1="60" x2="520" y2="60" class="rd dash"/><line x1="220" y1="30" x2="220" y2="205" class="ln2 dash"/><line x1="420" y1="30" x2="420" y2="205" class="ln2 dash"/><text x="60" y="222" class="s">1월</text><text x="210" y="222" class="s">5월</text><text x="410" y="222" class="s">10월</text><text x="490" y="222" class="s">12월</text><text x="525" y="64" class="r">25℃</text><line x1="320" y1="52" x2="370" y2="22" class="ld"/><circle cx="370" cy="22" r="2" class="dotf"/><text x="375" y="26" class="r">서중(25℃ 초과)</text><line x1="180" y1="112" x2="120" y2="95" class="ld"/><circle cx="120" cy="95" r="2" class="dotf"/><text x="64" y="88" class="g">보통 콘크리트</text><line x1="460" y1="132" x2="470" y2="185" class="ld"/><circle cx="470" cy="185" r="2" class="dotf"/><text x="420" y="200" class="bl">평균기온 곡선</text></svg>', cap: '[도해] 일평균기온 25℃ 초과 구간(7~8월 전후) = 서중콘크리트 적용' } },
+    { h: '서중콘크리트의 특성변화', ul: ['특성 변화: [[슬럼프 저하]]·공기량 감소·응결시간 단축·[[Cold Joint]]·소성수축균열', '기온 {{10℃}} 상승 시 슬럼프 약 {{10~20mm}} 저하, 공기량 약 {{20%}} 감소(기술지침 4-4)', '수화 촉진 → 수화열·온도균열 증가, 장기강도 저하'] },
+    { h: '시공', ul: ['타설 전 거푸집·철근·지반에 살수하여 흡수·온도 상승 방지', '운반 중 슬럼프 손실 고려 — 현장 가수 절대 금지(유동화제 후첨가로 대응)', '펌프 배관 차양·젖은 천 덮기로 온도 상승 억제', '개선: Pre-cooling(냉각수·얼음·액체질소)으로 타설온도 저감', '개선: 야간 타설·타설 시간 조정, 실시간 온도 계측 관리'], tbl: [{ head: ['항목', '기준', '근거'], rows: [['적용범위', '일평균 {{25℃ 초과}} (또는 24h 내 최고 {{30℃ 초과}})', 'KCS 14 20 41 · 기술지침'], ['타설온도', '{{35℃ 이하}}', 'KCS 14 20 41'], ['비비기 ~ 타설 종료', '{{1.5시간(90분) 이내}} (지연형 감수제 사용 시도 동일)', 'KCS 14 20 41'], ['레미콘 운반', '비비기 ~ 현장 도착 {{90분}} 이내', 'KS F 4009'], ['허용 이어치기 시간간격', '외기 25℃ 초과 {{2.0시간}} 이내', 'KCS 14 20 10'], ['습윤양생', '타설 후 {{24시간}} 노출면 습윤 → {{5일 이상}} 습윤양생', 'KCS 14 20 41']] }, { head: ['단계', '내용'], rows: [['재료', '중용열·저열·혼합시멘트, [[지연형 감수제]]·AE감수제(단위수량 최소화), 골재 살수·차양으로 냉각, 냉각수 사용'], ['시공', '[[타설온도 35℃ 이하]], 비비기~타설 종료 [[1.5시간 이내]], 1회 타설량 제한(Cold Joint 방지)·연속타설, 기타설 이음부 습윤 유지']] }], ul2: ['콘크리트 온도 {{1℃}} 낮추려면: 골재 {{2℃}} · 물 {{4℃}} · 시멘트 {{8℃}} 낮춤 → 골재 냉각 효과가 가장 큼(Pre-cooling)'] },
+    { h: '양생', ul: ['타설 후 {{24시간}} 노출면 습윤(살수·양생포) 유지, 최소 {{5일 이상}} 습윤양생', '마감 직후 피막양생·Sheet 보양으로 소성수축균열 방지', '직사광선·바람 차단(차양·방풍막), 초기 진동·충격 금지', '거푸집에도 살수하여 건조·온도 상승 방지'] }
   ],
   effect: '슬럼프 손실·급격한 수분 증발을 제어하여 Cold Joint·소성수축 균열을 방지하고 장기강도·내구성을 확보한다.',
   mnemo: '25 초과 · 35 이하 · 1.5h · 24h · 5일 “이오삼오 일오 이사 오”',
   img: [],
-  src: '디테일용어300 No.118 · 한솔 시크릿 마법지 4-4 서중(일평균 25℃ 초과), 핵·마-1 이어치기 한도 · 기술지침 4-4 p7~10(25℃·30℃, 10℃↑ 슬럼프·공기량, 1℃ 저감 재료온도, 운반 90분), 12.용어 p98(35℃·1.5h) · KCS 14 20 41, KCS 14 20 10(이어치기)'
+  src: '디테일용어300 No.118 · 한솔 시크릿 마법지 4-4 서중(일평균 25℃ 초과), 핵·마-1 이어치기 한도 · 기술지침 4-4 p7~10(25℃·30℃, 10℃↑ 슬럼프·공기량, 1℃ 저감 재료온도, 운반 90분), 12.용어 p98(35℃·1.5h) · KCS 14 20 41, KCS 14 20 10(이어치기) · 교재: 디테일 용어설명(상) p.648'
 },
 {
   no: 146, cat: '특수콘크리트', type: '용어',
@@ -601,32 +406,16 @@ window.Q = (window.Q || []).concat([
     how: '수화열 해석 → [[Icr = fsp(t)/ft(t)]] 산정 → 목표값({{1.5 / 1.2 / 0.7}}) 비교 → 배합·타설·양생 대책'
   },
   secs: [
-    { h: '정의', def: '[[온도균열지수]](Icr)란 재령 t일에서 콘크리트의 쪼갬 인장강도 fsp(t)를 수화열에 의한 온도응력의 최대값 ft(t)로 나눈 값 {{Icr = fsp(t) / ft(t)}}으로, 값이 클수록 균열이 생기기 어렵고 작을수록 생기기 쉬우며 [[균열발생확률]]과 연계하여 매스콘크리트의 온도균열 제어 목표로 사용한다.' },
-    { h: '원리 및 도해 — Icr과 균열발생확률',
-      fig: [
-        { svg: '<svg viewBox="0 0 560 250"><line x1="60" y1="200" x2="530" y2="200" class="ar"/><line x1="60" y1="200" x2="60" y2="25" class="ar"/><text x="66" y="22" class="s">균열발생확률(%)</text><text x="54" y="44" text-anchor="end" class="s">100</text><text x="54" y="124" text-anchor="end" class="s">50</text><text x="54" y="196" text-anchor="end" class="s">5</text><text x="150" y="215" text-anchor="middle" class="s">0.5</text><text x="240" y="215" text-anchor="middle" class="s">1.0</text><text x="276" y="215" text-anchor="middle" class="s">1.2</text><text x="330" y="215" text-anchor="middle" class="s">1.5</text><text x="420" y="215" text-anchor="middle" class="s">2.0</text><text x="470" y="232" class="s">Icr</text><path d="M110,42 C190,45 210,100 240,120 C270,140 300,185 330,192 C380,198 450,199 510,200" fill="none" class="bl"/><line x1="240" y1="120" x2="240" y2="200" class="ln2 dash"/><line x1="60" y1="120" x2="240" y2="120" class="ln2 dash"/><line x1="60" y1="192" x2="330" y2="192" class="ln2 dash"/><line x1="330" y1="40" x2="330" y2="200" class="rd dash"/><line x1="276" y1="40" x2="276" y2="200" class="rd dash"/><circle cx="240" cy="120" r="3" class="rf"/><circle cx="330" cy="192" r="3" class="rf"/><text x="340" y="50" class="g">균열방지 1.5↑</text><text x="282" y="80" class="s">제한</text><text x="150" y="240" class="r">유해균열 제한 0.7~1.2</text><line x1="240" y1="120" x2="290" y2="140" class="ld"/><circle cx="290" cy="140" r="2" class="dotf"/><text x="295" y="140" class="s">Icr 1.0 → 약 50%</text><line x1="330" y1="192" x2="400" y2="160" class="ld"/><circle cx="400" cy="160" r="2" class="dotf"/><text x="405" y="158" class="s">Icr 1.5 → 약 5%</text><line x1="150" y1="50" x2="180" y2="80" class="ld"/><circle cx="180" cy="80" r="2" class="dotf"/><text x="160" y="96" class="bl">균열발생확률 곡선</text></svg>',
-          cap: '[도해 1] Icr이 클수록 균열발생확률 감소 (1.0 ≒ 50%, 1.5 ≒ 5%)' },
-        { svg: '<svg viewBox="0 0 560 200"><line x1="30" y1="170" x2="255" y2="170" class="ln"/><line x1="30" y1="170" x2="30" y2="25" class="ln"/><path d="M30,150 C60,40 100,40 140,80 C180,120 220,140 250,145" fill="none" class="rd"/><path d="M30,150 C60,100 100,100 140,120 C180,140 220,148 250,150" fill="none" class="bl"/><line x1="85" y1="50" x2="85" y2="104" class="ar"/><text x="140" y="190" text-anchor="middle" class="b">내부구속(타설 초기)</text><line x1="310" y1="170" x2="540" y2="170" class="ln"/><line x1="310" y1="170" x2="310" y2="25" class="ln"/><path d="M310,140 C340,40 380,40 420,90 C460,130 500,140 540,142" fill="none" class="rd"/><line x1="310" y1="142" x2="540" y2="142" class="ln2 dash"/><line x1="365" y1="140" x2="365" y2="50" class="ar"/><line x1="470" y1="55" x2="470" y2="138" class="ar"/><text x="425" y="190" text-anchor="middle" class="b">외부구속(온도 강하기)</text><line x1="110" y1="60" x2="160" y2="40" class="ld"/><circle cx="160" cy="40" r="2" class="dotf"/><text x="165" y="44" class="r">내부</text><line x1="120" y1="112" x2="170" y2="90" class="ld"/><circle cx="170" cy="90" r="2" class="dotf"/><text x="175" y="94" class="bl">표면</text><line x1="85" y1="78" x2="40" y2="30" class="ld"/><circle cx="40" cy="30" r="2" class="dotf"/><text x="46" y="30" class="s">온도차 → 표면균열 0.2mm↓</text><line x1="470" y1="96" x2="500" y2="70" class="ld"/><circle cx="500" cy="70" r="2" class="dotf"/><text x="556" y="62" text-anchor="end" class="s">강하온도 → 관통균열 1~2mm</text><line x1="520" y1="142" x2="530" y2="120" class="ld"/><circle cx="530" cy="120" r="2" class="dotf"/><text x="480" y="112" class="s">외기온도</text></svg>',
-          cap: '[도해 2] 내부구속(내외부 온도차) / 외부구속(하부 구속 + 온도 강하) 균열' } ] },
-    { h: '온도균열지수 판정 기준 (KCS 14 20 42)', tbl: { head: ['구분', 'Icr 기준', '적용'], rows: [
-      ['균열 방지', '{{1.5 이상}}', '수밀 구조물 등 균열 발생 방지'],
-      ['균열 발생 제한', '{{1.2 이상 ~ 1.5 미만}}', '균열 발생을 제한할 경우'],
-      ['유해한 균열 제한', '{{0.7 이상 ~ 1.2 미만}}', '유해한 균열 발생을 제한할 경우']] },
-      ul2: [ '암기: [[1.5 이상 균열방지]] / [[1.2~1.5 균열제한]] / [[0.7~1.2 유해균열 제한]]', '매스콘크리트 정의: 넓은 평판구조 두께 {{0.8m 이상}}, 하단이 구속된 벽체 두께 {{0.5m 이상}} (마법지: 단면 최소치수 80cm 이상·내외부 온도차 25℃ 이상 예상)' ] },
-    { h: '온도균열 대책 (배합 → 설계 → 시공)', tbl: { head: ['단계', '대책'], rows: [
-      ['배합', '저발열·중용열 시멘트, 플라이애시·고로슬래그 치환, 단위시멘트량 감소, 초지연제'],
-      ['설계', '균열유도줄눈(Control Joint: 단면 결손율 {{35% 이상}}·간격 {{4~5m}}), 온도철근 배근, Icr 목표 설정'],
-      ['시공', 'Pre-cooling, Pipe Cooling, 분할·블록 타설(Zoning), 단열·보온 양생, 소정 기간 습윤유지']] } },
-    { h: '유의사항 및 개선방안', ul: [
-      '[[내부구속]]: 표면 급랭 방지(단열양생), 내외부 온도차 관리',
-      '[[외부구속]]: 타설 간격·리프트 높이 조절, 하부 구속 완화',
-      '온도 계측(내부·표면·외기)으로 해석값 검증 및 양생 조정',
-      '개선: 3차원 수화열 해석 + 실시간 계측 피드백 관리' ] }
+    { h: '정의', def: 'Mass Concrete [[온도균열]]이란 [[매스콘크리트]]에서 온도가 낮은 표면 부분의 콘크리트가 수축하려고 하는 것을 온도가 높은 내부의 콘크리트가 구속하면서([[내부구속]]) 표면에 [[인장응력]]이 작용하여 발생하는 균열로, 그 발생 가능성은 재령 t일의 쪼갬 인장강도 fsp(t)를 수화열에 의한 온도응력 최대값 ft(t)로 나눈 [[온도균열지수]] {{Icr = fsp(t) / ft(t)}}로 평가하며, 값이 클수록 [[균열발생확률]]이 낮다.' },
+    { h: 'Mass Concrete 적용대상', ul: ['매스콘크리트 정의: 넓은 평판구조 두께 {{0.8m 이상}}, 하단이 구속된 벽체 두께 {{0.5m 이상}} (마법지: 단면 최소치수 80cm 이상·내외부 온도차 25℃ 이상 예상)', '부재 단면이 커서 수화열에 의한 온도상승·온도응력을 고려해야 하는 기초·벽체·교각 등'] },
+    { h: 'Mass Concrete의 특성변화', ul: ['단면이 커서 수화열 축적 → 내부 최고온도 상승', '내외부 온도차 → [[내부구속]] 응력 → 표면균열(재령 초기)', '온도 강하 시 기타설부·지반 구속 → [[외부구속]] 응력 → 관통균열(재령 후기)'], fig: { svg: '<svg viewBox="0 0 560 200"><line x1="30" y1="170" x2="255" y2="170" class="ln"/><line x1="30" y1="170" x2="30" y2="25" class="ln"/><path d="M30,150 C60,40 100,40 140,80 C180,120 220,140 250,145" fill="none" class="rd"/><path d="M30,150 C60,100 100,100 140,120 C180,140 220,148 250,150" fill="none" class="bl"/><line x1="85" y1="50" x2="85" y2="104" class="ar"/><text x="140" y="190" text-anchor="middle" class="b">내부구속(타설 초기)</text><line x1="310" y1="170" x2="540" y2="170" class="ln"/><line x1="310" y1="170" x2="310" y2="25" class="ln"/><path d="M310,140 C340,40 380,40 420,90 C460,130 500,140 540,142" fill="none" class="rd"/><line x1="310" y1="142" x2="540" y2="142" class="ln2 dash"/><line x1="365" y1="140" x2="365" y2="50" class="ar"/><line x1="470" y1="55" x2="470" y2="138" class="ar"/><text x="425" y="190" text-anchor="middle" class="b">외부구속(온도 강하기)</text><line x1="110" y1="60" x2="160" y2="40" class="ld"/><circle cx="160" cy="40" r="2" class="dotf"/><text x="165" y="44" class="r">내부</text><line x1="120" y1="112" x2="170" y2="90" class="ld"/><circle cx="170" cy="90" r="2" class="dotf"/><text x="175" y="94" class="bl">표면</text><line x1="85" y1="78" x2="40" y2="30" class="ld"/><circle cx="40" cy="30" r="2" class="dotf"/><text x="46" y="30" class="s">온도차 → 표면균열 0.2mm↓</text><line x1="470" y1="96" x2="500" y2="70" class="ld"/><circle cx="500" cy="70" r="2" class="dotf"/><text x="556" y="62" text-anchor="end" class="s">강하온도 → 관통균열 1~2mm</text><line x1="520" y1="142" x2="530" y2="120" class="ld"/><circle cx="530" cy="120" r="2" class="dotf"/><text x="480" y="112" class="s">외기온도</text></svg>', cap: '[도해 2] 내부구속(내외부 온도차) / 외부구속(하부 구속 + 온도 강하) 균열' } },
+    { h: '온도균열 발생 검토', ul: ['수화열 해석(온도해석 → 응력해석) → Icr 산정 → 목표값 비교'], fig: { svg: '<svg viewBox="0 0 560 250"><line x1="60" y1="200" x2="530" y2="200" class="ar"/><line x1="60" y1="200" x2="60" y2="25" class="ar"/><text x="66" y="22" class="s">균열발생확률(%)</text><text x="54" y="44" text-anchor="end" class="s">100</text><text x="54" y="124" text-anchor="end" class="s">50</text><text x="54" y="196" text-anchor="end" class="s">5</text><text x="150" y="215" text-anchor="middle" class="s">0.5</text><text x="240" y="215" text-anchor="middle" class="s">1.0</text><text x="276" y="215" text-anchor="middle" class="s">1.2</text><text x="330" y="215" text-anchor="middle" class="s">1.5</text><text x="420" y="215" text-anchor="middle" class="s">2.0</text><text x="470" y="232" class="s">Icr</text><path d="M110,42 C190,45 210,100 240,120 C270,140 300,185 330,192 C380,198 450,199 510,200" fill="none" class="bl"/><line x1="240" y1="120" x2="240" y2="200" class="ln2 dash"/><line x1="60" y1="120" x2="240" y2="120" class="ln2 dash"/><line x1="60" y1="192" x2="330" y2="192" class="ln2 dash"/><line x1="330" y1="40" x2="330" y2="200" class="rd dash"/><line x1="276" y1="40" x2="276" y2="200" class="rd dash"/><circle cx="240" cy="120" r="3" class="rf"/><circle cx="330" cy="192" r="3" class="rf"/><text x="340" y="50" class="g">균열방지 1.5↑</text><text x="282" y="80" class="s">제한</text><text x="150" y="240" class="r">유해균열 제한 0.7~1.2</text><line x1="240" y1="120" x2="290" y2="140" class="ld"/><circle cx="290" cy="140" r="2" class="dotf"/><text x="295" y="140" class="s">Icr 1.0 → 약 50%</text><line x1="330" y1="192" x2="400" y2="160" class="ld"/><circle cx="400" cy="160" r="2" class="dotf"/><text x="405" y="158" class="s">Icr 1.5 → 약 5%</text><line x1="150" y1="50" x2="180" y2="80" class="ld"/><circle cx="180" cy="80" r="2" class="dotf"/><text x="160" y="96" class="bl">균열발생확률 곡선</text></svg>', cap: '[도해 1] Icr이 클수록 균열발생확률 감소 (1.0 ≒ 50%, 1.5 ≒ 5%)' }, tbl: { head: ['구분', 'Icr 기준', '적용'], rows: [['균열 방지', '{{1.5 이상}}', '수밀 구조물 등 균열 발생 방지'], ['균열 발생 제한', '{{1.2 이상 ~ 1.5 미만}}', '균열 발생을 제한할 경우'], ['유해한 균열 제한', '{{0.7 이상 ~ 1.2 미만}}', '유해한 균열 발생을 제한할 경우']] }, ul2: ['암기: [[1.5 이상 균열방지]] / [[1.2~1.5 균열제한]] / [[0.7~1.2 유해균열 제한]]'] },
+    { h: '온도균열 방지대책', ul: ['[[내부구속]]: 표면 급랭 방지(단열양생), 내외부 온도차 관리', '[[외부구속]]: 타설 간격·리프트 높이 조절, 하부 구속 완화', '온도 계측(내부·표면·외기)으로 해석값 검증 및 양생 조정', '개선: 3차원 수화열 해석 + 실시간 계측 피드백 관리'], tbl: { head: ['단계', '대책'], rows: [['배합', '저발열·중용열 시멘트, 플라이애시·고로슬래그 치환, 단위시멘트량 감소, 초지연제'], ['설계', '균열유도줄눈(Control Joint: 단면 결손율 {{35% 이상}}·간격 {{4~5m}}), 온도철근 배근, Icr 목표 설정'], ['시공', 'Pre-cooling, Pipe Cooling, 분할·블록 타설(Zoning), 단열·보온 양생, 소정 기간 습윤유지']] } }
   ],
   effect: '온도균열 발생 가능성을 사전 정량 평가하여 관통균열·누수를 예방하고 매스콘크리트의 내구성을 확보한다.',
   mnemo: 'Icr = 인장강도/온도응력 / 1.5 방지·1.2 제한·0.7 유해 “일오 일이 공칠”',
   img: [],
-  src: '디테일용어300 No.120 (참고 No.119·121) · 한솔 시크릿 마법지 4-4 Mass(80cm 이상·온도차 25℃, 온도균열 지수산정) · 기술지침 4-4 p5(Icr 판정 1.5/1.2/0.7, 균열발생확률 곡선, Control Joint 35%) · KCS 14 20 42'
+  src: '디테일용어300 No.120 (참고 No.119·121) · 한솔 시크릿 마법지 4-4 Mass(80cm 이상·온도차 25℃, 온도균열 지수산정) · 기술지침 4-4 p5(Icr 판정 1.5/1.2/0.7, 균열발생확률 곡선, Control Joint 35%) · KCS 14 20 42 · 교재: 디테일 용어설명(상) p.660'
 },
 {
   no: 147, cat: '구조·내진', type: '용어',
@@ -638,29 +427,15 @@ window.Q = (window.Q || []).concat([
     how: '기둥면 [[위험단면 d/2]] 검토 → 지판 [[L/6 이상 연장]]·[[슬래브 두께 1/4 이상]] → Shear Stud 등 [[전단보강]]'
   },
   secs: [
-    { h: '정의', def: '[[Flat Slab]]이란 보 없이 슬래브를 기둥이 직접 지지하는 무량판 구조에 기둥 상부 [[Drop Panel(지판)]]·주두를 두어 [[뚫림전단(Punching Shear)]]에 대비한 구조이며, Punching Shear Crack은 기둥 주위 집중하중에 의해 슬래브 하부 기둥면에서 상부로 경사지게 균열이 발생하여 원추대 형태로 뚫리는 취성적 전단파괴 균열이다.' },
-    { h: '원리 및 도해 — Flat Slab 구조 기준',
-      fig: { svg: '<svg viewBox="0 0 560 230"><rect x="20" y="60" width="520" height="30" class="conc"/><rect x="180" y="90" width="200" height="15" class="conc"/><rect x="255" y="105" width="50" height="95" class="conc"/><line x1="280" y1="40" x2="280" y2="215" class="ln2 dash"/><line x1="35" y1="60" x2="35" y2="90" class="ln2"/><text x="40" y="80" class="s">t</text><line x1="392" y1="90" x2="392" y2="105" class="ln2"/><text x="398" y="103" class="bl">≥ t/4</text><line x1="280" y1="125" x2="380" y2="125" class="ln2"/><line x1="380" y1="105" x2="380" y2="130" class="ln2"/><text x="330" y="140" text-anchor="middle" class="r">≥ L/6</text><line x1="255" y1="210" x2="305" y2="210" class="ln2"/><text x="280" y="226" text-anchor="middle" class="b">D</text><line x1="200" y1="98" x2="120" y2="135" class="ld"/><circle cx="120" cy="135" r="2" class="dotf"/><text x="40" y="150" class="r">Drop Panel(지판)</text><line x1="255" y1="170" x2="190" y2="185" class="ld"/><circle cx="190" cy="185" r="2" class="dotf"/><text x="110" y="200" class="s">기둥(폭 D)</text><line x1="460" y1="75" x2="480" y2="35" class="ld"/><circle cx="480" cy="35" r="2" class="dotf"/><text x="420" y="28" class="s">슬래브(무량판)</text><line x1="380" y1="98" x2="450" y2="120" class="ld"/><circle cx="450" cy="120" r="2" class="dotf"/><text x="455" y="124" class="s">지판 끝</text></svg>',
-        cap: '[도해 1] 지판: 기둥 중심에서 경간의 1/6 이상 연장, 돌출 두께 슬래브 두께의 1/4 이상' },
-      tbl: { head: ['항목', '기준'], rows: [
-        ['[[기둥폭 L/20·300mm·층고 1/15]]', '기둥 중심간 거리 {{L/20 이상}}, {{300mm 이상}}, 층고의 {{1/15 이상}}'],
-        ['지판 크기', '받침부 중심선에서 각 방향 경간의 {{1/6 이상}} 연장'],
-        ['지판 두께', '지판 외 슬래브 두께의 {{1/4 이상}} 돌출'],
-        ['슬래브 최소두께(KDS)', '지판 없는 경우 {{120mm}}, 지판 있는 경우 {{100mm}} 이상']] } },
-    { h: 'Punching Shear Crack 양상',
-      fig: { svg: '<svg viewBox="0 0 560 220"><rect x="40" y="60" width="480" height="60" class="conc"/><polygon points="250,120 310,120 370,60 190,60" fill="url(#hatch)"/><line x1="250" y1="120" x2="190" y2="60" class="rd"/><line x1="310" y1="120" x2="370" y2="60" class="rd"/><rect x="250" y="120" width="60" height="80" class="conc"/><line x1="220" y1="50" x2="220" y2="130" class="bl dash"/><line x1="340" y1="50" x2="340" y2="130" class="bl dash"/><line x1="220" y1="140" x2="250" y2="140" class="ln2"/><text x="235" y="155" text-anchor="middle" class="bl">d/2</text><line x1="30" y1="60" x2="30" y2="120" class="ln2"/><text x="14" y="95" class="s">d</text><line x1="100" y1="25" x2="100" y2="55" class="ar"/><line x1="160" y1="25" x2="160" y2="55" class="ar"/><line x1="400" y1="25" x2="400" y2="55" class="ar"/><line x1="460" y1="25" x2="460" y2="55" class="ar"/><line x1="280" y1="215" x2="280" y2="202" class="ar"/><line x1="360" y1="70" x2="420" y2="90" class="ld"/><circle cx="420" cy="90" r="2" class="dotf"/><text x="425" y="94" class="r">경사균열(약 45°)</text><line x1="340" y1="125" x2="400" y2="160" class="ld"/><circle cx="400" cy="160" r="2" class="dotf"/><text x="405" y="164" class="bl">위험단면(기둥면 d/2)</text><line x1="280" y1="90" x2="210" y2="20" class="ld"/><circle cx="210" cy="20" r="2" class="dotf"/><text x="215" y="22" class="s">뚫림 파괴면(원추대)</text></svg>',
-        cap: '[도해 2] 기둥면에서 d/2 위치 위험단면, 사선(원추대) 파괴면으로 뚫림' },
-      ul: [ '뚫림전단은 기둥면에서 슬래브 유효깊이의 {{0.5d}} 떨어진 [[위험단면 d/2]] 둘레(bo)에서 검토', '균열은 슬래브 하면 기둥면에서 상면 바깥쪽으로 사선 진행 → 예고 없는 취성파괴' ] },
-    { h: '시공 시 유의사항 및 개선방안', ul: [
-      '[[전단보강]]: 지판·주두(Shear Cap), Shear Stud Rail, 스터럽·전단보강철근, 기둥 단면 증대',
-      '기둥 주위 슬래브 개구부(설비 Sleeve) 설치 제한 — 위험단면 둘레 감소 방지',
-      '거푸집·동바리 조기 해체 금지, 시공하중(자재 적치) 집중 금지',
-      '기둥 상부 상부근·전단보강근 위치·피복 확보, 콘크리트 강도 관리',
-      '개선: 연쇄붕괴 방지 하부 일체근(Integrity rebar) 배근, 강재 Shear Head 적용' ] }
+    { h: '정의', def: '[[Flat Slab]]이란 슬래브가 보의 지지 없이 직접 철근콘크리트 기둥에 접하고, 휨에 안전하도록 여기에 직결된 [[2방향 이상]]의 배근을 갖는 철근콘크리트 슬래브(무량판 구조)로 기둥 상부에 [[Drop Panel(지판)]]·주두를 두어 [[뚫림전단(Punching Shear)]]에 대비하며, Punching Shear Crack은 기둥 주위 집중하중에 의해 슬래브 하부 기둥면에서 상부로 경사지게 균열이 발생하여 원추대 형태로 뚫리는 취성적 전단파괴 균열이다.' },
+    { h: '구조기준', fig: { svg: '<svg viewBox="0 0 560 230"><rect x="20" y="60" width="520" height="30" class="conc"/><rect x="180" y="90" width="200" height="15" class="conc"/><rect x="255" y="105" width="50" height="95" class="conc"/><line x1="280" y1="40" x2="280" y2="215" class="ln2 dash"/><line x1="35" y1="60" x2="35" y2="90" class="ln2"/><text x="40" y="80" class="s">t</text><line x1="392" y1="90" x2="392" y2="105" class="ln2"/><text x="398" y="103" class="bl">≥ t/4</text><line x1="280" y1="125" x2="380" y2="125" class="ln2"/><line x1="380" y1="105" x2="380" y2="130" class="ln2"/><text x="330" y="140" text-anchor="middle" class="r">≥ L/6</text><line x1="255" y1="210" x2="305" y2="210" class="ln2"/><text x="280" y="226" text-anchor="middle" class="b">D</text><line x1="200" y1="98" x2="120" y2="135" class="ld"/><circle cx="120" cy="135" r="2" class="dotf"/><text x="40" y="150" class="r">Drop Panel(지판)</text><line x1="255" y1="170" x2="190" y2="185" class="ld"/><circle cx="190" cy="185" r="2" class="dotf"/><text x="110" y="200" class="s">기둥(폭 D)</text><line x1="460" y1="75" x2="480" y2="35" class="ld"/><circle cx="480" cy="35" r="2" class="dotf"/><text x="420" y="28" class="s">슬래브(무량판)</text><line x1="380" y1="98" x2="450" y2="120" class="ld"/><circle cx="450" cy="120" r="2" class="dotf"/><text x="455" y="124" class="s">지판 끝</text></svg>', cap: '[도해 1] 지판: 기둥 중심에서 경간의 1/6 이상 연장, 돌출 두께 슬래브 두께의 1/4 이상' }, tbl: { head: ['항목', '기준'], rows: [['[[기둥폭 L/20·300mm·층고 1/15]]', '기둥 중심간 거리 {{L/20 이상}}, {{300mm 이상}}, 층고의 {{1/15 이상}}'], ['지판 크기', '받침부 중심선에서 각 방향 경간의 {{1/6 이상}} 연장'], ['지판 두께', '지판 외 슬래브 두께의 {{1/4 이상}} 돌출'], ['슬래브 최소두께(KDS)', '지판 없는 경우 {{120mm}}, 지판 있는 경우 {{100mm}} 이상']] } },
+    { h: '철근배근 방식', tbl: { head: ['방식', '내용'], rows: [['2방향식', '직교 2방향 배근 — 주열대·중간대로 구분(일반적)'], ['3방향식', '3방향으로 배근'], ['4방향식', '직교 2방향 + 대각선 2방향 배근'], ['원형식', '기둥 중심 원형·방사형 배근']] }, ul2: ['주열대: 기둥 중심선 양측으로 각각 0.25l1과 0.25l2 중 작은 값의 폭, 나머지는 중간대', '기둥 상부 상부근 집중 배근, 하부근은 기둥을 관통하는 일체근(Integrity rebar) 연속 배근'] },
+    { h: '뚫림전단의 방지대책', ul: ['뚫림전단은 기둥면에서 슬래브 유효깊이의 {{0.5d}} 떨어진 [[위험단면 d/2]] 둘레(bo)에서 검토', '균열은 슬래브 하면 기둥면에서 상면 바깥쪽으로 사선 진행 → 예고 없는 취성파괴', '[[전단보강]]: 지판·주두(Shear Cap), Shear Stud Rail, 스터럽·전단보강철근, 기둥 단면 증대', '개선: 연쇄붕괴 방지 하부 일체근(Integrity rebar) 배근, 강재 Shear Head 적용'], fig: { svg: '<svg viewBox="0 0 560 220"><rect x="40" y="60" width="480" height="60" class="conc"/><polygon points="250,120 310,120 370,60 190,60" fill="url(#hatch)"/><line x1="250" y1="120" x2="190" y2="60" class="rd"/><line x1="310" y1="120" x2="370" y2="60" class="rd"/><rect x="250" y="120" width="60" height="80" class="conc"/><line x1="220" y1="50" x2="220" y2="130" class="bl dash"/><line x1="340" y1="50" x2="340" y2="130" class="bl dash"/><line x1="220" y1="140" x2="250" y2="140" class="ln2"/><text x="235" y="155" text-anchor="middle" class="bl">d/2</text><line x1="30" y1="60" x2="30" y2="120" class="ln2"/><text x="14" y="95" class="s">d</text><line x1="100" y1="25" x2="100" y2="55" class="ar"/><line x1="160" y1="25" x2="160" y2="55" class="ar"/><line x1="400" y1="25" x2="400" y2="55" class="ar"/><line x1="460" y1="25" x2="460" y2="55" class="ar"/><line x1="280" y1="215" x2="280" y2="202" class="ar"/><line x1="360" y1="70" x2="420" y2="90" class="ld"/><circle cx="420" cy="90" r="2" class="dotf"/><text x="425" y="94" class="r">경사균열(약 45°)</text><line x1="340" y1="125" x2="400" y2="160" class="ld"/><circle cx="400" cy="160" r="2" class="dotf"/><text x="405" y="164" class="bl">위험단면(기둥면 d/2)</text><line x1="280" y1="90" x2="210" y2="20" class="ld"/><circle cx="210" cy="20" r="2" class="dotf"/><text x="215" y="22" class="s">뚫림 파괴면(원추대)</text></svg>', cap: '[도해 2] 기둥면에서 d/2 위치 위험단면, 사선(원추대) 파괴면으로 뚫림' } },
+    { h: '시공 시 유의사항', ul: ['기둥 주위 슬래브 개구부(설비 Sleeve) 설치 제한 — 위험단면 둘레 감소 방지', '거푸집·동바리 조기 해체 금지, 시공하중(자재 적치) 집중 금지', '기둥 상부 상부근·전단보강근 위치·피복 확보, 콘크리트 강도 관리'] }
   ],
   effect: '기둥 주위 뚫림전단 파괴를 방지하여 무량판 구조의 연쇄붕괴를 예방하고 층고 절감 이점을 안전하게 확보한다.',
   mnemo: '지판 L/6·t/4 / 기둥 L/20·300·1/15 / 위험단면 d/2 “육사 이공삼백십오 반d”',
   img: [],
-  src: '디테일용어300 No.129 · 한솔 시크릿 마법지 4-5 Flat slab(기둥폭 L/20·300mm·층고 1/15) · KDS 14 20 70, KDS 14 20 22 (원문 슬래브 150mm·최상층 100mm → 현행 KDS 지판 무/유 120/100mm로 기재)'
+  src: '디테일용어300 No.129 · 한솔 시크릿 마법지 4-5 Flat slab(기둥폭 L/20·300mm·층고 1/15) · KDS 14 20 70, KDS 14 20 22 (원문 슬래브 150mm·최상층 100mm → 현행 KDS 지판 무/유 120/100mm로 기재) · 교재: 디테일 용어설명(상) p.760'
 }
 ]);
