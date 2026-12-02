@@ -132,14 +132,14 @@
 
   // ---------- sidebar ----------
   function renderChips() {
-    const typs = ['전체', ...(Q.some(x => x.freq) ? ['🔥기출'] : []), ...Array.from(new Set(Q.map(x => x.bkind).filter(Boolean)))];
+    const typs = ['전체', '⭐별표', ...(Q.some(x => x.freq) ? ['🔥기출'] : []), ...Array.from(new Set(Q.map(x => x.bkind).filter(Boolean)))];
     $('#catChips').innerHTML = cats.map(c => `<button class="${c === state.cat ? 'on' : ''}" data-c="${esc(c)}">${esc(c)}</button>`).join('') +
       (typs.length > 1 ? '<div class="typrow"><b>유형</b>' + typs.map(t => `<button class="${t === state.typ ? 'on' : ''}" data-typ="${esc(t)}">${esc(t)}</button>`).join('') + '</div>' : '');
   }
   function filtered() {
     const q = state.q.trim().toLowerCase();
     return Q.filter(x => (state.cat === '전체' || x.cat === state.cat) &&
-      (state.typ === '전체' || (state.typ === '🔥기출' ? !!x.freq : x.bkind === state.typ)) &&
+      (state.typ === '전체' || (state.typ === '⭐별표' ? !!LSG.get('amg_star', {})[SET + ':' + x.no] : state.typ === '🔥기출' ? !!x.freq : x.bkind === state.typ)) &&
       (!q || (x.no + ' ' + x.title + ' ' + (x.dtag || '') + ' ' + arr(x.key).join(' ')).toLowerCase().includes(q)));
   }
   function markList() {
@@ -154,7 +154,7 @@
     let html = '', last = '';
     filtered().forEach(x => {
       if (x.cat !== last) { html += `<div class="grp">${esc(x.cat)}</div>`; last = x.cat; }
-      html += `<div class="li ${x.no === state.cur ? 'on' : ''}" data-no="${x.no}"><span class="n">${x.no}</span><span>${esc(x.title)}${x.freq ? ' <i class="frqd">🔥' + x.freq.r.length + '</i>' : ''}</span><span class="dot lv${lvOf(x.no)}"></span></div>`;
+      html += `<div class="li ${x.no === state.cur ? 'on' : ''}" data-no="${x.no}"><span class="n">${x.no}</span><span>${LSG.get('amg_star', {})[SET + ':' + x.no] ? '⭐ ' : ''}${esc(x.title)}${x.freq ? ' <i class="frqd">🔥' + x.freq.r.length + '</i>' : ''}</span><span class="dot lv${lvOf(x.no)}"></span></div>`;
     });
     $('#list').innerHTML = html || '<div class="grp">검색 결과 없음</div>';
   }
@@ -455,7 +455,7 @@
     const wwh = (sp && sp.wwh) || d.wwh || (x.www ? [x.www.what, x.www.why, x.www.how] : null);
     const ah = ansHeads(x);
     return '<article class="spv' + (sp ? '' : ' auto') + '">' +
-      '<div class="sphead"><span class="spno">' + x.no + '</span><h2>' + esc(x.title) + '</h2>' + (x.btype ? '<span class="dtag">' + esc(x.btype) + '</span>' : x.dtag ? '<span class="dtag">' + esc(x.dtag) + '</span>' : '') + '</div>' +
+      '<div class="sphead"><span class="spno">' + x.no + '</span><button id="starBtn" class="starbtn" title="별표 (다시 볼 문항)">' + (isStar(x) ? '★' : '☆') + '</button><h2>' + esc(x.title) + '</h2>' + (x.btype ? '<span class="dtag">' + esc(x.btype) + '</span>' : x.dtag ? '<span class="dtag">' + esc(x.dtag) + '</span>' : '') + '</div>' +
       (x.book || x.dtag || x.freq ? '<div class="spbook">' + (x.freq ? '<span class="frq">🔥 기출 ' + x.freq.r.length + '회 (' + x.freq.r.join('·') + '회)</span> ' : '') + (x.book ? '📘 ' + esc(x.book.page) + ' · ' : '') + (x.dtag ? '디테일원 ' + esc(x.dtag) : '') + '</div>' : '') +
       (arr(x.key).length ? '<div class="spkey"><b>핵심키워드</b>' + arr(x.key).map(k => '<span>' + esc(plain(k)) + '</span>').join('') + '</div>' : '') +
       '<p class="one">' + fmt(one, 'read') + '</p>' +
@@ -636,7 +636,7 @@
     const tot = Q.length, by = [0, 0, 0, 0, 0, 0]; Q.forEach(x => by[lvOf(x.no)]++);
     const due = Q.filter(x => !srs[x.no] || srs[x.no].due <= Date.now()).length;
     const ex80 = Object.values(exam).filter(e => e.best >= 80).length;
-    main.innerHTML = todayPanel() + `<div class="panel"><h2>📊 암기 진도</h2>
+    main.innerHTML = recentPanel() + todayPanel() + `<div class="panel"><h2>📊 암기 진도</h2>
       <div class="kpi"><div><b>${tot}</b><span>전체 문항</span></div><div><b>${by[4] + by[5]}</b><span>장기기억(4~5단계)</span></div><div><b>${due}</b><span>오늘 복습 대상</span></div><div><b>${ex80}</b><span>모의시험 80% 이상</span></div></div>
       <div class="legend"><span><i style="background:var(--line)"></i>미학습</span><span><i class="lv1"></i>1 모름</span><span><i class="lv2"></i>2</span><span><i class="lv3"></i>3</span><span><i class="lv4"></i>4</span><span><i class="lv5"></i>5 완성</span></div>
       <div class="grid">${Q.map(x => `<div class="lv${lvOf(x.no)}" data-open="${x.no}" title="${esc(x.title)}">${x.no}</div>`).join('')}</div>
@@ -664,10 +664,54 @@
     state.tab = tab; LS.set('amg_tab', tab);
     const vis = [...document.querySelectorAll('#tabs button')].some(b => b.dataset.tab === tab);
     document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab || (!vis && b.dataset.tab === 'more')));
-    (views[tab] || views.read)(); window.scrollTo(0, 0);
+    (views[tab] || views.read)();
+    const p = POS[SET + ':' + tab + ':' + state.cur];
+    // 화면이 다 그려진 뒤 다시 맞춤 (그 사이 스크롤 저장은 잠시 멈춤)
+    posHold = Date.now() + 900; window.scrollTo(0, p || 0);
+    if (p) [120, 450].forEach(ms => setTimeout(() => { if (state.tab === tab) window.scrollTo(0, p); }, ms));
+    if (['read', 'cloze', 'd1', 'ans', 'pen', 'simple'].includes(tab)) pushRecent();
   }
-  let lastOpenT = 0;
-  function open(no) { const now = Date.now(); if (now - lastOpenT < 220) return; lastOpenT = now; state.cur = +no; LS.set('amg_cur', state.cur); markList(); $('#side').classList.remove('show'); show(['cloze', 'read', 'd1', 'ans', 'pen', 'simple'].includes(state.tab) ? state.tab : 'read'); }
+  // ---------- 학습 위치 기억: 문항·탭별 스크롤 + 최근 학습 + ⭐ 표시 (세트 공통 저장) ----------
+  const LSG = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+  const POS = LSG.get('amg_pos', {});
+  let posT = null;
+  // 앱을 닫거나 다른 앱으로 넘어갈 때도 현재 위치 저장 (스크롤 이벤트가 없어도)
+  const savePos = () => { if (printMode || Date.now() < posHold || !state.cur) return; POS[SET + ':' + state.tab + ':' + state.cur] = Math.round(window.scrollY); LSG.set('amg_pos', POS); };
+  window.addEventListener('pagehide', savePos);
+  window.addEventListener('beforeunload', savePos);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') savePos(); });
+  setInterval(savePos, 5000);
+  window.addEventListener('scroll', () => {
+    if (printMode || Date.now() < posHold) return;
+    clearTimeout(posT);
+    posT = setTimeout(() => { POS[SET + ':' + state.tab + ':' + state.cur] = Math.round(window.scrollY); const ks = Object.keys(POS); if (ks.length > 400) delete POS[ks[0]]; LSG.set('amg_pos', POS); }, 400);
+  }, { passive: true });
+  function pushRecent() {
+    const x = cur(); if (!x) return;
+    let R = LSG.get('amg_recent', []).filter(r => !(r.set === SET && r.no === x.no));
+    R.unshift({ set: SET, no: x.no, tab: state.tab, title: x.title, t: Date.now() });
+    LSG.set('amg_recent', R.slice(0, 15));
+  }
+  function goRecent(set, no, tab) {
+    if (set === SET) { state.tab = tab || state.tab; open(no); return; }
+    try { localStorage.setItem('amg_set', set); } catch (e) {}
+    LS.set('amg_cur', no); // 현재 세트 키로 저장되므로 세트별 키에 직접 기록
+    try { localStorage.setItem(set === 'week' ? 'amg_cur' : 'amg_cur_' + set, JSON.stringify(+no)); if (tab) localStorage.setItem(set === 'week' ? 'amg_tab' : 'amg_tab_' + set, JSON.stringify(tab)); } catch (e) {}
+    location.hash = ''; location.reload();
+  }
+  const SETN = { dw: '용어250', ss: '서술100', week: '이번주' };
+  function recentPanel() {
+    const R = LSG.get('amg_recent', []), S = LSG.get('amg_star', {});
+    const stars = Object.keys(S).map(k => S[k]).sort((a, b) => b.t - a.t);
+    const row = r => '<button class="rcbtn" data-rset="' + r.set + '" data-rno="' + r.no + '" data-rtab="' + (r.tab || '') + '"><b>' + (SETN[r.set] || r.set) + ' ' + r.no + '</b> ' + esc(r.title || '') + '</button>';
+    return '<div class="panel rc"><h2>🕘 이어서 학습</h2>' + (R.length ? '<div class="rclist">' + R.slice(0, 8).map(row).join('') + '</div>' : '<p class="kbd-hint">아직 학습 기록이 없습니다. 문항을 열면 여기에 쌓입니다.</p>') +
+      '<h3 style="margin:12px 0 6px">⭐ 별표 문항 (' + stars.length + ')</h3>' + (stars.length ? '<div class="rclist">' + stars.map(row).join('') + '</div>' : '<p class="kbd-hint">카드 제목 옆 ☆ 를 누르면 여기에 모입니다.</p>') + '</div>';
+  }
+  function starKey(x) { return SET + ':' + x.no; }
+  function isStar(x) { return !!LSG.get('amg_star', {})[starKey(x)]; }
+  function toggleStar() { const x = cur(); if (!x) return; const S = LSG.get('amg_star', {}); const k = starKey(x); if (S[k]) delete S[k]; else S[k] = { set: SET, no: x.no, title: x.title, t: Date.now() }; LSG.set('amg_star', S); renderList(); markList(); const b = document.querySelector('#starBtn'); if (b) b.textContent = S[k] ? '★' : '☆'; }
+  let lastOpenT = 0, posHold = 0;
+  function open(no) { const now = Date.now(); if (now - lastOpenT < 220) return; lastOpenT = now; POS[SET + ':' + state.tab + ':' + state.cur] = Math.round(window.scrollY); LSG.set('amg_pos', POS); state.cur = +no; LS.set('amg_cur', state.cur); markList(); $('#side').classList.remove('show'); show(['cloze', 'read', 'd1', 'ans', 'pen', 'simple'].includes(state.tab) ? state.tab : 'read'); }
 
   let lastTapEl = null, lastTapT = 0;
   document.addEventListener('click', e => {
@@ -678,6 +722,9 @@
     if (t.closest('.viewer')) return;
     if (t.dataset && t.dataset.pen) return penAction(t.dataset.pen);
     if (t.dataset && t.dataset.gotab) return show(t.dataset.gotab);
+    if (t.id === 'starBtn') return toggleStar();
+    const rb = t.closest('[data-rset]'); if (rb) return goRecent(rb.dataset.rset, +rb.dataset.rno, rb.dataset.rtab);
+    if (t.id === 'resumeBtn') { const r = LSG.get('amg_recent', [])[1] || LSG.get('amg_recent', [])[0]; if (r) return goRecent(r.set, r.no, r.tab); }
     if (t.dataset && t.dataset.pentry) { state.cur = +t.dataset.pentry; LS.set('amg_cur', state.cur); renderList(); return show('pen'); }
     const fsv = t.closest('figure svg, .svgw svg, .asheet .sv svg, .sumv svg');
     if (fsv && !t.closest('.hide') && !t.closest('.penpage')) { const fg = t.closest('figure'); const cap = fg && fg.querySelector('figcaption'); return openViewer(fsv, cap ? cap.textContent : ((document.querySelector('.d1 .figt, .al.h b') || {}).textContent || '')); }
@@ -798,6 +845,7 @@
         Q.map(x => sheet(x, 'read')).join('<div class="pb"></div>');
     } else {
       printMode = ''; renderChips(); renderList(); show(state.tab);
+      setTimeout(() => { const li = document.querySelector('#list .li.on'); if (li) li.scrollIntoView({ block: 'center' }); }, 50);
     }
     window.scrollTo(0, 0);
   }

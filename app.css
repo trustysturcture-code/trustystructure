@@ -504,3 +504,9 @@ body.noside main{max-width:1000px;margin:0 auto}
 /* 기출 회차 */
 .frq{color:var(--red);font-weight:900;margin-right:4px}
 .frqd{font-style:normal;font-size:11px;color:var(--red);font-weight:900}
+
+/* 학습 위치: 최근·별표 */
+.starbtn{flex:0 0 auto;border:0;background:none;font-size:22px;line-height:1;color:var(--amber);cursor:pointer;padding:0 2px}
+.rc .rclist{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px}
+.rcbtn{text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;line-height:1.35}
+.rcbtn b{color:var(--blue);margin-right:4px}
