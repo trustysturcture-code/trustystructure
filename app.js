@@ -5,10 +5,10 @@
 (function () {
   'use strict';
   // ---------- 문항 세트: week(이번주 109–180) / dw(디테일원 용어250) ----------
-  const SETS = { dw: '디테일원 용어 250 (순서대로)', ss: '디테일원 서술 100', week: '이번주 용어 109–180' };
+  const SETS = { dw: '디테일원 용어 250 (순서대로)', ss: '디테일원 서술 100', mo: '모의고사 서술 (최적 답안)', week: '이번주 용어 109–180' };
   let SET = 'dw'; try { SET = localStorage.getItem('amg_set') || 'dw'; } catch (e) {} // 기본 = 디테일원 순서 전체
   try { const qs = new URLSearchParams(location.search).get('set'); if (qs) SET = qs; } catch (e) {}
-  if (!SETS[SET] || (SET === 'dw' && !window.DW) || (SET === 'ss' && !(window.SS && Object.keys(window.SS).length))) SET = window.DW ? 'dw' : 'week';
+  if (!SETS[SET] || (SET === 'dw' && !window.DW) || (SET === 'ss' && !(window.SS && Object.keys(window.SS).length)) || (SET === 'mo' && !Object.keys(window.MO || {}).length)) SET = window.DW ? 'dw' : 'week';
   // ---------- 서술 100 (data/ss_*.js, 형식 data/SCHEMA_SS.md) ----------
   function buildSS() {
     const S = window.SS || {}, out = [], d1 = {};
@@ -20,6 +20,23 @@
         effect: w.msg, mnemo: w.code, src: w.src, img: [] });
       d1[no] = { tag: w.type, def: w.one, wwh: w.wwh, figT: w.figT, svg: w.svg, rel: w.rel, items: w.items, msg: w.msg,
         subs: w.part3 ? (w.part3.cols || []).map(c => ({ h: c.h, pts: c.k })) : [] };
+    });
+    window.D1 = d1; return out;
+  }
+  // ---------- 모의고사 최적 답안 (data/mo_*.js, 형식 data/SCHEMA_WR.md 아래) ----------
+  function _ar(v) { return v == null ? [] : Array.isArray(v) ? v : [v]; } // arr 보다 먼저 쓰이므로 별도 선언
+  function moItems() { const out = []; Object.keys(window.MO || {}).sort().forEach(g => _ar((window.MO[g] || {}).items).forEach(it => out.push(Object.assign({ grp: window.MO[g].title || g }, it)))); return out; }
+  function buildMO() {
+    const out = [], d1 = {};
+    moItems().forEach(w => {
+      const wh = w.wwh || [], secs = [{ h: '개요', def: _ar(w.ov).join(' '), flow: w.flow }, { h: w.figT || '원리 및 도해', fig: { svg: w.svg, cap: '[도해] ' + (w.figT || '') } }];
+      if (w.tree) secs.push({ h: w.tree.h || '분류', tbl: { head: _ar(w.tree.cols).map(c => c.h), rows: [_ar(w.tree.cols).map(c => _ar(c.k).join(', '))] }, ul2: w.tree.to ? ['→ ' + w.tree.to] : null });
+      _ar(w.blocks).forEach(b => secs.push({ h: b.h, ul: _ar(b.subs).map(u => (u.t ? u.t + ': ' : '') + [].concat(u.pts || [], (u.box || []).map(c => c.h + '(' + _ar(c.k).join('·') + ')'), u.steps || []).join(' / ')) }));
+      if (w.end) secs.push({ h: '결론', p: w.end });
+      out.push({ no: w.no, cat: w.grp, type: '서술 · 모의고사 · ' + (w.topic || ''), title: w.q, key: w.key || [], www: { what: wh[0] || '', why: wh[1] || '', how: wh[2] || '' },
+        secs, effect: w.tip, mnemo: w.code, src: '관련 서술100 No.' + (w.ss || '-') + (w.src ? ' · ' + w.src : ''), img: [], ssno: w.ss, mo: w });
+      d1[w.no] = { tag: w.topic, def: _ar(w.ov)[0] || '', wwh: w.wwh, figT: w.figT, svg: w.svg, rel: [], items: _ar(w.blocks).map(b => b.h), msg: (w.tree || {}).to || w.tip,
+        subs: w.tree ? _ar(w.tree.cols).map(c => ({ h: c.h, pts: c.k })) : [] };
     });
     window.D1 = d1; return out;
   }
@@ -46,10 +63,10 @@
     });
     window.D1 = d1; return out;
   }
-  const Q = (SET === 'dw' ? buildDW() : SET === 'ss' ? buildSS() : WEEK).sort((a, b) => a.no - b.no);
+  const Q = (SET === 'dw' ? buildDW() : SET === 'ss' ? buildSS() : SET === 'mo' ? buildMO() : WEEK).sort((a, b) => a.no - b.no);
   // 디테일원 문제 유형 3단 표기 (대상·유형·관점) — data/dtag.js
-  { const T = (window.DTAG || {})[SET === 'dw' ? 'd' : SET === 'ss' ? 's' : 'w'] || {};
-    Q.forEach(x => { x.dtag = T[x.no] || ''; const d = (window.D1 || {})[x.no]; if (d && x.dtag) d.tag = x.dtag; });
+  { const T = (window.DTAG || {})[SET === 'dw' ? 'd' : SET === 'ss' || SET === 'mo' ? 's' : 'w'] || {};
+    Q.forEach(x => { x.dtag = T[SET === 'mo' ? x.ssno : x.no] || ''; const d = (window.D1 || {})[x.no]; if (d && x.dtag) d.tag = x.dtag; });
     // 디테일 용어설명 교재 유형·쪽·정의·핵단·대제목 (data/dbook.js 1~150, data/dbook_type.js 151~250·이번주)
     const B = window.DBOOK || {}, BT = window.DBOOK_TYPE || { d: {}, w: {} }, DW0 = window.DW || {};
     const w2d = {}; Object.keys(DW0).forEach(k => { if (DW0[k].ref) w2d[DW0[k].ref] = +k; });
@@ -58,7 +75,7 @@
       x.book = dn && B[dn] ? B[dn] : null;
       x.btype = (x.book && x.book.type) || (SET === 'dw' ? (BT.d || {})[x.no] : SET === 'week' ? (BT.d || {})[dn] || (BT.w || {})[x.no] : '') || '';
       x.bkind = x.btype ? x.btype.split('(')[0] : ((x.dtag || '').split('·')[1] || '');
-      const F = ((window.FREQ || {})[SET === 'dw' ? 'd' : SET === 'ss' ? 's' : 'w'] || {})[x.no]
+      const F = ((window.FREQ || {})[SET === 'dw' ? 'd' : SET === 'ss' || SET === 'mo' ? 's' : 'w'] || {})[SET === 'mo' ? x.ssno : x.no]
         || (SET === 'week' && w2d[x.no] ? ((window.FREQ || {}).d || {})[w2d[x.no]] : null);
       x.freq = F && F.r && F.r.length ? F : null;
     }); }
@@ -424,6 +441,7 @@
   function spOf(x) {
     const S = window.SP || { w: {}, d: {} };
     if (SET === 'ss') return (window.SS || {})[x.no] || null;
+    if (SET === 'mo') { const m = x.mo || {}; return { one: arr(m.ov).join(' '), flow: m.flow, svg: m.svg, read: m.read, wwh: m.wwh, code: m.code, part3: m.tree ? { by: m.tree.h, cols: m.tree.cols } : null, heads: arr(m.blocks).slice(0, 3).map(b => ({ h: b.h, k: arr(b.subs).map(u => u.t) })) }; }
     if (SET === 'dw') return (x.ref && S.w && S.w[x.ref]) || (S.d && S.d[x.no]) || null;
     return (S.w && S.w[x.no]) || null;
   }
@@ -480,6 +498,59 @@
       '</article>';
   }
   function simpleView() { const x = cur(); if (!x) return; main.innerHTML = simpleCard(x) + navBtns(); }
+  // ---------- 🚀 빠른답안: 손답안 모양 그대로 (개요①② → 큰 그림+3박스 트리 → (1)(2) 작은 그림+[ 괄호 → 결론) — data/wr_*.js ----------
+  function wrData(x) {
+    const W = ((window.WR || {}).s || {});
+    if (SET === 'mo') { const m = x.mo || {}; return Object.assign({ full: true }, m); }
+    if (SET === 'ss') {
+      const s = (window.SS || {})[x.no] || {}, w = W[x.no];
+      const main = { figT: s.figT, svg: s.svg, read: s.read, flow: s.flow };
+      if (w) return Object.assign({ full: true }, main, w);
+      // 빠른답안 데이터가 아직 없으면 서술 데이터로 뼈대만 구성
+      const body = arr(s.secs).slice(1, -1).filter(u => !u.fig);
+      return Object.assign({}, main, { ov: [s.one || '', s.msg || ''].filter(Boolean),
+        tree: s.part3 ? { h: s.part3.by, cols: s.part3.cols, to: s.msg } : null,
+        blocks: body.map(u => ({ h: u.h, subs: [{ t: '', pts: (u.ul || (arr(u.tbl)[0] || {}).rows && arr(u.tbl)[0].rows.map(r => plain(r.slice(0, 2).join(': '))) || []).slice(0, 4) }] })),
+        end: ((arr(s.secs).slice(-1)[0] || {}).p || '') });
+    }
+    // 용어(약술): 정의 → 그림 → ③④⑤ 3박스 → 연관용어
+    const sp = spOf(x), d = (window.D1 || {})[x.no] || {};
+    const heads = sp && sp.heads ? sp.heads : arr(d.subs).map(u => ({ h: u.h, k: arr(u.pts).slice(0, 3) }));
+    return { term: true, ov: [sp ? sp.one : (d.def || '')], wwh: (sp && sp.wwh) || d.wwh, figT: d.figT || '원리 및 도해', svg: sp ? sp.svg : d.svg, read: sp && sp.read, flow: sp ? sp.flow : null,
+      tree: heads.length ? { h: '대제목 ③④⑤', cols: heads.slice(0, 3).map(u => ({ h: u.h, k: arr(u.k).map(plain) })), to: d.msg || x.effect || '' } : null,
+      rel: d.rel, code: sp ? sp.code : x.mnemo };
+  }
+  function wrCard(x) {
+    const w = wrData(x), sec = (n, h) => '<h3 class="wrh"><span>' + n + '.</span>' + esc(h) + '</h3>';
+    let n = 1, h = '<article class="wr"><div class="wrq"><b>문제 ' + (w.topic ? esc(w.grp || '') + ' ' + String(x.no).slice(1, 2) + '-' + String(x.no).slice(2) : x.no) + '.</b> ' + esc(x.title) + (typeLabel(x) ? '<span class="wrtg">' + esc(typeLabel(x)) + '</span>' : '') + '</div>' + (w.tip ? '<div class="wrtip">🎯 출제 포인트 — ' + fmt(w.tip, 'read') + (w.ss ? ' <button class="btn" data-goset="ss:' + w.ss + '">서술100 No.' + w.ss + ' 보기</button>' : '') + '</div>' : '');
+    h += sec(n++, w.term ? '정의' : '개요') + '<div class="wrov">' + arr(w.ov).map(t => '<p>' + fmt(t, 'read') + '</p>').join('') + '</div>';
+    if (w.wwh) h += '<div class="wrwwh">' + ['What', 'Why', 'How'].map((t, i) => '<span><b>' + t + '</b> ' + fmt(w.wwh[i] || '', 'read') + '</span>').join('') + '</div>';
+    if (!w.term && arr(w.flow).length) h += '<div class="wrflow"><b>Process</b> ' + w.flow.map(f => '<span>' + fmt(f, 'read') + '</span>').join('<i>→</i>') + '</div>';
+    h += sec(n++, w.figT || '원리 및 도해');
+    if (w.svg) h += '<div class="wrbig">' + w.svg + '</div>' + (w.read ? '<p class="wrread">👁 ' + fmt(w.read, 'read') + '</p>' : '');
+    if (w.term && arr(w.flow).length) h += '<div class="wrflow">' + w.flow.map(f => '<span>' + fmt(f, 'read') + '</span>').join('<i>→</i>') + '</div>';
+    if (w.tree && arr(w.tree.cols).length) h += '<div class="wrtree">' + (w.tree.h ? '<div class="wrtt">' + esc(w.tree.h) + '</div>' : '') + '<div class="wrcols">' +
+      w.tree.cols.map((c, i) => '<div class="k' + (i + 3) + '"><b>' + (w.term ? (i + 3) + '. ' : '') + esc(c.h) + '</b><ul>' + arr(c.k).map(k => '<li>' + fmt(k, 'read') + '</li>').join('') + '</ul></div>').join('') + '</div>' +
+      (w.tree.to ? '<div class="wrto">→ ' + fmt(w.tree.to, 'read') + '</div>' : '') + '</div>';
+    arr(w.blocks).forEach(b => {
+      h += sec(n++, b.h);
+      arr(b.subs).forEach((u, i) => {
+        h += '<div class="wrsub">' + (u.t ? '<div class="wrst">(' + (i + 1) + ') ' + fmt(u.t, 'read') + '</div>' : '');
+        const pts = arr(u.pts).length ? '<ul class="wrpts">' + u.pts.map(p => '<li>' + fmt(p, 'read') + '</li>').join('') + '</ul>' : '';
+        if (u.fig) h += '<div class="wrrow"><div class="wrfig">' + u.fig + '</div>' + pts + '</div>';
+        else if (pts && !u.box && !u.steps) h += pts;
+        if (u.box) h += '<div class="wrbox">' + u.box.map(c => '<div><b>' + esc(c.h) + '</b><ul>' + arr(c.k).map(k => '<li>' + fmt(k, 'read') + '</li>').join('') + '</ul></div>').join('') + '</div>' + (u.to ? '<div class="wrto">→ ' + fmt(u.to, 'read') + '</div>' : '');
+        if (u.steps) h += '<div class="wrsteps">' + u.steps.map(s => '<span>' + fmt(s, 'read') + '</span>').join('<i>↓</i>') + '</div>' + (!u.fig && pts ? pts : '');
+        h += '</div>';
+      });
+    });
+    if (w.end) h += sec(n++, '결론') + '<p class="wrend">' + fmt(w.end, 'read') + '</p>';
+    if (arr(w.rel).length) h += '<div class="wrrel"><b>연관용어</b> ' + w.rel.map(r => esc(plain(r))).join(' · ') + '</div>';
+    const code = w.code || x.mnemo; if (code) h += '<div class="spcode">💡 ' + fmt(code, 'read') + '</div>';
+    if (SET === 'ss' && !w.full) h += '<p class="wrnote">이 문항은 빠른답안 그림이 준비 중이라 서술 데이터로 뼈대만 보여줍니다.</p>';
+    return h + '<div class="wrend2">“끝”</div></article>';
+  }
+  function wrView() { const x = cur(); if (!x) return; main.innerHTML = wrCard(x) + navBtns(); }
   // ---------- ⋯ 더보기: 나머지 학습 도구 ----------
   function moreView() {
     const T = [['d1', '🖼 디테일원', '책 양식 도해 답안 (정의·WWH·그림·연관용어)'], ['ans', '📝 답안지', '실제 답안지(22행) 크기 요약'], ['cloze', '🧠 빈칸암기', '핵심단어·수치 가리고 떠올리기'],
@@ -516,6 +587,7 @@
     ans() { ansView(); },
     pen() { penView(); },
     simple() { simpleView(); },
+    wr() { wrView(); },
     more() { moreView(); },
     card() { cardView(); },
     exam() { examView(); },
@@ -673,7 +745,7 @@
     // 화면이 다 그려진 뒤 다시 맞춤 (그 사이 스크롤 저장은 잠시 멈춤)
     posHold = Date.now() + 900; window.scrollTo(0, p || 0);
     if (p) [120, 450].forEach(ms => setTimeout(() => { if (state.tab === tab) window.scrollTo(0, p); }, ms));
-    if (['read', 'cloze', 'd1', 'ans', 'pen', 'simple'].includes(tab)) pushRecent();
+    if (['read', 'cloze', 'd1', 'ans', 'pen', 'simple', 'wr'].includes(tab)) pushRecent();
   }
   // ---------- 학습 위치 기억: 문항·탭별 스크롤 + 최근 학습 + ⭐ 표시 (세트 공통 저장) ----------
   const LSG = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
@@ -703,7 +775,7 @@
     try { localStorage.setItem(set === 'week' ? 'amg_cur' : 'amg_cur_' + set, JSON.stringify(+no)); if (tab) localStorage.setItem(set === 'week' ? 'amg_tab' : 'amg_tab_' + set, JSON.stringify(tab)); } catch (e) {}
     location.hash = ''; location.reload();
   }
-  const SETN = { dw: '용어250', ss: '서술100', week: '이번주' };
+  const SETN = { dw: '용어250', ss: '서술100', mo: '모의고사', week: '이번주' };
   function recentPanel() {
     const R = LSG.get('amg_recent', []), S = LSG.get('amg_star', {});
     const stars = Object.keys(S).map(k => S[k]).sort((a, b) => b.t - a.t);
@@ -726,6 +798,7 @@
     if (t.closest('.viewer')) return;
     if (t.dataset && t.dataset.pen) return penAction(t.dataset.pen);
     if (t.dataset && t.dataset.gotab) return show(t.dataset.gotab);
+    if (t.dataset && t.dataset.goset) { const [gs, gn] = t.dataset.goset.split(':'); return goRecent(gs, +gn, 'wr'); }
     if (t.id === 'starBtn') return toggleStar();
     const rb = t.closest('[data-rset]'); if (rb) return goRecent(rb.dataset.rset, +rb.dataset.rno, rb.dataset.rtab);
     if (t.id === 'resumeBtn') { const r = LSG.get('amg_recent', [])[1] || LSG.get('amg_recent', [])[0]; if (r) return goRecent(r.set, r.no, r.tab); }
@@ -772,7 +845,7 @@
   document.addEventListener('keydown', e => {
     if (e.target.matches && e.target.matches('input,textarea,select')) return;
     if (state.tab === 'card') { if (e.code === 'Space') { e.preventDefault(); if (!cardFlip) { cardFlip = true; cardView(); } } if (cardFlip && ['1', '2', '3'].includes(e.key)) rate(+e.key); }
-    if (['read', 'cloze', 'd1', 'ans', 'pen', 'simple'].includes(state.tab) && !printMode) {
+    if (['read', 'cloze', 'd1', 'ans', 'pen', 'simple', 'wr'].includes(state.tab) && !printMode) {
       const list = filtered(), i = list.findIndex(x => x.no === state.cur);
       // Space = 다음 문항, Shift+Space = 이전 문항 (빠른 넘김)
       if (e.code === 'Space' && !e.ctrlKey && !e.altKey && !e.metaKey) {
@@ -788,7 +861,7 @@
   let tx0 = null, ty0 = 0;
   main.addEventListener('touchstart', e => { const t = e.touches[0]; if (e.touches.length > 1 || t.touchType === 'stylus' || e.target.closest('.penpage,.viewer,table,.vbody')) { tx0 = null; return; } tx0 = t.clientX; ty0 = t.clientY; }, { passive: true });
   main.addEventListener('touchend', e => {
-    if (tx0 === null || !['read', 'cloze', 'd1', 'ans', 'simple'].includes(state.tab) || printMode) return;
+    if (tx0 === null || !['read', 'cloze', 'd1', 'ans', 'simple', 'wr'].includes(state.tab) || printMode) return;
     const t = e.changedTouches[0], dx = t.clientX - tx0, dy = t.clientY - ty0; tx0 = null;
     if (Math.abs(dx) < 110 || Math.abs(dx) < Math.abs(dy) * 2.5) return; // 스와이프는 크게·수평으로만 (오작동 방지)
     for (let el = e.target; el && el !== main; el = el.parentElement) if (el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflowX !== 'visible') return;
@@ -798,10 +871,10 @@
   $('#search').addEventListener('input', e => { state.q = e.target.value; renderList(); });
   const sn = $('#setName');
   if (sn) {
-    sn.outerHTML = `<select id="setSel" aria-label="문항 세트">${Object.keys(SETS).filter(k => k === 'week' || window.DW).map(k => `<option value="${k}" ${k === SET ? 'selected' : ''}>${SETS[k]} (${k === SET ? Q.length : k === 'dw' ? Object.keys(window.DW).length : WEEK.length})</option>`).join('')}</select>`;
+    sn.outerHTML = `<select id="setSel" aria-label="문항 세트">${Object.keys(SETS).filter(k => (k === 'week' || window.DW) && (k !== 'mo' || Object.keys(window.MO || {}).length)).map(k => `<option value="${k}" ${k === SET ? 'selected' : ''}>${SETS[k]} (${k === SET ? Q.length : k === 'dw' ? Object.keys(window.DW).length : k === 'ss' ? Object.keys(window.SS || {}).length : k === 'mo' ? moItems().length : WEEK.length})</option>`).join('')}</select>`;
     $('#setSel').addEventListener('change', e => { try { localStorage.setItem('amg_set', e.target.value); } catch (er) {} location.hash = ''; location.reload(); });
     // 목록 맨 위에도 세트 전환 버튼 (눈에 잘 띄게)
-    if (window.DW) $('#side').insertAdjacentHTML('afterbegin', '<div class="setseg">' + [['dw', '용어 250'], ['ss', '서술 100'], ['week', '이번주 72']].filter(([k]) => k !== 'ss' || (window.SS && Object.keys(window.SS).length)).map(([k, t]) => '<button class="' + (k === SET ? 'on' : '') + '" data-set="' + k + '">' + t + '</button>').join('') + '</div>');
+    if (window.DW) $('#side').insertAdjacentHTML('afterbegin', '<div class="setseg">' + [['dw', '용어 250'], ['ss', '서술 100'], ['mo', '모의고사'], ['week', '이번주 72']].filter(([k]) => (k !== 'ss' || (window.SS && Object.keys(window.SS).length)) && (k !== 'mo' || Object.keys(window.MO || {}).length)).map(([k, t]) => '<button class="' + (k === SET ? 'on' : '') + '" data-set="' + k + '">' + t + '</button>').join('') + '</div>');
     document.querySelectorAll('[data-set]').forEach(b => b.addEventListener('click', () => { if (b.dataset.set === SET) return; try { localStorage.setItem('amg_set', b.dataset.set); } catch (er) {} location.hash = ''; location.reload(); }));
   }
   // ☰ 목록: 넓은 화면은 숨기기/펼치기(기억), 좁은 화면은 서랍처럼 열기

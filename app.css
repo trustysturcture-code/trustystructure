@@ -514,3 +514,48 @@ body.noside main{max-width:1000px;margin:0 auto}
 .typeln{font-size:14px;font-weight:800;color:var(--purple);margin:0 0 6px}
 .typeln b{border:1.5px solid var(--purple);border-radius:5px;padding:0 6px;margin-right:6px;font-size:12px}
 .d1r .c3 small{font-weight:700;color:var(--mute);font-size:11px}
+/* ---------- 🚀 빠른답안 (손답안 모양: 줄 노트 + 작은 그림 + [ 괄호) ---------- */
+.wr{background:var(--card);border:2px solid var(--ink);border-radius:4px;box-shadow:var(--shadow);padding:10px 16px 14px;margin-bottom:14px;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 33px,var(--line2) 33px,var(--line2) 34px)}
+.wrq{font-size:16px;padding:6px 0 8px;border-bottom:2px solid var(--ink);line-height:1.5}
+.wrtg{display:inline-block;margin-left:8px;font-size:12px;font-weight:800;color:var(--blue);background:var(--blue-bg);border-radius:10px;padding:1px 9px}
+.wrh{display:flex;gap:10px;align-items:baseline;font-size:16.5px;margin:16px 0 6px;font-family:serif}
+.wrh span{min-width:22px;font-weight:900}
+.wrov p{margin:2px 0 2px 32px;line-height:1.8;font-size:15px}
+.wrwwh{display:flex;flex-wrap:wrap;gap:6px 14px;margin:4px 0 0 32px;font-size:13.5px}
+.wrwwh b{color:var(--blue)}
+.wrflow{margin:6px 0 0 32px;font-size:13.5px;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.wrflow span{border:1.5px solid var(--ink2);border-radius:4px;padding:1px 8px;background:var(--card)}
+.wrflow i{font-style:normal;color:var(--red);font-weight:900}
+.wrbig{margin:4px 0 0 32px;max-width:560px}
+.wrbig svg,.wrfig svg{width:100%;height:auto;display:block}
+.wrread{margin:2px 0 0 32px;font-size:13px;color:var(--ink2)}
+.wrtree{margin:10px 0 4px 32px}
+.wrtt{font-size:12.5px;font-weight:800;color:var(--mute);margin-bottom:3px}
+.wrcols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wrcols>div,.wrbox>div{background:var(--card)}
+.wrcols b,.wrbox b{display:block;text-align:center;border:1.8px solid var(--ink);padding:4px 2px;font-size:14px;border-radius:2px}
+.wrcols .k3 b{color:var(--blue)} .wrcols .k4 b{color:var(--red)} .wrcols .k5 b{color:var(--green)}
+.wrcols ul,.wrbox ul{margin:4px 0 0 8px;padding:0 0 0 10px;border-left:1.5px solid var(--ink2);list-style:none;font-size:13.5px;line-height:1.7}
+.wrcols li::before,.wrbox li::before{content:'├ ';color:var(--mute)}
+.wrto{margin:6px 0 0 32px;font-weight:700;font-size:14px}
+.wrtree .wrto{margin-left:0}
+.wrsub{margin:6px 0 10px 32px}
+.wrst{font-weight:800;font-size:14.5px;margin-bottom:3px}
+.wrrow{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:12px;align-items:center}
+.wrfig{border:1px dashed var(--line);border-radius:4px;background:var(--card);padding:2px}
+.wrpts{margin:0;padding:2px 0 2px 12px;list-style:none;border-left:2.5px solid var(--ink);border-radius:6px 0 0 6px;font-size:14px;line-height:1.8}
+.wrpts li::before{content:'- ';color:var(--mute)}
+.wrbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.wrsteps{display:flex;flex-direction:column;align-items:flex-start;gap:1px;margin:4px 0}
+.wrsteps span{border:1.8px solid var(--ink);padding:3px 10px;font-size:13.5px;background:var(--card);border-radius:2px}
+.wrsteps i{font-style:normal;color:var(--red);font-weight:900;margin-left:20px;line-height:1}
+.wrend{margin:2px 0 0 32px;line-height:1.8;font-size:15px}
+.wrrel{margin:10px 0 0 32px;font-size:13px;color:var(--ink2)}
+.wrnote{font-size:12px;color:var(--mute);margin:8px 0 0 32px}
+.wrend2{text-align:right;font-weight:800;margin-top:6px}
+.wr .spcode{margin:10px 0 0 32px}
+@media (max-width:640px){.wr{padding:8px 10px}.wrov p,.wrwwh,.wrflow,.wrbig,.wrread,.wrtree,.wrto,.wrsub,.wrend,.wrrel{margin-left:6px}
+  .wrrow{grid-template-columns:1fr}.wrcols{grid-template-columns:1fr}}
+.wrbox{max-width:620px}
+.wrtip{margin:6px 0 2px;padding:6px 10px;background:var(--amber-bg);border-left:4px solid var(--amber);font-size:13.5px;border-radius:4px}.wrtip .btn{margin-left:6px;padding:2px 8px;font-size:12px}
