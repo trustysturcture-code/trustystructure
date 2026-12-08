@@ -624,3 +624,82 @@ window.MO['141-3'] = { title: '141회 모의고사 3주차', items: [
 }
 ] };
 })();
+// ───────── 313 (전문가 손답안 구성) 기성콘크리트 말뚝 파손 원인 및 대책 ─────────
+(function () {
+var g = window.MO['141-3'], base = g.items.filter(function (i) { return i.no === 312; })[0] || {};
+var T = '<svg viewBox="0 0 300 150">' +
+  '<rect x="30" y="20" width="40" height="96" class="conc"/><path d="M36,20 L42,38 M50,20 L52,36 M62,20 L58,34" class="rd"/><path d="M30,70 L70,62" class="rd"/>' +
+  '<rect x="130" y="20" width="40" height="96" class="conc"/><path d="M130,52 L170,52" class="rd"/><path d="M140,72 L142,104 M156,74 L154,108" class="rd"/>' +
+  '<rect x="230" y="20" width="40" height="96" class="conc"/><path d="M240,116 L262,74" class="rd"/>' +
+  '<text x="50" y="138" text-anchor="middle" class="s2">두부파손·전단</text>' +
+  '<text x="150" y="138" text-anchor="middle" class="s2">휨·종방향 균열</text>' +
+  '<text x="250" y="138" text-anchor="middle" class="s2 r">선단 분할</text>' +
+  '<text x="150" y="12" text-anchor="middle" class="s2">말뚝머리 · 중간부 · 선단</text>' +
+  '</svg>';
+var V = '<svg viewBox="0 0 300 150">' +
+  '<line x1="10" y1="30" x2="130" y2="30" class="ln"/>' +
+  '<rect x="50" y="22" width="18" height="100" class="conc"/><line x1="59" y1="22" x2="80" y2="122" class="ln2 dash"/>' +
+  '<text x="10" y="142" class="s2 r">경사 l/50 이하</text>' +
+  '<circle cx="210" cy="56" r="20" class="bx"/><circle cx="226" cy="74" r="20" class="ln2 dash"/>' +
+  '<line x1="210" y1="56" x2="226" y2="74" class="rd"/>' +
+  '<text x="150" y="122" class="s2 r">위치 D/10·75mm</text>' +
+  '<text x="150" y="142" class="s2">항타 후 두부 확인</text>' +
+  '</svg>';
+var H = '<svg viewBox="0 0 300 150">' +
+  '<rect x="60" y="14" width="80" height="16" class="bx3"/>' +
+  '<rect x="66" y="32" width="68" height="8" class="bx2"/>' +
+  '<rect x="80" y="42" width="40" height="104" class="conc"/>' +
+  '<rect x="82" y="44" width="36" height="30" class="bx"/><rect x="82" y="110" width="36" height="30" class="bx"/>' +
+  '<text x="150" y="27" class="s2">Hammer Cap</text>' +
+  '<text x="150" y="46" class="s2">Cushion</text>' +
+  '<text x="150" y="66" class="s2 r">9mm Plate 보강</text>' +
+  '<text x="150" y="128" class="s2">상·하부 300mm</text>' +
+  '</svg>';
+var R = '<svg viewBox="0 0 300 150">' +
+  '<line x1="30" y1="130" x2="200" y2="130" class="ar"/><line x1="30" y1="130" x2="30" y2="10" class="ar"/>' +
+  '<polyline points="34,120 50,108 52,114 80,96 82,102 110,84 112,90 140,74 142,80 170,64 172,70 190,60" fill="none" class="rd"/>' +
+  '<text x="34" y="20" class="s2">관입량</text>' +
+  '<text x="120" y="146" class="s2">타격횟수</text>' +
+  '<text x="200" y="56" class="s2">리바운드량</text>' +
+  '<text x="200" y="86" class="s2 r">S = 총관입/10</text>' +
+  '</svg>';
+g.items.push({ no: 313, topic: '두부파손', ss: 18,
+  q: '기성콘크리트 말뚝 시공 시 말뚝파손의 원인 및 대책에 대하여 설명하시오.',
+  src: '전문가 손답안 구성 요약 (원인·형태 → 대책 7개)',
+  tip: '전문가 손답안 구성: 원인(장비·파일·지반)+파손형태(머리·중간·선단) → 대책 7개를 기준 수치로',
+  key: ['두부파손', '편타', '해머용량', '낙하고', 'Cushion 교체', '시항타', 'Rebound Check', '이음 정밀도'],
+  wwh: base.wwh || ['기성말뚝 파손', '내력 확보', '장비·Cushion·정밀도'],
+  flow: ['사전계획', '시항타', '장비·타격 관리', '수직도·Cushion', 'Rebound Check'],
+  figT: '말뚝파손 원인 (장비·파일·지반)', svg: base.svg,
+  read: base.read, code: '사·시·장·수·두·리·이 (대책 7)',
+  ov: ['① 기성콘크리트 말뚝 파손은 타격공법 설치 시 말뚝 상부 균열인 두부파손이 대부분 → 내구성 저하',
+       '② 상부구조물 구조 안전에 영향 → 파일·장비·지반조건을 사전 파악하여 파손 방지'],
+  tree: { h: '말뚝파손의 원인', cols: [
+      { h: '장비', k: ['해머용량 과다', '낙하고 과다', '쿠션재 두께 감소'] },
+      { h: '파일', k: ['편타', '수직도 불량', '강도 부족'] },
+      { h: '지반', k: ['전석층', '경사지반'] }],
+    to: '장비·파일·지반 측면 미고려 시 말뚝 파손' },
+  blocks: [
+    { h: '말뚝파손의 원인 및 파손형태', subs: [
+      { t: '장비 원인 (타격)', fig: base.blocks ? base.blocks[0].subs[0].fig : '', pts: ['해머용량·낙하고 과다', 'Cushion 두께 감소 → 두부 압괴'] },
+      { t: '말뚝파손의 형태', fig: T, pts: ['말뚝머리: 두부파손·전단파괴', '중간부: 휨방향·종방향 균열', '선단(말뚝 끝): 분할'] }
+    ] },
+    { h: '말뚝파손 방지대책 (계획·장비)', subs: [
+      { t: '사전계획 수립 철저',
+        box: [ { h: '토질주상도 확인', k: ['지반 특성', '지하매설물'] }, { h: '적정공법 선정', k: ['타격·압입', 'Pre-boring·진동'] } ],
+        to: '지반에 맞는 공법으로 타격 파손 예방' },
+      { t: '시항타 기준 준수', fig: (base.blocks ? base.blocks[1].subs[0].fig : ''), pts: ['실제와 동일한 조건', '중단 없이 연속 항타', '시항타 기준값 준수'] },
+      { t: '장비용량·타격기준',
+        steps: ['적정 해머 용량 산정', '낙하고 관리: 타격에너지', '총 타격횟수 제한'] }
+    ] },
+    { h: '말뚝파손 방지대책 (시공 관리)', subs: [
+      { t: '수직도·위치오차', fig: V, pts: ['경사도 l/50 이하', '위치오차 D/10 또는 75mm 이하', '항타 후 Hammer·두부 수직도'] },
+      { t: '두부보호·상하부 보강', fig: H, pts: ['Cushion 편마모 방지(두부파손 핵심)', '매 1본마다 두께·상태 점검', '원래 두께 25% 이상 감소 시 교체'] },
+      { t: 'Rebound Check', fig: R, pts: ['최종 5~10회 타격 침하량 5~10mm', '검사기록 = 관입량·파손 증거'] },
+      { t: '이음부 시공 정밀도',
+        steps: ['수직도·맞댐상태 확인', '용접(볼트) 체결', '개선 2mm·루트간격 4mm 이하'] }
+    ] }
+  ],
+  end: '장비·파일·시공 측면 파손원인 분석·관리, 위치·수직도 오차 발생 시 보강타·기초보강으로 지지력 확보'
+});
+})();
