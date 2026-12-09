@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   // ---------- 문항 세트: week(이번주 109–180) / dw(디테일원 용어250) ----------
-  const SETS = { dw: '디테일원 용어 250 (순서대로)', ss: '디테일원 서술 100', mo: '모의고사·스터디 우수답안 (서술)', week: '이번주 용어 109–180' };
+  const SETS = { dw: '디테일원 용어 250 (순서대로)', ss: '디테일원 서술 100', mo: '모의고사·스터디 우수답안', week: '이번주 용어 109–180' };
   let SET = 'dw'; try { SET = localStorage.getItem('amg_set') || 'dw'; } catch (e) {} // 기본 = 디테일원 순서 전체
   try { const qs = new URLSearchParams(location.search).get('set'); if (qs) SET = qs; } catch (e) {}
   if (!SETS[SET] || (SET === 'dw' && !window.DW) || (SET === 'ss' && !(window.SS && Object.keys(window.SS).length)) || (SET === 'mo' && !Object.keys(window.MO || {}).length)) SET = window.DW ? 'dw' : 'week';
@@ -33,7 +33,7 @@
       if (w.tree) secs.push({ h: w.tree.h || '분류', tbl: { head: _ar(w.tree.cols).map(c => c.h), rows: [_ar(w.tree.cols).map(c => _ar(c.k).join(', '))] }, ul2: w.tree.to ? ['→ ' + w.tree.to] : null });
       _ar(w.blocks).forEach(b => secs.push({ h: b.h, ul: _ar(b.subs).map(u => (u.t ? u.t + ': ' : '') + [].concat(u.pts || [], (u.box || []).map(c => c.h + '(' + _ar(c.k).join('·') + ')'), u.steps || []).join(' / ')) }));
       if (w.end) secs.push({ h: '결론', p: w.end });
-      out.push({ no: w.no, cat: w.grp, type: (w.no >= 1000 ? '서술 · 스터디 우수답안 · ' : '서술 · 모의고사 · ') + (w.topic || ''), title: w.q, key: w.key || [], www: { what: wh[0] || '', why: wh[1] || '', how: wh[2] || '' },
+      out.push({ no: w.no, cat: w.grp, type: (w.term ? '용어 · 스터디 우수답안 · ' : w.no >= 1000 ? '서술 · 스터디 우수답안 · ' : '서술 · 모의고사 · ') + (w.topic || ''), title: w.q, key: w.key || [], www: { what: wh[0] || '', why: wh[1] || '', how: wh[2] || '' },
         secs, effect: w.tip, mnemo: w.code, src: '관련 서술100 No.' + (w.ss || '-') + (w.src ? ' · ' + w.src : ''), img: [], ssno: w.ss, mo: w });
       d1[w.no] = { tag: w.topic, def: _ar(w.ov)[0] || '', wwh: w.wwh, figT: w.figT, svg: w.svg, rel: [], items: _ar(w.blocks).map(b => b.h), msg: (w.tree || {}).to || w.tip,
         subs: w.tree ? _ar(w.tree.cols).map(c => ({ h: c.h, pts: c.k })) : [] };
