@@ -559,3 +559,7 @@ body.noside main{max-width:1000px;margin:0 auto}
   .wrrow{grid-template-columns:1fr}.wrcols{grid-template-columns:1fr}}
 .wrbox{max-width:620px}
 .wrtip{margin:6px 0 2px;padding:6px 10px;background:var(--amber-bg);border-left:4px solid var(--amber);font-size:13.5px;border-radius:4px}.wrtip .btn{margin-left:6px;padding:2px 8px;font-size:12px}
+/* 같은 주제 다른 답안 연결 */
+.wrrel{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:4px 0 8px;font-size:13px}
+.wrrel b{margin-right:4px}
+.wrrel .btn{font-size:12px;padding:2px 8px}

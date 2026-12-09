@@ -509,7 +509,7 @@ window.SS = Object.assign(window.SS || {}, {
     '<text x="225" y="33" class="r">주동파괴면</text>' +
     '<text x="95" y="80">각도 10~45°</text>' +
     '<text x="150" y="125" class="bl">자유장</text>' +
-    '<text x="290" y="150" class="r">정착장 3~10m</text>' +
+    '<text x="290" y="150" class="r">정착장 4~10m</text>' +
     '<text x="10" y="80" class="s2">긴장·정착</text>' +
     '<text x="40" y="135" class="n">①</text><text x="200" y="125" class="n">②</text><text x="390" y="150" class="n">③</text>' +
     '</svg>',
@@ -536,7 +536,7 @@ window.SS = Object.assign(window.SS || {}, {
       ['공벽 붕괴 방지', '연약지반 Casing 설치, 지하수 과다 시 안정액 사용'],
       ['Slime 제거', '저압 주입으로 공내 Slime 배출 → Packer 고압 Mortar 주입'],
       ['정착부 주입', '주입압 {{0.5~1.0 N/mm²}}, 연속 주입'],
-      ['천공심도', '정착장 {{3.0~10m}}, 여유 천공 {{0.3~0.5m}}'],
+      ['천공심도', '정착장 {{4.0~10m}}, 여유 천공 {{0.3~0.5m}}'],
       ['지하수 관리', '누수 방지 지수판, 시멘트 Seal 주입, 토사 유출 시 즉시 차수'] ] } },
     { h: '시공 후 관리', ul: [
       '인장시험(확인시험) 후 설계하중으로 긴장·정착(Lock-off), 기록 관리',
@@ -546,7 +546,7 @@ window.SS = Object.assign(window.SS || {}, {
   ],
   msg: '파괴면 밖 정착장 + 정밀 천공·Slime 제거·인장시험 → 정착 불량·붕괴 방지',
   code: '위 100·각 10~45·휨 3m당 20 / 정 3~10 / 주입 0.5~1.0',
-  src: '근거: 기술지침 2 토공사 p061~063(이이섭 Rewrite: Process·문제점, 위치편차 100mm·경사 10~45°·±2.5°·휨 3m당 20mm, Casing·Slime·주입압 0.5~1.0N/mm², 정착장 3~10m 여유 0.3~0.5m, 작업공간 4~5m) / data/dw_a.js No.17 Earth anchor / 스터디 (박동수)용어300 1주차 p4(Prestress 토압지지 원리) — 자유장 최소길이(4.0/4.5m)는 기준 확인 필요로 미기재'
+  src: '근거: 기술지침 2 토공사 p061~063(이이섭 Rewrite: Process·문제점, 위치편차 100mm·경사 10~45°·±2.5°·휨 3m당 20mm, Casing·Slime·주입압 0.5~1.0N/mm², 정착장 4~10m 여유 0.3~0.5m, 작업공간 4~5m) / data/dw_a.js No.17 Earth anchor / 스터디 (박동수)용어300 1주차 p4(Prestress 토압지지 원리) — 자유장 최소길이(4.0/4.5m)는 기준 확인 필요로 미기재'
 },
 
 10: {

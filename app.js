@@ -5,10 +5,11 @@
 (function () {
   'use strict';
   // ---------- 문항 세트: week(이번주 109–180) / dw(디테일원 용어250) ----------
-  const SETS = { dw: '디테일원 용어 250 (순서대로)', ss: '디테일원 서술 100', mo: '모의고사·스터디 우수답안', week: '이번주 용어 109–180' };
+  const SETS = { dw: '디테일원 용어 250 (순서대로)', ss: '디테일원 서술 100', mo: '모의고사 서술 (최적 답안)', st: '스터디·합격자 서술 우수답안', sw: '스터디 용어·도표 우수답안', week: '이번주 용어 109–180' };
+  const MOR = { mo: [0, 1000], st: [1000, 2000], sw: [2000, 1e9] }, isMO = s => !!MOR[s]; // 모의고사 계열 세트 = window.MO 를 번호 범위로 나눔
   let SET = 'dw'; try { SET = localStorage.getItem('amg_set') || 'dw'; } catch (e) {} // 기본 = 디테일원 순서 전체
   try { const qs = new URLSearchParams(location.search).get('set'); if (qs) SET = qs; } catch (e) {}
-  if (!SETS[SET] || (SET === 'dw' && !window.DW) || (SET === 'ss' && !(window.SS && Object.keys(window.SS).length)) || (SET === 'mo' && !Object.keys(window.MO || {}).length)) SET = window.DW ? 'dw' : 'week';
+  if (!SETS[SET] || (SET === 'dw' && !window.DW) || (SET === 'ss' && !(window.SS && Object.keys(window.SS).length)) || (isMO(SET) && !moItems(SET).length)) SET = window.DW ? 'dw' : 'week';
   // ---------- 서술 100 (data/ss_*.js, 형식 data/SCHEMA_SS.md) ----------
   function buildSS() {
     const S = window.SS || {}, out = [], d1 = {};
@@ -25,7 +26,7 @@
   }
   // ---------- 모의고사 최적 답안 (data/mo_*.js, 형식 data/SCHEMA_WR.md 아래) ----------
   function _ar(v) { return v == null ? [] : Array.isArray(v) ? v : [v]; } // arr 보다 먼저 쓰이므로 별도 선언
-  function moItems() { const out = []; Object.keys(window.MO || {}).sort().forEach(g => _ar((window.MO[g] || {}).items).forEach(it => out.push(Object.assign({ grp: window.MO[g].title || g }, it)))); return out; }
+  function moItems(s) { const R = MOR[s || SET] || [0, 1e9], out = []; Object.keys(window.MO || {}).sort().forEach(g => _ar((window.MO[g] || {}).items).forEach(it => { if (it.no >= R[0] && it.no < R[1]) out.push(Object.assign({ grp: window.MO[g].title || g }, it)); })); return out; }
   function buildMO() {
     const out = [], d1 = {};
     moItems().forEach(w => {
@@ -63,10 +64,10 @@
     });
     window.D1 = d1; return out;
   }
-  const Q = (SET === 'dw' ? buildDW() : SET === 'ss' ? buildSS() : SET === 'mo' ? buildMO() : WEEK).sort((a, b) => a.no - b.no);
+  const Q = (SET === 'dw' ? buildDW() : SET === 'ss' ? buildSS() : isMO(SET) ? buildMO() : WEEK).sort((a, b) => a.no - b.no);
   // 디테일원 문제 유형 3단 표기 (대상·유형·관점) — data/dtag.js
-  { const T = (window.DTAG || {})[SET === 'dw' ? 'd' : SET === 'ss' || SET === 'mo' ? 's' : 'w'] || {};
-    Q.forEach(x => { x.dtag = T[SET === 'mo' ? x.ssno : x.no] || ''; const d = (window.D1 || {})[x.no]; if (d && x.dtag) d.tag = x.dtag; });
+  { const T = (window.DTAG || {})[SET === 'dw' ? 'd' : SET === 'ss' || isMO(SET) ? 's' : 'w'] || {};
+    Q.forEach(x => { x.dtag = T[isMO(SET) ? x.ssno : x.no] || ''; const d = (window.D1 || {})[x.no]; if (d && x.dtag) d.tag = x.dtag; });
     // 디테일 용어설명 교재 유형·쪽·정의·핵단·대제목 (data/dbook.js 1~150, data/dbook_type.js 151~250·이번주)
     const B = window.DBOOK || {}, BT = window.DBOOK_TYPE || { d: {}, w: {} }, DW0 = window.DW || {};
     const w2d = {}; Object.keys(DW0).forEach(k => { if (DW0[k].ref) w2d[DW0[k].ref] = +k; });
@@ -75,7 +76,7 @@
       x.book = dn && B[dn] ? B[dn] : null;
       x.btype = (x.book && x.book.type) || (SET === 'dw' ? (BT.d || {})[x.no] : SET === 'week' ? (BT.d || {})[dn] || (BT.w || {})[x.no] : '') || '';
       x.bkind = x.btype ? x.btype.split('(')[0] : ((x.dtag || '').split('·')[1] || '');
-      const F = ((window.FREQ || {})[SET === 'dw' ? 'd' : SET === 'ss' || SET === 'mo' ? 's' : 'w'] || {})[SET === 'mo' ? x.ssno : x.no]
+      const F = ((window.FREQ || {})[SET === 'dw' ? 'd' : SET === 'ss' || isMO(SET) ? 's' : 'w'] || {})[isMO(SET) ? x.ssno : x.no]
         || (SET === 'week' && w2d[x.no] ? ((window.FREQ || {}).d || {})[w2d[x.no]] : null);
       x.freq = F && F.r && F.r.length ? F : null;
     }); }
@@ -441,7 +442,7 @@
   function spOf(x) {
     const S = window.SP || { w: {}, d: {} };
     if (SET === 'ss') return (window.SS || {})[x.no] || null;
-    if (SET === 'mo') { const m = x.mo || {}; return { one: arr(m.ov).join(' '), flow: m.flow, svg: m.svg, read: m.read, wwh: m.wwh, code: m.code, part3: m.tree ? { by: m.tree.h, cols: m.tree.cols } : null, heads: arr(m.blocks).slice(0, 3).map(b => ({ h: b.h, k: arr(b.subs).map(u => u.t) })) }; }
+    if (isMO(SET)) { const m = x.mo || {}; return { one: arr(m.ov).join(' '), flow: m.flow, svg: m.svg, read: m.read, wwh: m.wwh, code: m.code, part3: m.tree ? { by: m.tree.h, cols: m.tree.cols } : null, heads: arr(m.blocks).slice(0, 3).map(b => ({ h: b.h, k: arr(b.subs).map(u => u.t) })) }; }
     if (SET === 'dw') return (x.ref && S.w && S.w[x.ref]) || (S.d && S.d[x.no]) || null;
     return (S.w && S.w[x.no]) || null;
   }
@@ -501,7 +502,7 @@
   // ---------- 🚀 빠른답안: 손답안 모양 그대로 (개요①② → 큰 그림+3박스 트리 → (1)(2) 작은 그림+[ 괄호 → 결론) — data/wr_*.js ----------
   function wrData(x) {
     const W = ((window.WR || {}).s || {});
-    if (SET === 'mo') { const m = x.mo || {}; return Object.assign({ full: true }, m); }
+    if (isMO(SET)) { const m = x.mo || {}; return Object.assign({ full: true }, m); }
     if (SET === 'ss') {
       const s = (window.SS || {})[x.no] || {}, w = W[x.no];
       const main = { figT: s.figT, svg: s.svg, read: s.read, flow: s.flow };
@@ -523,6 +524,9 @@
   function wrCard(x) {
     const w = wrData(x), sec = (n, h) => '<h3 class="wrh"><span>' + n + '.</span>' + esc(h) + '</h3>';
     let n = 1, h = '<article class="wr"><div class="wrq"><b>' + (x.no >= 1000 ? esc(w.grp || '') + ' ' + (x.no % 100) : '문제 ' + (w.topic ? esc(w.grp || '') + ' ' + String(x.no).slice(1, 2) + '-' + String(x.no).slice(2) : x.no)) + '.</b> ' + esc(x.title) + (typeLabel(x) ? '<span class="wrtg">' + esc(typeLabel(x)) + '</span>' : '') + '</div>' + (w.tip ? '<div class="wrtip">🎯 출제 포인트 — ' + fmt(w.tip, 'read') + (w.ss ? ' <button class="btn" data-goset="ss:' + w.ss + '">서술100 No.' + w.ss + ' 보기</button>' : '') + (w.src ? '<br><small>📝 ' + esc(w.src) + '</small>' : '') + '</div>' : '');
+    { const rs = isMO(SET) ? (x.mo || {}).ss : SET === 'ss' ? x.no : 0; // 같은 서술100 주제의 모의고사·스터디 답안 연결
+      if (rs) { const R = []; Object.values(window.MO || {}).forEach(g => _ar(g.items).forEach(i => { if (i.ss === rs && !(isMO(SET) && i.no === x.no)) R.push(i); })); R.sort((p, q) => p.no - q.no);
+        if (R.length) h += '<div class="wrrel"><b>🔗 같은 주제 다른 답안</b>' + R.map(i => '<button class="btn" data-goset="' + (i.no < 1000 ? 'mo' : i.no < 2000 ? 'st' : 'sw') + ':' + i.no + '">' + i.no + ' ' + esc(String(i.q || '').replace(/s*[(（].*$/, '').slice(0, 22)) + '</button>').join('') + '</div>'; } }
     h += sec(n++, w.term ? '정의' : '개요') + '<div class="wrov">' + arr(w.ov).map(t => '<p>' + fmt(t, 'read') + '</p>').join('') + '</div>';
     if (w.wwh) h += '<div class="wrwwh">' + ['What', 'Why', 'How'].map((t, i) => '<span><b>' + t + '</b> ' + fmt(w.wwh[i] || '', 'read') + '</span>').join('') + '</div>';
     if (!w.term && arr(w.flow).length) h += '<div class="wrflow"><b>Process</b> ' + w.flow.map(f => '<span>' + fmt(f, 'read') + '</span>').join('<i>→</i>') + '</div>';
@@ -773,9 +777,10 @@
     try { localStorage.setItem('amg_set', set); } catch (e) {}
     LS.set('amg_cur', no); // 현재 세트 키로 저장되므로 세트별 키에 직접 기록
     try { localStorage.setItem(set === 'week' ? 'amg_cur' : 'amg_cur_' + set, JSON.stringify(+no)); if (tab) localStorage.setItem(set === 'week' ? 'amg_tab' : 'amg_tab_' + set, JSON.stringify(tab)); } catch (e) {}
+    const u = new URL(location.href); if (u.searchParams.has('set')) { u.searchParams.set('set', set); u.hash = ''; location.href = u.toString(); return; } // 주소의 ?set= 이 저장값보다 우선하므로 함께 바꿈
     location.hash = ''; location.reload();
   }
-  const SETN = { dw: '용어250', ss: '서술100', mo: '모의고사', week: '이번주' };
+  const SETN = { dw: '용어250', ss: '서술100', mo: '모의고사', st: '스터디 서술', sw: '스터디 용어', week: '이번주' };
   function recentPanel() {
     const R = LSG.get('amg_recent', []), S = LSG.get('amg_star', {});
     const stars = Object.keys(S).map(k => S[k]).sort((a, b) => b.t - a.t);
@@ -871,11 +876,11 @@
   $('#search').addEventListener('input', e => { state.q = e.target.value; renderList(); });
   const sn = $('#setName');
   if (sn) {
-    sn.outerHTML = `<select id="setSel" aria-label="문항 세트">${Object.keys(SETS).filter(k => (k === 'week' || window.DW) && (k !== 'mo' || Object.keys(window.MO || {}).length)).map(k => `<option value="${k}" ${k === SET ? 'selected' : ''}>${SETS[k]} (${k === SET ? Q.length : k === 'dw' ? Object.keys(window.DW).length : k === 'ss' ? Object.keys(window.SS || {}).length : k === 'mo' ? moItems().length : WEEK.length})</option>`).join('')}</select>`;
-    $('#setSel').addEventListener('change', e => { try { localStorage.setItem('amg_set', e.target.value); } catch (er) {} location.hash = ''; location.reload(); });
+    sn.outerHTML = `<select id="setSel" aria-label="문항 세트">${Object.keys(SETS).filter(k => (k === 'week' || window.DW) && (!isMO(k) || moItems(k).length)).map(k => `<option value="${k}" ${k === SET ? 'selected' : ''}>${SETS[k]} (${k === SET ? Q.length : k === 'dw' ? Object.keys(window.DW).length : k === 'ss' ? Object.keys(window.SS || {}).length : isMO(k) ? moItems(k).length : WEEK.length})</option>`).join('')}</select>`;
+    $('#setSel').addEventListener('change', e => { try { localStorage.setItem('amg_set', e.target.value); } catch (er) {} { const u = new URL(location.href); u.searchParams.delete('set'); u.hash = ''; location.href = u.toString(); } });
     // 목록 맨 위에도 세트 전환 버튼 (눈에 잘 띄게)
-    if (window.DW) $('#side').insertAdjacentHTML('afterbegin', '<div class="setseg">' + [['dw', '용어 250'], ['ss', '서술 100'], ['mo', '모의고사'], ['week', '이번주 72']].filter(([k]) => (k !== 'ss' || (window.SS && Object.keys(window.SS).length)) && (k !== 'mo' || Object.keys(window.MO || {}).length)).map(([k, t]) => '<button class="' + (k === SET ? 'on' : '') + '" data-set="' + k + '">' + t + '</button>').join('') + '</div>');
-    document.querySelectorAll('[data-set]').forEach(b => b.addEventListener('click', () => { if (b.dataset.set === SET) return; try { localStorage.setItem('amg_set', b.dataset.set); } catch (er) {} location.hash = ''; location.reload(); }));
+    if (window.DW) $('#side').insertAdjacentHTML('afterbegin', '<div class="setseg">' + [['dw', '용어 250'], ['ss', '서술 100'], ['mo', '모의고사'], ['st', '스터디 서술'], ['sw', '스터디 용어'], ['week', '이번주 72']].filter(([k]) => (k !== 'ss' || (window.SS && Object.keys(window.SS).length)) && (!isMO(k) || moItems(k).length)).map(([k, t]) => '<button class="' + (k === SET ? 'on' : '') + '" data-set="' + k + '">' + t + '</button>').join('') + '</div>');
+    document.querySelectorAll('[data-set]').forEach(b => b.addEventListener('click', () => { if (b.dataset.set === SET) return; try { localStorage.setItem('amg_set', b.dataset.set); } catch (er) {} { const u = new URL(location.href); u.searchParams.delete('set'); u.hash = ''; location.href = u.toString(); } }));
   }
   // ☰ 목록: 넓은 화면은 숨기기/펼치기(기억), 좁은 화면은 서랍처럼 열기
   const wide = () => matchMedia('(min-width:861px)').matches;
