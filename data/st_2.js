@@ -251,6 +251,96 @@ F.pPre = V +
   '<text x="222" y="60" class="s2 r">T4 비트 굴착</text>' +
   '<text x="20" y="148" class="s2">경사지반</text>' + E;
 
+// ── 1207 기초형식 선정 고려사항·품질확보 (원본 손그림 구도) ──
+F.fdN = V +
+  '<line x1="40" y1="20" x2="200" y2="20" class="ln"/><line x1="40" y1="20" x2="40" y2="145" class="ln"/>' +
+  '<path d="M45,25 Q60,60 80,75 Q120,100 180,140" class="ln2"/>' +
+  '<line x1="40" y1="60" x2="200" y2="60" class="bl dash"/>' +
+  '<text x="8" y="90" class="s2">심도</text>' +
+  '<text x="206" y="25" class="s2">N치</text>' +
+  '<text x="100" y="50" class="s2 bl">연약지반</text>' +
+  '<text x="205" y="140" class="s2">지지층</text>' + E;
+F.fdEnv = V +
+  '<line x1="10" y1="50" x2="290" y2="50" class="ln"/>' +
+  '<rect x="15" y="10" width="60" height="40" class="bx"/>' +
+  '<rect x="10" y="50" width="70" height="14" class="conc"/>' +
+  '<rect x="110" y="40" width="6" height="100" class="conc"/>' +
+  '<rect x="130" y="56" width="150" height="84" class="ln dash"/>' +
+  '<path d="M96,40 Q104,32 96,24 M104,42 Q114,32 104,20" class="rd"/>' +
+  '<line x1="10" y1="92" x2="108" y2="92" class="bl dash"/>' +
+  '<text x="20" y="35" class="s2">인접건물</text>' +
+  '<text x="10" y="82" class="s2">Mass 기초</text>' +
+  '<text x="122" y="28" class="s2 r">진동·소음</text>' +
+  '<text x="180" y="104" class="s2">시공부지</text>' +
+  '<text x="20" y="110" class="s2 bl">지하수위</text>' + E;
+F.fdSpt = V +
+  '<line x1="150" y1="10" x2="150" y2="112" class="ln2"/>' +
+  '<rect x="140" y="12" width="20" height="14" class="bx3"/>' +
+  '<rect x="136" y="40" width="28" height="6" class="bx2"/>' +
+  '<line x1="60" y1="70" x2="240" y2="70" class="ln"/>' +
+  '<line x1="144" y1="60" x2="144" y2="110" class="ln"/><line x1="156" y1="60" x2="156" y2="110" class="ln"/>' +
+  '<rect x="144" y="112" width="12" height="30" class="bx3"/>' +
+  '<text x="40" y="24" class="s2">해머 63.5kg</text>' +
+  '<text x="172" y="36" class="s2">낙하고 760mm</text>' +
+  '<text x="172" y="92" class="s2">케이싱</text>' +
+  '<text x="90" y="132" class="s2">샘플러</text>' +
+  '<text x="172" y="132" class="s2 r">관입량 300mm</text>' + E;
+F.fdWell = V +
+  '<line x1="10" y1="30" x2="290" y2="30" class="ln"/>' +
+  '<rect x="100" y="30" width="6" height="110" class="conc"/>' +
+  '<rect x="20" y="80" width="78" height="60" class="bx"/>' +
+  '<line x1="200" y1="20" x2="200" y2="130" class="ln2"/>' +
+  '<line x1="200" y1="20" x2="285" y2="20" class="ar"/>' +
+  '<circle cx="232" cy="20" r="6" class="ln"/>' +
+  '<path d="M106,90 Q170,95 200,125 Q230,95 290,70" class="bl dash"/>' +
+  '<text x="26" y="114" class="s2">지하구조물</text>' +
+  '<text x="210" y="56" class="s2">Well Point</text>' +
+  '<text x="120" y="142" class="s2 bl">수위저하</text>' +
+  '<text x="244" y="42" class="s2">펌프</text>' + E;
+F.fdPda = V +
+  '<rect x="40" y="10" width="40" height="135" class="conc"/>' +
+  '<rect x="44" y="40" width="8" height="12" class="bx3"/><rect x="68" y="40" width="8" height="12" class="bx3"/>' +
+  '<path d="M80,46 L120,46 L120,90 L170,90" class="ln"/>' +
+  '<rect x="170" y="60" width="110" height="60" class="bx"/>' +
+  '<path d="M180,100 L195,100 L200,80 L206,110 L212,90 L220,100 L270,100" class="rd"/>' +
+  '<text x="86" y="30" class="s2">변형률계·가속도계</text>' +
+  '<text x="170" y="52" class="s2">항타분석기(PDA)</text>' +
+  '<text x="150" y="142" class="s2 r">동재하시험</text>' + E;
+F.fdBuoy = V +
+  '<rect x="20" y="10" width="10" height="44" class="conc"/>' +
+  '<rect x="20" y="40" width="260" height="14" class="conc"/>' +
+  '<rect x="116" y="58" width="68" height="46" class="ln dash"/>' +
+  '<rect x="120" y="62" width="60" height="38" class="soil"/>' +
+  '<circle cx="150" cy="80" r="12" class="ln2"/>' +
+  '<line x1="70" y1="140" x2="70" y2="110" class="ar"/><line x1="272" y1="140" x2="272" y2="110" class="ar"/>' +
+  '<text x="40" y="30" class="s2">기초 Slab</text>' +
+  '<text x="195" y="84" class="s2">유공관</text>' +
+  '<text x="195" y="104" class="s2">부직포·자갈</text>' +
+  '<text x="80" y="140" class="s2 bl">양압력</text>' + E;
+var SVG7 = '<svg viewBox="0 0 480 280">' +
+  '<line x1="10" y1="60" x2="225" y2="60" class="ln"/><line x1="255" y1="60" x2="470" y2="60" class="ln"/>' +
+  '<rect x="225" y="20" width="30" height="88" class="conc"/>' +
+  '<polygon points="170,130 225,106 255,106 310,130" class="conc"/>' +
+  '<rect x="140" y="130" width="200" height="30" class="conc"/>' +
+  '<rect x="330" y="96" width="130" height="34" class="conc"/>' +
+  '<rect x="120" y="160" width="330" height="8" class="bx2"/>' +
+  '<rect x="250" y="168" width="200" height="16" class="soil"/>' +
+  '<rect x="165" y="168" width="24" height="80" class="conc"/>' +
+  '<line x1="240" y1="10" x2="240" y2="275" class="ln dash"/>' +
+  '<line x1="230" y1="262" x2="150" y2="262" class="ar"/><line x1="250" y1="262" x2="320" y2="262" class="ar"/>' +
+  '<text x="20" y="52">GL</text>' +
+  '<text x="40" y="40">상부구조</text>' +
+  '<text x="40" y="112">하부구조</text>' +
+  '<text x="380" y="88">지중보</text>' +
+  '<text x="350" y="152">기초판</text>' +
+  '<text x="10" y="166" class="s2">버림콘크리트</text>' +
+  '<text x="330" y="206">잡석지정</text>' +
+  '<text x="200" y="215">말뚝</text>' +
+  '<text x="60" y="268">말뚝기초</text>' +
+  '<text x="330" y="268">직접기초</text>' +
+  '<text x="440" y="222" class="n">①</text><text x="296" y="100" class="n">②</text><text x="140" y="232" class="n">③</text>' +
+  '</svg>';
+
 window.MO['st2'] = { title: '스터디 우수답안 · 기초·부력·지하수', items: [
 // ───────── 1201 부력 영향·부상방지 공법 ─────────
 { no: 1201, topic: '부력·부상방지', ss: 20,
@@ -614,6 +704,51 @@ window.MO['st2'] = { title: '스터디 우수답안 · 기초·부력·지하수
     ] }
   ],
   end: '말뚝파손 보강은 비용뿐 아니라 공기 지연이 크므로 실시간 항타 모니터링(PDAM)으로 파손을 사전 예방'
+},
+// ───────── 1207 기초형식 선정 시 고려사항과 품질확보 방안 ─────────
+{ no: 1207, topic: '기초형식 선정', ss: 0,
+  q: '건축공사에서 기초공사 형식 선정 시 고려사항과 품질확보 방안에 대하여 설명하시오.',
+  src: '스터디 우수답안 요약 (구성: 일반사항(개요·기초의 구성·분류) → 형식 선정 시 고려사항(지반·하중·주변환경·시공성) → 품질확보 방안(사전조사·자재·시공단계별·검측계측) → 결론)',
+  tip: '대제목을 출제 순서(선정 고려사항 → 품질확보 방안)로, 기초의 구성 그림 + N치·SPT·PDA 그림으로 근거 제시',
+  key: ['직접기초·말뚝기초', '허용지내력', 'N치·토질주상도', '부등침하', '저소음·저진동(SIP·RCD)', 'SPT', '동재하·정재하시험', '영구배수·차수', '계측'],
+  wwh: ['기초형식 선정·품질확보', '침하·균열·부상 사고 예방', '지반·하중·환경 검토 + 단계별 품질관리'],
+  flow: ['지반조사·지내력 확인', '하중·주변환경 검토', '기초형식 결정', '시공단계별 품질관리', '계측·완공 후 모니터링'],
+  figT: '기초의 구성 (직접기초·말뚝기초)', svg: SVG7,
+  read: '①지반조건(지내력·N치) 확인 → ②상부하중을 기초판으로 전달 → ③지내력 부족 시 말뚝기초 선정',
+  code: '지하주시법 / 사자시검 (지반·하중·주변·시공성·법규 / 사전조사·자재·시공·검측)',
+  ov: ['① 잘못된 기초형식 선정 시 건물의 침하·균열·부상 등 사고로 이어질 수 있음',
+       '② 철저한 사전조사와 기초설계, 시공단계별 품질관리로 구조적 안정성 확보 필요'],
+  tree: { h: '기초의 분류', cols: [
+      { h: '기초판 형식', k: ['독립·복합기초', '연속·온통기초'] },
+      { h: '직접기초 지정', k: ['모래·자갈지정', '잡석·콘크리트'] },
+      { h: '말뚝기초', k: ['지지·마찰말뚝', '기성·현장타설'] }],
+    to: '지반조건·하중에 맞는 기초형식·지정 선정' },
+  blocks: [
+    { h: '기초형식 선정 시 고려사항', subs: [
+      { t: '지반조건·지내력 확인', fig: F.fdN, pts: ['N치·전단강도·침하량 Check', '허용지내력·부등침하 가능성', '연약지반 여부 Check'] },
+      { t: '구조물 하중·규모 검토',
+        box: [ { h: '하중', k: ['건물층수·상재하중', '동하중·대형 집중하중'] }, { h: '구조', k: ['기초 구조적 안정성 확보'] } ],
+        to: '하중 규모에 따라 직접기초·말뚝기초 결정' },
+      { t: '부지·주변환경 영향', fig: F.fdEnv, pts: ['인접건물 기초형식·지하수위', '진동·소음 규제 확인', '도심·협소대지: 저소음 SIP·RCD'] },
+      { t: '시공성·경제성·법규',
+        box: [ { h: '시공성·경제성', k: ['장비 투입성', '굴착 여건'] }, { h: '법적 기준', k: ['지하수·환경 기준 준수'] } ],
+        to: '시공 가능하고 경제적인 기초형식 선정' }
+    ] },
+    { h: '기초공사 품질확보 방안 (사전조사·자재)', subs: [
+      { t: '사전조사·설계검토', fig: F.fdSpt, pts: ['정밀 지반조사: SPT·CPT', '기초형식 적정성 검토', '지반개량 필요성 판단(치환·압밀)'] },
+      { t: '자재·장비 품질확보',
+        box: [ { h: '자재', k: ['철근·PHC말뚝 KS 준수'] }, { h: '장비', k: ['항타장비 성능', '해머 에너지 확인'] } ],
+        to: '반입 자재·장비 검수로 시공 품질 확보' }
+    ] },
+    { h: '기초공사 품질확보 방안 (시공단계별·완공)', subs: [
+      { t: '굴착·지반정지 철저', fig: F.fdWell, pts: ['굴착면 교란 최소화', '연약부 제거 후 보강', '지하수 대책: Well Point·Drain'] },
+      { t: '말뚝기초 품질관리', fig: F.fdPda, pts: ['항타기록부 작성', '재하시험: 정재하·동재하시험'] },
+      { t: '부력·지하수 대책', fig: F.fdBuoy, pts: ['지하 Mat 기초 시 배수층 설치', '지하연속벽 차수관리', '펌핑 유지로 부상·세굴 방지'] },
+      { t: '검측·계측·완공 단계',
+        steps: ['기초부 변형계·경사계 설치', '지중압력계로 접지압 확인', '완공 후 지하수위 변화 모니터링'] }
+    ] }
+  ],
+  end: '기초공사는 지반조건·하중·주변환경을 분석하여 최적의 기초형식과 공법을 적용하고 단계별 품질관리 철저'
 }
 ] };
 })();

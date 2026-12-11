@@ -301,6 +301,76 @@ var SVG5 = '<svg viewBox="0 0 480 280">' +
   '<text x="180" y="70" class="n">①</text><text x="112" y="204" class="n">②</text><text x="420" y="150" class="n">③</text>' +
   '</svg>';
 
+// ---------- 1406 콘크리트 구조물 누수 (NotebookLM 스터디 답안) ----------
+F.lkJoint = '<svg viewBox="0 0 300 150">' +
+  '<rect x="40" y="70" width="220" height="40" class="conc"/>' +
+  '<rect x="150" y="10" width="40" height="60" class="conc"/>' +
+  '<line x1="150" y1="70" x2="150" y2="110" class="ln2 dash"/>' +
+  '<line x1="150" y1="76" x2="150" y2="104" class="rd"/>' +
+  '<rect x="164" y="64" width="12" height="6" class="bx3"/>' +
+  '<line x1="200" y1="34" x2="174" y2="62" class="ld"/>' +
+  '<line x1="140" y1="122" x2="70" y2="122" class="ar"/><line x1="160" y1="122" x2="230" y2="122" class="ar"/>' +
+  '<text x="204" y="34" class="s2 r">지수재</text>' +
+  '<text x="158" y="96" class="s2 r">지수판</text>' +
+  '<text x="100" y="142" text-anchor="middle" class="s2">2차 타설</text>' +
+  '<text x="200" y="142" text-anchor="middle" class="s2">1차 타설</text>' +
+  '</svg>';
+F.lkTie = '<svg viewBox="0 0 300 150">' +
+  '<rect x="20" y="10" width="30" height="110" class="bx2"/>' +
+  '<rect x="50" y="10" width="24" height="110" class="conc"/>' +
+  '<line x1="78" y1="10" x2="78" y2="120" class="ln"/>' +
+  '<line x1="78" y1="30" x2="104" y2="30" class="ln2"/><line x1="78" y1="60" x2="104" y2="60" class="ln2"/><line x1="78" y1="90" x2="104" y2="90" class="ln2"/>' +
+  '<line x1="82" y1="40" x2="200" y2="120" class="ln"/>' +
+  '<rect x="20" y="120" width="260" height="10" class="conc"/>' +
+  '<line x1="62" y1="112" x2="62" y2="128" class="rd"/>' +
+  '<line x1="150" y1="30" x2="108" y2="30" class="ld"/>' +
+  '<line x1="96" y1="142" x2="66" y2="128" class="ld"/>' +
+  '<text x="154" y="35" class="s2">합벽타이</text>' +
+  '<text x="154" y="62" class="s2 r">측압 지지</text>' +
+  '<text x="22" y="146" class="s2">CIP</text>' +
+  '<text x="100" y="146" class="s2 r">지수판</text>' +
+  '<text x="230" y="146" class="s2">기초</text>' +
+  '</svg>';
+F.lkSleeve = '<svg viewBox="0 0 300 150">' +
+  '<rect x="130" y="10" width="40" height="130" class="conc"/>' +
+  '<rect x="20" y="62" width="260" height="26" class="bx"/>' +
+  '<rect x="170" y="48" width="6" height="54" class="bx2"/>' +
+  '<rect x="176" y="54" width="10" height="8" class="bx3"/><rect x="176" y="88" width="10" height="8" class="bx3"/>' +
+  '<line x1="176" y1="40" x2="176" y2="48" class="bl"/><line x1="176" y1="102" x2="176" y2="140" class="bl"/>' +
+  '<line x1="112" y1="22" x2="168" y2="48" class="ld"/>' +
+  '<line x1="214" y1="42" x2="186" y2="56" class="ld"/>' +
+  '<line x1="86" y1="116" x2="130" y2="90" class="ld"/>' +
+  '<line x1="208" y1="124" x2="180" y2="124" class="ld"/>' +
+  '<text x="10" y="22" class="s2">Flange Sleeve</text>' +
+  '<text x="216" y="40" class="s2 r">코킹</text>' +
+  '<text x="10" y="128" class="s2">Back-up재</text>' +
+  '<text x="212" y="128" class="s2 bl">도막방수</text>' +
+  '</svg>';
+F.lkDrain = '<svg viewBox="0 0 300 150">' +
+  '<rect x="20" y="10" width="14" height="103" class="conc"/>' +
+  '<rect x="34" y="95" width="250" height="18" class="conc"/>' +
+  '<polyline points="34,80 193,94" class="bl"/><polyline points="207,94 284,86" class="bl"/>' +
+  '<rect x="193" y="86" width="14" height="50" class="bx2"/>' +
+  '<line x1="80" y1="74" x2="150" y2="80" class="ar"/><line x1="270" y1="76" x2="230" y2="80" class="ar"/>' +
+  '<line x1="200" y1="46" x2="200" y2="84" class="ld"/>' +
+  '<text x="40" y="24" class="s2">파라펫</text>' +
+  '<text x="150" y="20" class="s2 r">30mm 낮게 설치</text>' +
+  '<text x="150" y="40" class="s2">반경 300mm 구배</text>' +
+  '<text x="212" y="146" class="s2 bl">도막방수 보강</text>' +
+  '</svg>';
+F.lkPond = '<svg viewBox="0 0 300 150">' +
+  '<rect x="30" y="20" width="14" height="110" class="conc"/><rect x="256" y="20" width="14" height="110" class="conc"/>' +
+  '<rect x="30" y="116" width="240" height="14" class="conc"/>' +
+  '<line x1="44" y1="70" x2="256" y2="70" class="bl"/><line x1="44" y1="80" x2="256" y2="80" class="bl dash"/>' +
+  '<line x1="150" y1="70" x2="150" y2="116" class="ln2"/>' +
+  '<rect x="100" y="116" width="12" height="14" class="bx3"/>' +
+  '<line x1="66" y1="34" x2="46" y2="110" class="ld"/>' +
+  '<text x="180" y="60" class="s2 bl">담수</text>' +
+  '<text x="158" y="104" class="s2 r">5cm 이상</text>' +
+  '<text x="40" y="146" class="s2">드레인 밀봉</text>' +
+  '<text x="68" y="34" class="s2">모서리·이음부 체크</text>' +
+  '</svg>';
+
 window.MO['st4'] = { title: '스터디 우수답안 · 콘크리트·미장', items: [
   // ===== 1401 =====
   { no: 1401, topic: '초기균열', ss: 35,
@@ -514,6 +584,53 @@ window.MO['st4'] = { title: '스터디 우수답안 · 콘크리트·미장', it
       ] }
     ],
     end: '재료·시공·환경 복합 요인 → 시공 전·중·후 단계별 품질관리, 현장 가수 금지·초기 습윤양생으로 균열 최소화'
+  },
+  // ===== 1406 콘크리트 구조물 누수 =====
+  { no: 1406, topic: '콘크리트 구조물 누수', ss: 70,
+    q: '콘크리트 구조물의 누수발생의 원인 및 방지대책에 대하여 설명하시오.',
+    src: '스터디 우수답안 요약 (구성: 개요 → 누수 원인(지상·지하 단면 그림·3분류) → 방지대책(설계·시공·작업환경/관리 단계) → 결론)',
+    tip: '누수 = 물 + 틈 + 압력차 3요소. 지상·지하 단면 그림에 누수 부위, 대책은 설계·시공·작업환경/관리 단계별 상세 그림',
+    key: ['물·틈·압력차', 'Shop Drawing 수밀 검토', '단위수량 최소화', '이어치기 지수판·지수재', '합벽 Form-Tie 구멍', 'Flange Sleeve·코킹', 'Drain 30mm 낮게', '함수율 10% 이하', '담수 Test 48시간'],
+    wwh: ['균열·조인트 결함부 통한 누수', '내구성·사용성 저하, 보수 어려움', '설계·시공·관리 단계별 방지'],
+    flow: ['Shop Dwg 검토', '재료·배합 관리', '이어치기·관통부 처리', 'Drain·방수 시공', '담수 Test', '보수·유지관리'],
+    figT: '콘크리트 구조물 누수 발생 부위 (지상·지하)', svg: '<svg viewBox="0 0 480 280"><line x1="20" y1="150" x2="460" y2="150" class="ln2 dash"/><rect x="170" y="46" width="140" height="8" class="conc"/><rect x="170" y="30" width="8" height="16" class="conc"/><rect x="302" y="30" width="8" height="16" class="conc"/><rect x="170" y="54" width="8" height="178" class="conc"/><rect x="302" y="54" width="8" height="178" class="conc"/><line x1="178" y1="98" x2="302" y2="98" class="ln2"/><line x1="178" y1="142" x2="302" y2="142" class="ln2"/><rect x="150" y="232" width="180" height="14" class="conc"/><rect x="300" y="72" width="12" height="16" class="bx3"/><rect x="270" y="186" width="90" height="6" class="bx2"/><polyline points="240,46 236,50 242,54" class="rd"/><line x1="170" y1="274" x2="170" y2="250" class="ar"/><line x1="310" y1="274" x2="310" y2="250" class="ar"/><line x1="254" y1="28" x2="242" y2="44" class="ld"/><line x1="120" y1="36" x2="168" y2="38" class="ld"/><line x1="326" y1="86" x2="314" y2="80" class="ld"/><line x1="112" y1="196" x2="168" y2="200" class="ld"/><text x="256" y="24" class="b">옥상 슬래브 균열</text><text x="20" y="40">파라펫 조인트</text><text x="330" y="92">창호 주변 코킹</text><text x="365" y="195">관통 배관</text><text x="20" y="200">지하 합벽 CJ</text><text x="240" y="272" text-anchor="middle" class="r">지하수위 상승</text><text x="222" y="40" class="n">①</text><text x="184" y="190" class="n">②</text><text x="318" y="226" class="n">③</text></svg>',
+    read: '①옥상 슬래브·파라펫 균열과 조인트로 우수 침투 → ②지하 합벽 CJ·관통 배관 틈새 → ③지하수위 상승 수압으로 누수',
+    code: '원인 물·틈·압력차 / 대책 설계(Shop·배합) 시공(지수판·Tie·Sleeve·Drain) 관리(바탕·담수)',
+    ov: ['① 누수는 설계·재료·시공·양생 등 복합 원인 → 균열·조인트 결함 부위를 통해 발생',
+         '② 사후 보수비용 크고 완벽한 복구 어려움 → 원인 파악 후 단계별 방지대책 수립'],
+    tree: { h: '누수발생 원인', cols: [
+        { h: '재료·배합', k: ['배합수량 과다', '건조수축 균열', '불량자재 사용'] },
+        { h: '시공', k: ['이어치기 불량', '배관·덕트 관통부', '지수판 시공불량'] },
+        { h: '환경·양생', k: ['지하수위 상승', '담수 Test 미실시', '양생 불량'] }],
+      to: '물 + 틈 + 압력차 공존 → 누수 발생' },
+    blocks: [
+      { h: '방지대책 ① 설계단계 (배합단계)', subs: [
+        { t: 'Shop Dwg 작성',
+          box: [ { h: '지하수위', k: ['지반조사 보고서 검토', 'Joint 위치 결정'] }, { h: '수밀 취약부위', k: ['외벽 합벽구간 등', '적정 방수공법 결정'] } ],
+          to: 'Shop Dwg 단계에서 누수 취약부 사전 반영' },
+        { t: '적정 재료·배합비',
+          box: [ { h: '단위수량 최소', k: ['고성능 감수제 사용', '작업성·수밀성 확보'] }, { h: '불량자재 금지', k: ['조립·염분 골재 미사용', '슬럼프·공기량·염화물 시험'] } ],
+          to: '배합 관리로 건조수축 균열 억제' }
+      ] },
+      { h: '방지대책 ② 시공단계', subs: [
+        { t: '이어치기 지수판·지수재', fig: F.lkJoint,
+          pts: ['이어치기 부위 청소 철저', '수직·수평 조인트 부위 설치'] },
+        { t: '지하외벽 Form-Tie', fig: F.lkTie,
+          pts: ['합벽타이 → Form-Tie 없이 측압 지지', 'Form-Tie 구멍 누수 방지', '기초부 조인트 지수판 설치'] },
+        { t: '외벽 관통 Sleeve', fig: F.lkSleeve,
+          pts: ['Flange Sleeve 설치 필수', 'Back-up재 + 코킹 실시', '외부 도막방수 보강'] },
+        { t: 'Drain 주위 방수', fig: F.lkDrain,
+          pts: ['드레인 주위 30mm 낮게 설치', '반경 300mm 전후 구배', '도막방수 보강 (신축 대응)'] }
+      ] },
+      { h: '방지대책 ③ 작업환경·관리단계', subs: [
+        { t: '바탕면·작업온도',
+          box: [ { h: '바탕면 처리', k: ['표면 물기·요철 제거', '함수율 10% 이하'] }, { h: '작업 온도관리', k: ['동절기 5°C 이하 중단', '하절기 폭염 시 중단'] } ],
+          to: '방수 바탕·작업환경 조건 확보' },
+        { t: '담수 Test', fig: F.lkPond,
+          pts: ['모서리·이음부·코너부 집중 체크', '48시간 담수 후 누수부위 보수'] }
+      ] }
+    ],
+    end: '누수는 물 + 틈 + 압력차 공존 시 발생 → 1가지 요소만 제거해도 방지 가능, 단계별 관리로 사전 방지'
   }
 ] };
 })();

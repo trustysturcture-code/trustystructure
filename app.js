@@ -527,6 +527,8 @@
     { const rs = isMO(SET) ? (x.mo || {}).ss : SET === 'ss' ? x.no : 0; // 같은 서술100 주제의 모의고사·스터디 답안 연결
       if (rs) { const R = []; Object.values(window.MO || {}).forEach(g => _ar(g.items).forEach(i => { if (i.ss === rs && !(isMO(SET) && i.no === x.no)) R.push(i); })); R.sort((p, q) => p.no - q.no);
         if (R.length) h += '<div class="wrrel"><b>🔗 같은 주제 다른 답안</b>' + R.map(i => '<button class="btn" data-goset="' + (i.no < 1000 ? 'mo' : i.no < 2000 ? 'st' : 'sw') + ':' + i.no + '">' + i.no + ' ' + esc(String(i.q || '').replace(/s*[(（].*$/, '').slice(0, 22)) + '</button>').join('') + '</div>'; } }
+    { const ck = isMO(SET) ? (x.no < 1000 ? 'mo' : x.no < 2000 ? 'st' : 'sw') + ':' + x.no : SET === 'ss' ? 'ss:' + x.no : '', ci = ck && window.catOf ? window.catOf(ck) : null; // NotebookLM 원본 답안 연결
+      if (ci) { const bv = (ci.vs || []).find(v => v.s); h += '<div class="wrrel"><b>📚 원본 답안 ' + (ci.vs || []).length + '편</b>' + (bv ? ' ⭐ ' + esc(bv.k) : '') + ' <a class="btn" href="#cat" data-catq="' + esc(String(ci.q).slice(0, 14)) + '">공정별 찾기에서 보기</a></div>'; } }
     h += sec(n++, w.term ? '정의' : '개요') + '<div class="wrov">' + arr(w.ov).map(t => '<p>' + fmt(t, 'read') + '</p>').join('') + '</div>';
     if (w.wwh) h += '<div class="wrwwh">' + ['What', 'Why', 'How'].map((t, i) => '<span><b>' + t + '</b> ' + fmt(w.wwh[i] || '', 'read') + '</span>').join('') + '</div>';
     if (!w.term && arr(w.flow).length) h += '<div class="wrflow"><b>Process</b> ' + w.flow.map(f => '<span>' + fmt(f, 'read') + '</span>').join('<i>→</i>') + '</div>';
@@ -803,7 +805,7 @@
     if (t.closest('.viewer')) return;
     if (t.dataset && t.dataset.pen) return penAction(t.dataset.pen);
     if (t.dataset && t.dataset.gotab) return show(t.dataset.gotab);
-    if (t.dataset && t.dataset.goset) { const [gs, gn] = t.dataset.goset.split(':'); return goRecent(gs, +gn, 'wr'); }
+    if (t.dataset && t.dataset.goset) { const [gs, gn] = t.dataset.goset.split(':'); if (printMode) { history.replaceState(null, '', location.pathname + location.search); printMode = ''; document.body.classList.remove('allmode', 'catmode'); if (gs === SET) { renderChips(); renderList(); } } return goRecent(gs, +gn, gs === 'ss' ? state.tab : 'wr'); }
     if (t.id === 'starBtn') return toggleStar();
     const rb = t.closest('[data-rset]'); if (rb) return goRecent(rb.dataset.rset, +rb.dataset.rno, rb.dataset.rtab);
     if (t.id === 'resumeBtn') { const r = LSG.get('amg_recent', [])[1] || LSG.get('amg_recent', [])[0]; if (r) return goRecent(r.set, r.no, r.tab); }
@@ -879,7 +881,7 @@
     sn.outerHTML = `<select id="setSel" aria-label="문항 세트">${Object.keys(SETS).filter(k => (k === 'week' || window.DW) && (!isMO(k) || moItems(k).length)).map(k => `<option value="${k}" ${k === SET ? 'selected' : ''}>${SETS[k]} (${k === SET ? Q.length : k === 'dw' ? Object.keys(window.DW).length : k === 'ss' ? Object.keys(window.SS || {}).length : isMO(k) ? moItems(k).length : WEEK.length})</option>`).join('')}</select>`;
     $('#setSel').addEventListener('change', e => { try { localStorage.setItem('amg_set', e.target.value); } catch (er) {} { const u = new URL(location.href); u.searchParams.delete('set'); u.hash = ''; location.href = u.toString(); } });
     // 목록 맨 위에도 세트 전환 버튼 (눈에 잘 띄게)
-    if (window.DW) $('#side').insertAdjacentHTML('afterbegin', '<div class="setseg">' + [['dw', '용어 250'], ['ss', '서술 100'], ['mo', '모의고사'], ['st', '스터디 서술'], ['sw', '스터디 용어'], ['week', '이번주 72']].filter(([k]) => (k !== 'ss' || (window.SS && Object.keys(window.SS).length)) && (!isMO(k) || moItems(k).length)).map(([k, t]) => '<button class="' + (k === SET ? 'on' : '') + '" data-set="' + k + '">' + t + '</button>').join('') + '</div>');
+    if (window.DW) $('#side').insertAdjacentHTML('afterbegin', '<div class="setseg">' + [['dw', '용어 250'], ['ss', '서술 100'], ['mo', '모의고사'], ['st', '스터디 서술'], ['sw', '스터디 용어'], ['week', '이번주 72']].filter(([k]) => (k !== 'ss' || (window.SS && Object.keys(window.SS).length)) && (!isMO(k) || moItems(k).length)).map(([k, t]) => '<button class="' + (k === SET ? 'on' : '') + '" data-set="' + k + '">' + t + '</button>').join('') + ((window.CAT || []).length ? '<a class="catlink" href="#cat">📚 공정별 답안 찾기 (NotebookLM)</a>' : '') + '</div>');
     document.querySelectorAll('[data-set]').forEach(b => b.addEventListener('click', () => { if (b.dataset.set === SET) return; try { localStorage.setItem('amg_set', b.dataset.set); } catch (er) {} { const u = new URL(location.href); u.searchParams.delete('set'); u.hash = ''; location.href = u.toString(); } }));
   }
   // ☰ 목록: 넓은 화면은 숨기기/펼치기(기억), 좁은 화면은 서랍처럼 열기
@@ -904,6 +906,57 @@
     document.documentElement.dataset.theme = dark ? 'light' : 'dark'; LS.set('amg_theme', document.documentElement.dataset.theme);
   });
 
+
+  // ---------- 📚 공정별 답안 찾기 (NotebookLM 답안지 카탈로그, data/cat_*.js) ----------
+  const CATG = ['가설·양중', '토공사', '기초', '거푸집·동바리', '콘크리트', '철골·강구조', '초고층·PC·모듈러', '마감·방수·커튼월', '총론·안전·환경'];
+  let catG = '', catQ = '', catT = '';
+  function catData() {
+    const M = {}, K = {}, nk = q => String(q || '').replace(/[^가-힣A-Za-z0-9]/g, '').replace(/(에대하여|에대해)?(설명|기술|서술)하시오$/, '').slice(0, 26);
+    (window.CAT || []).forEach(b => { const g = CATG.includes(b.g) ? b.g : '총론·안전·환경'; (b.items || []).forEach(it => { // 여러 담당이 같은 문제를 넣었으면 한 항목으로 합침
+      const k = g + '|' + nk(it.q), o = K[k];
+      const fix = x => { const [p, n0] = String(x).split(':'), n = +n0; return p === 'ss' ? x : n >= 2000 ? 'sw:' + n : n >= 1000 ? 'st:' + n : n < 200 && p !== 'mo' ? 'ss:' + n : 'mo:' + n; }; // 번호 범위로 세트 바로잡기
+      it = Object.assign({}, it, { app: (it.app || []).map(fix).filter((v, i, A) => A.indexOf(v) === i) });
+      if (!o) { K[k] = Object.assign({}, it, { app: (it.app || []).slice(), vs: (it.vs || []).slice() }); (M[g] = M[g] || []).push(K[k]); return; }
+      (it.app || []).forEach(a => { if (!o.app.includes(a)) o.app.push(a); });
+      const hasS = o.vs.some(v => v.s); (it.vs || []).forEach(v => o.vs.push(hasS && v.s ? Object.assign({}, v, { s: 0 }) : v)); }); });
+    const AQ = {}; Object.values(window.MO || {}).forEach(g => _ar(g.items).forEach(i => { const k = nk(i.q); if (k && !AQ[k]) AQ[k] = (i.no < 1000 ? 'mo' : i.no < 2000 ? 'st' : 'sw') + ':' + i.no; }));
+    Object.values(M).forEach(L => L.forEach(it => { const a = AQ[nk(it.q)]; if (a && !it.app.includes(a)) it.app.unshift(a); })); // 문구가 같은 앱 답안 자동 연결
+    return M;
+  }
+  function catAppBtn(a) {
+    const [k, n] = String(a).split(':'), lb = { st: '스터디', mo: '모의고사', sw: '용어', ss: '서술100' }[k] || k;
+    return '<button class="btn" data-goset="' + esc(k) + ':' + (+n) + '">▶ 앱 답안 ' + lb + ' ' + (+n) + '</button>';
+  }
+  function catPage() {
+    const M = catData(), gs = CATG.filter(g => (M[g] || []).length), q = catQ.trim().toLowerCase();
+    let tot = 0, totV = 0, totA = 0; gs.forEach(g => M[g].forEach(it => { tot++; totV += (it.vs || []).length; if ((it.app || []).length) totA++; }));
+    let h = '<div class="panel noprint printbar catbar"><h2>📚 공정별 답안 찾기 <small>NotebookLM 답안지 정리</small></h2>' +
+      '<p>문제 ' + tot + '개 · 답안 ' + totV + '편 · 앱 답안 연결 ' + totA + '개. ⭐ = 같은 문제 답안 중 가장 잘된 답안(앱 답안은 이 답안을 기준으로 요약). ' +
+      '<a class="btn" href="#" id="backApp">← 프로그램으로</a></p>' +
+      '<input id="catSearch" type="search" placeholder="문제·키워드 검색 (예: 앵커, 누수, 용접)" value="' + esc(catQ) + '">' +
+      '<div class="chips" id="catG"><button class="' + (!catG ? 'on' : '') + '" data-cg="">전체 ' + tot + '</button>' + gs.map(g => '<button class="' + (g === catG ? 'on' : '') + '" data-cg="' + esc(g) + '">' + esc(g) + ' ' + M[g].length + '</button>').join('') + '</div>' +
+      '<div class="chips" id="catT">' + ['', '서술', '용어', '모의고사'].map(t => '<button class="' + (t === catT ? 'on' : '') + '" data-ct="' + t + '">' + (t || '모든 형식') + '</button>').join('') + '</div></div>';
+    (catG ? [catG] : gs).forEach(g => {
+      const L = M[g].filter(it => (!catT || it.t === catT) && (!q || (it.q + ' ' + (it.vs || []).map(v => v.k + ' ' + (v.w || '')).join(' ')).toLowerCase().includes(q)));
+      if (!L.length) return;
+      L.sort((a, b) => (b.app || []).length - (a.app || []).length || (a.t > b.t ? 1 : a.t < b.t ? -1 : 0));
+      h += '<section class="catsec"><h3>' + esc(g) + ' <small>' + L.length + '문제</small></h3>' + L.map(it => {
+        const V = it.vs || [], best = V.find(v => v.s);
+        return '<div class="catit' + ((it.app || []).length ? ' hasapp' : '') + '"><div class="catq"><span class="cattg">' + esc(it.t || '서술') + '</span> ' + esc(it.q) + '</div>' +
+          (best ? '<div class="catbest">⭐ <b>' + esc(best.k) + '</b>' + (best.w ? ' — ' + esc(best.w) : '') + '</div>' : '') +
+          (V.length > 1 || (V.length && !best) ? '<ul class="catv">' + V.filter(v => v !== best).map(v => '<li>' + esc(v.k) + (v.w ? ' — <span>' + esc(v.w) + '</span>' : '') + '</li>').join('') + '</ul>' : '') +
+          '<div class="catapp">' + ((it.app || []).length ? it.app.map(catAppBtn).join('') : '<small>앱 답안 없음 (원본만)</small>') + '<small class="catn">답안 ' + V.length + '편</small></div></div>';
+      }).join('') + '</section>';
+    });
+    return h;
+  }
+  function catRender() { main.innerHTML = catPage(); const s = $('#catSearch'); if (s) s.addEventListener('input', e => { catQ = e.target.value; const p = s.selectionStart; catRender(); const n = $('#catSearch'); n.focus(); n.setSelectionRange(p, p); }); }
+  document.addEventListener('click', e => {
+    const cq = e.target.closest('[data-catq]'); if (cq) { catQ = cq.dataset.catq; catG = ''; catT = ''; return; }
+    const b = e.target.closest('[data-cg],[data-ct]'); if (!b || printMode !== '#cat') return;
+    if (b.dataset.cg !== undefined) catG = b.dataset.cg; else catT = b.dataset.ct; catRender(); window.scrollTo(0, 0);
+  });
+  window.catOf = function (key) { let r = null; (window.CAT || []).forEach(b => (b.items || []).forEach(it => { if (!r && (it.app || []).includes(key)) r = it; })); return r; };
   // ---------- 전체 인쇄본 라우팅 (#d1 디테일원 / #all 합격답안) ----------
   // 같은 탭에서 링크를 눌러 해시만 바뀌어도(페이지 새로고침 없음) 인쇄본이 뜨도록 hashchange 처리
   const printBar = (title, note) => `<div class="panel noprint printbar"><h2>${title}</h2><p>${note}</p>
@@ -911,7 +964,7 @@
   let printMode = '';
   function route() {
     const h = location.hash;
-    document.body.classList.remove('allmode', 'd1print');
+    document.body.classList.remove('allmode', 'd1print', 'catmode');
     if (h === '#d1') {
       printMode = h; document.body.classList.add('allmode', 'd1print');
       main.innerHTML = printBar(`디테일원 도해 답안지 전체본 (${Q.length}문항)`, ONLINE ? '72문항을 한 번에 넘겨보는 화면입니다. 인쇄는 PC 프로그램(index.html#d1) 또는 만들어 둔 PDF로 하세요.' : '아래 버튼 또는 Ctrl+P → 대상 "PDF로 저장", 용지 A4 세로, 배경 그래픽 체크. 문항이 쪽 경계에서 잘리지 않게 배치됩니다.') +
@@ -921,6 +974,8 @@
       main.innerHTML = printBar(`기술사 답안지 축척 요약본 (${Q.length}면)`, ONLINE ? '용어 1문항 = 답안지 1면(22행). 대제목·키워드·그림을 빠르게 넘겨보세요.' : '버튼 또는 Ctrl+P → "PDF로 저장", 용지 A4, 여백 "없음", 배율 100%, 배경 그래픽 체크 → 실제 답안지 크기로 출력됩니다.') +
         Q.map(x => ansSheet(x, false)).join('');
       fitAns(main); zoomAns();
+    } else if (h === '#cat') {
+      printMode = h; document.body.classList.add('allmode', 'catmode'); catRender();
     } else if (h === '#all') {
       printMode = h; document.body.classList.add('allmode');
       main.innerHTML = printBar(`${SETS[SET]} 합격자 답안 전체본 (${Q.length}문항)`, ONLINE ? '72문항 합격답안을 한 번에 넘겨보는 화면입니다.' : '아래 버튼 또는 Ctrl+P → "PDF로 저장"하면 문항별 1쪽 답안집이 됩니다.') +

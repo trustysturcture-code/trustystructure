@@ -507,7 +507,7 @@ items.push({ no: 1705, topic: '복공구조물', ss: 0,
 // ================= 1706 Jack Support =================
 items.push({ no: 1706, topic: 'Jack Support', ss: 0,
   q: '가설공사에서 Jack Support 설치위치와 설치 시 유의사항에 대하여 설명하시오.',
-  src: '합격자 답안 요약 (구성: 개요 → 설치위치(1방향·2방향 슬래브) → 설치 시 유의사항 6항목 → 설치 후 관리사항 → 결론)',
+  src: '합격자 답안 요약 (구성: 개요 → 설치위치(1방향·2방향 슬래브) → 설치 시 유의사항 6항목 → 설치 후 관리사항 → 결론) + 스터디 우수답안 보완 (수직도·수평연결재, 장기 Creep 계측)',
   tip: '1방향·2방향 슬래브 설치위치(스팬 6.0m 기준) → 상·하부 동일위치·다개층·수직도·고무판 → 설치 후 차량·펌프카 관리',
   key: ['Jack Support', '동바리 해체 후 균열 방지', '스팬 6.0m', '상·하부 동일위치', '수직도', 'Punching Shear', '고무판', '15km/h 이하'],
   wwh: ['지하구조물 보·Slab 하부 가설지주', '균열·처짐 방지 품질확보', '구조검토 후 설치·관리'],
@@ -568,8 +568,16 @@ items.push({ no: 1706, topic: 'Jack Support', ss: 0,
           '<text x="230" y="110" class="s2">지하2층</text>' +
           '<text x="150" y="60" text-anchor="middle" class="s2 r">동일 축선</text>' + E,
         pts: ['상·하부층 동일 위치 설치', '다개층: 하부층부터 설치·해체는 역순'] },
-      { t: '수직도 준수',
-        steps: ['설치 시 수직도 확인 (Level·추)', '상·하부 Head·Base 밀착', '정기 점검·풀림 재조임', '부적합 시 즉시 재설치'] },
+      { t: '수직도·수평연결재',
+        fig: S + '<rect x="20" y="20" width="200" height="8" class="conc"/><rect x="20" y="70" width="200" height="8" class="conc"/><rect x="20" y="120" width="200" height="8" class="conc"/>' +
+          '<line x1="60" y1="28" x2="60" y2="70" class="ln"/><line x1="110" y1="28" x2="110" y2="70" class="ln"/><line x1="160" y1="28" x2="160" y2="70" class="ln"/>' +
+          '<line x1="60" y1="78" x2="60" y2="120" class="ln"/><line x1="110" y1="78" x2="110" y2="120" class="ln"/><line x1="160" y1="78" x2="160" y2="120" class="ln"/>' +
+          '<line x1="60" y1="49" x2="160" y2="49" class="dash"/><line x1="60" y1="99" x2="160" y2="99" class="dash"/>' +
+          '<rect x="238" y="85" width="14" height="10" class="bx"/><line x1="245" y1="95" x2="235" y2="120" class="ln"/><line x1="245" y1="95" x2="255" y2="120" class="ln"/>' +
+          '<text x="228" y="44" class="s2">수평연결재</text>' +
+          '<text x="230" y="78" class="s2">Transit</text>' +
+          '<text x="110" y="146" text-anchor="middle" class="s2 r">동일 위치</text>' + E,
+        pts: ['다림추·Transit로 수직도 확인', '높이 3.5m 초과 시 2m 이내 수평연결재'] },
       { t: '고무판·각재 설치',
         fig: S + '<line x1="80" y1="20" x2="80" y2="100" class="ln"/><rect x="60" y="100" width="40" height="10" class="bx3"/>' +
           '<line x1="220" y1="20" x2="220" y2="95" class="ln"/><rect x="200" y="95" width="40" height="8" class="bx2"/><rect x="200" y="103" width="40" height="8" class="bx2"/>' +
@@ -593,7 +601,15 @@ items.push({ no: 1706, topic: 'Jack Support', ss: 0,
         pts: ['아웃트리거 4개소 하부 추가 보강', '펌프카·레미콘 각 2대 위치 고려'] },
       { t: '차량 통행 관리',
         box: [ { h: '강도 확보 전', k: ['차량 통행 금지'] }, { h: '진출입 시', k: ['운행속도 15km/h 이하'] } ],
-        to: '설계기준강도 이상 확보 후 통행 허용' }
+        to: '설계기준강도 이상 확보 후 통행 허용' },
+      { t: '장기 Creep 계측',
+        fig: S + '<line x1="35" y1="130" x2="280" y2="130" class="ln"/><line x1="35" y1="130" x2="35" y2="15" class="ln"/>' +
+          '<path d="M35,125 Q90,60 160,50 L270,40" class="rd" fill="none"/>' +
+          '<text x="40" y="14" class="s2">처짐</text>' +
+          '<text x="280" y="146" text-anchor="end" class="s2">시간</text>' +
+          '<text x="180" y="75" class="s2 r">Creep 처짐</text>' +
+          '<text x="70" y="122" class="s2">하중 재하</text>' + E,
+        pts: ['장기 Creep 처짐량 변화 계측', '균열 발생 여부 주기적 확인'] }
     ] }
   ],
   end: 'Jack Support는 구조검토·승인 후 설치, 동일위치·수직도 관리와 차량·장비 하중 통제로 Slab 균열 방지'
@@ -1395,6 +1411,757 @@ items.push({ no: 1715, topic: '말뚝 지지력 감소', ss: 17,
     ] }
   ],
   end: '사전 지반조사·시험말뚝·동재하시험으로 지지력 확인, 항타·박기순서·이음 관리로 지지력 감소 방지'
+});
+
+// ================= 1716 리프트 카 운영관리 (NotebookLM 스터디 우수답안) =================
+items.push({ no: 1716, topic: '리프트 카 운영관리', ss: 3,
+  q: '초고층 건축물 공사현장의 리프트 카(Lift Car)의 운영관리 방안에 대하여 설명하시오.',
+  src: '스터디 우수답안 요약 (구성: 개요 → Lift Car 배치·단계별 계획 그림 → 계획 시·사용 시·해체 시 운영관리 → 결론 양중부하 그래프)',
+  tip: '계획(종류·대수·Stop Floor) → 사용(우선순위·시간대별·Common Tower) → 해체(본설 E/V 전환) 단계별로 쓰고 양중부하 그래프로 마무리',
+  key: ['Lift Car', 'Single·Twin', '양중 Cycle Simulation', 'Stop Floor', 'Peak Time', 'Zone 구분', 'Common Tower', '본설 E/V 전환'],
+  wwh: ['초고층 인력·자재 수직 양중 장비', '양중부하 집중 시 공기 지연', '계획·사용·해체 단계별 운영관리'],
+  flow: ['양중부하 산정', '종류·대수 결정', 'Stop Floor 계획', '시간대별 운영', 'E/V 전환 후 해체'],
+  figT: 'Lift Car 배치 및 구간별 Stop Floor',
+  svg: L +
+    '<line x1="30" y1="262" x2="460" y2="262" class="ln2"/>' +
+    '<rect x="170" y="40" width="110" height="222" class="ln"/>' +
+    '<line x1="170" y1="110" x2="280" y2="110" class="dash"/><line x1="170" y1="190" x2="280" y2="190" class="dash"/>' +
+    '<rect x="282" y="30" width="12" height="232" class="bx2"/><rect x="296" y="140" width="22" height="28" class="bx"/>' +
+    '<line x1="380" y1="258" x2="380" y2="45" class="ar"/><line x1="410" y1="258" x2="410" y2="115" class="ar"/><line x1="440" y1="258" x2="440" y2="195" class="ar"/>' +
+    '<text x="160" y="80" text-anchor="end">고층부</text>' +
+    '<text x="160" y="155" text-anchor="end">기준층</text>' +
+    '<text x="160" y="232" text-anchor="end">저층부</text>' +
+    '<text x="300" y="190" class="s2">Lift Car</text>' +
+    '<text x="380" y="38" text-anchor="middle" class="s2 r">고속</text>' +
+    '<text x="410" y="108" text-anchor="middle" class="s2">중속</text>' +
+    '<text x="440" y="188" text-anchor="middle" class="s2">저속</text>' +
+    '<text x="90" y="80" class="n">①</text><text x="355" y="60" class="n">②</text><text x="418" y="160" class="n">③</text>' +
+    E,
+  read: '①저층부·기준층·고층부로 운행구간 구분 → ②고층부는 고속 직행 → ③중·저속은 구간별 Stop Floor 분산 운영',
+  code: '계(종·대·S) → 사(우·시·C) → 해(E/V)',
+  ov: ['① Lift Car는 초고층 공사에서 인력·자재를 수직 양중하는 핵심 가설장비', '② 계획·사용·해체 단계별 양중부하 평준화와 효율적 운영관리 필요'],
+  tree: { h: 'Lift Car 단계별 계획', cols: [
+      { h: '계획 시', k: ['종류·대수 산정', 'Stop Floor'] },
+      { h: '사용 시', k: ['우선순위 양중', '시간대별 구분'] },
+      { h: '해체 시', k: ['E/V 전환 검토', '해체부위 보수'] } ],
+    to: '단계별 효율적 운영으로 양중부하 평준화' },
+  blocks: [
+    { h: '계획 시 운영관리', subs: [
+      { t: '종류 및 대수 산정',
+        box: [ { h: '종류', k: ['양중자재 최대 Size', 'Single·Twin 결정'] }, { h: '대수', k: ['구간별 필요대수', '양중 Cycle Simulation'] } ],
+        to: '양중부하 기준 종류·대수 결정' },
+      { t: '구간별 Stop Floor',
+        fig: S + '<rect x="40" y="15" width="70" height="125" class="ln"/>' +
+          '<line x1="40" y1="55" x2="110" y2="55" class="dash"/><line x1="40" y1="100" x2="110" y2="100" class="dash"/>' +
+          '<line x1="20" y1="140" x2="290" y2="140" class="ln2"/>' +
+          '<line x1="130" y1="138" x2="130" y2="18" class="ar"/><line x1="150" y1="138" x2="150" y2="102" class="ar"/><line x1="170" y1="100" x2="170" y2="57" class="ar"/>' +
+          '<text x="75" y="40" text-anchor="middle" class="s2">고층부</text>' +
+          '<text x="75" y="125" text-anchor="middle" class="s2">저층부</text>' +
+          '<text x="190" y="25" class="s2 r">1층~최상층</text>' +
+          '<text x="190" y="80" class="s2">구간별 Stop</text>' +
+          '<text x="190" y="122" class="s2">1~5개층</text>' + E,
+        pts: ['저층부 1~5개층 Stop, 고층부 직행', '구간별 운행으로 대기시간 단축'] }
+    ] },
+    { h: '사용 시 운영관리', subs: [
+      { t: '우선순위 양중',
+        fig: S + '<rect x="60" y="20" width="80" height="115" class="ln"/><rect x="60" y="20" width="80" height="25" class="conc"/>' +
+          '<line x1="60" y1="70" x2="140" y2="70" class="dash"/><line x1="20" y1="135" x2="280" y2="135" class="ln2"/>' +
+          '<line x1="145" y1="33" x2="180" y2="33" class="ld"/><line x1="145" y1="100" x2="180" y2="100" class="ld"/>' +
+          '<text x="185" y="38" class="s2 r">골조 상승 1순위</text>' +
+          '<text x="185" y="105" class="s2">마감자재 2순위</text>' +
+          '<text x="100" y="95" text-anchor="middle" class="s2">마감 진행</text>' + E,
+        pts: ['골조 상승작업 자재 우선 양중', '마감 반입자재는 다음 순위로 배분'] },
+      { t: '시간대별 운영',
+        fig: S + '<line x1="40" y1="125" x2="285" y2="125" class="ln"/><line x1="40" y1="125" x2="40" y2="18" class="ln"/>' +
+          '<path d="M50,122 L70,32 L95,112 L150,36 L205,112 L230,32 L250,122" class="rd" fill="none"/>' +
+          '<path d="M60,122 L110,58 L135,116 L190,58 L215,116" class="dash" fill="none"/>' +
+          '<text x="46" y="14" class="s2">양중</text>' +
+          '<text x="70" y="142" text-anchor="middle" class="s2">출근</text>' +
+          '<text x="150" y="142" text-anchor="middle" class="s2">중식</text>' +
+          '<text x="230" y="142" text-anchor="middle" class="s2">퇴근</text>' +
+          '<text x="258" y="42" class="s2 r">인력</text>' +
+          '<text x="258" y="80" class="s2">자재</text>' + E,
+        pts: ['출퇴근 Peak Time 고려 Zone 구분', '인력 집중시간 피해 자재 양중'] },
+      { t: 'Common Tower 활용',
+        fig: S + '<rect x="30" y="30" width="150" height="90" class="ln"/><rect x="180" y="55" width="30" height="40" class="bx2"/>' +
+          '<rect x="212" y="55" width="22" height="16" class="bx"/><rect x="212" y="79" width="22" height="16" class="bx"/>' +
+          '<line x1="175" y1="65" x2="90" y2="65" class="ar"/><line x1="175" y1="85" x2="90" y2="85" class="ar"/>' +
+          '<text x="195" y="22" text-anchor="middle" class="s2 r">Open 부위 최소</text>' +
+          '<text x="195" y="140" text-anchor="middle" class="s2">Common Tower</text>' +
+          '<text x="40" y="52" class="s2">건물</text>' + E,
+        pts: ['외벽 Open 부위 최소화', '외부 마감공정 간섭 최소·설치 간단'] }
+    ] },
+    { h: '해체 시 운영관리', subs: [
+      { t: '본설 E/V 전환 후 해체',
+        steps: ['본설 E/V 가동 확인', 'Lift Car 순차 해체', '해체부위 보수·보양', '외벽 마감 마무리'] },
+      { t: '단계별 양중부하 검토',
+        fig: S + '<line x1="35" y1="125" x2="285" y2="125" class="ln"/><line x1="35" y1="125" x2="35" y2="15" class="ln"/>' +
+          '<path d="M40,120 C120,120 150,30 270,22" class="rd" fill="none"/>' +
+          '<rect x="105" y="92" width="110" height="8" class="bx3"/><rect x="200" y="48" width="75" height="7" class="bx2"/>' +
+          '<text x="42" y="16" class="s2">공정</text>' +
+          '<text x="285" y="143" text-anchor="end" class="s2">공기</text>' +
+          '<text x="160" y="143" text-anchor="middle" class="s2 r">Lift Car 운용</text>' +
+          '<text x="298" y="74" text-anchor="end" class="s2">E/V 사용</text>' + E,
+        pts: ['양중부하 Peak 기준 운용기간 결정', 'E/V 전환 시점 사전 계획'] }
+    ] }
+  ],
+  end: 'Lift Car는 공사 단계별 양중부하를 고려해 계획·사용·해체 전 과정을 체계적으로 운영관리'
+});
+
+// ================= 1717 건설용 리프트 설치기준·안전대책 (NotebookLM 스터디 우수답안) =================
+items.push({ no: 1717, topic: '건설용 리프트', ss: 3,
+  q: '초고층 건축물 공사 시 건설용 리프트 설치기준과 안전대책 및 장비선정 시 유의사항에 대하여 설명하시오.',
+  src: '스터디 우수답안 요약 (구성: 개요·리프트 구성도 → 설치기준(기초·Mast·Wall Tie·운반구) → 안전대책(안전장치·Wire Rope·정기점검) → 장비선정 유의사항 → 결론)',
+  tip: '설치기준(기초·방호울·Wall Tie 간격) → 안전대책(방호장치·Wire Rope 폐기기준·6개월 검사) → 장비선정(수직동선 그룹·속도) 순서',
+  key: ['건설용 리프트', '방호울 1.8m', 'Wall Tie', 'Mast 수직도', '권과방지장치', '과부하방지장치', 'Wire Rope 폐기기준', '6개월 안전검사'],
+  wwh: ['인력·자재 수직 운반 가설장비', '추락·낙하 사고 시 인명피해', '설치기준 준수·안전대책·적정 장비선정'],
+  flow: ['기초 시공', 'Mast·Wall Tie 설치', '방호장치 설치', '완성검사', '정기 안전검사'],
+  figT: '건설용 리프트 구성도',
+  svg: L +
+    '<line x1="20" y1="262" x2="460" y2="262" class="ln2"/>' +
+    '<rect x="340" y="20" width="14" height="242" class="conc"/>' +
+    '<line x1="292" y1="28" x2="292" y2="250" class="ln"/><line x1="304" y1="28" x2="304" y2="250" class="ln"/>' +
+    '<line x1="304" y1="70" x2="340" y2="70" class="ln2"/><line x1="304" y1="150" x2="340" y2="150" class="ln2"/>' +
+    '<rect x="232" y="90" width="56" height="50" class="bx"/>' +
+    '<rect x="200" y="250" width="170" height="12" class="conc"/>' +
+    '<line x1="200" y1="200" x2="200" y2="250" class="ln"/><line x1="200" y1="200" x2="235" y2="200" class="ln"/>' +
+    '<line x1="110" y1="262" x2="200" y2="255" class="ln"/>' +
+    '<text x="226" y="120" text-anchor="end">운반구(Cage)</text>' +
+    '<text x="250" y="60">Mast</text>' +
+    '<text x="362" y="74">Wall Tie</text>' +
+    '<text x="194" y="228" text-anchor="end">방호울 H1.8m</text>' +
+    '<text x="110" y="248">진입 경사로</text>' +
+    '<text x="285" y="278" text-anchor="middle">기초</text>' +
+    '<text x="212" y="86" class="n">①</text><text x="314" y="112" class="n">②</text><text x="206" y="192" class="n">③</text>' +
+    E,
+  read: '①운반구(Cage)가 Mast를 따라 승강 → ②Wall Tie로 Mast를 구조체에 고정 → ③하부 방호울·기초로 추락·침하 방지',
+  code: '설(기·M·운) → 안(장·W·점) → 선(동·성)',
+  ov: ['① 건설용 리프트는 초고층 공사에서 인력·자재를 수직 운반하는 필수 가설장비', '② 사고 시 인명피해가 크므로 설치기준 준수·안전대책·적정 장비선정 필수'],
+  tree: { h: '건설용 리프트 구성', cols: [
+      { h: '구조부재', k: ['Mast', 'Wall Tie'] },
+      { h: '설비장치', k: ['권상기', 'Control Panel'] },
+      { h: '안전장치', k: ['권과방지장치', '과부하방지장치'] } ],
+    to: '구성요소별 설치기준 준수와 안전장치 상시 점검' },
+  blocks: [
+    { h: '건설용 리프트 설치기준', subs: [
+      { t: '기초·방호울',
+        fig: S + '<rect x="60" y="110" width="180" height="14" class="conc"/><line x1="20" y1="124" x2="280" y2="124" class="ln2"/>' +
+          '<line x1="140" y1="110" x2="140" y2="15" class="ln"/><line x1="152" y1="110" x2="152" y2="15" class="ln"/>' +
+          '<line x1="70" y1="110" x2="70" y2="55" class="ln"/><line x1="70" y1="55" x2="130" y2="55" class="ln"/>' +
+          '<line x1="230" y1="110" x2="230" y2="55" class="ln"/><line x1="165" y1="55" x2="230" y2="55" class="ln"/>' +
+          '<text x="22" y="88" class="s2 r">1.8m</text>' +
+          '<text x="240" y="88" class="s2">방호울</text>' +
+          '<text x="160" y="28" class="s2">Mast</text>' +
+          '<text x="150" y="143" text-anchor="middle" class="s2">기초 Conc 21MPa 이상</text>' + E,
+        pts: ['부등침하 없게 기초 견고히 다짐', '방호울 높이 1.8m 이상 설치'] },
+      { t: 'Mast·Wall Tie',
+        fig: S + '<rect x="200" y="10" width="14" height="128" class="conc"/>' +
+          '<line x1="130" y1="10" x2="130" y2="138" class="ln"/><line x1="142" y1="10" x2="142" y2="138" class="ln"/>' +
+          '<line x1="20" y1="138" x2="280" y2="138" class="ln2"/>' +
+          '<line x1="142" y1="112" x2="200" y2="112" class="ln2"/><line x1="142" y1="62" x2="200" y2="62" class="ln2"/><line x1="142" y1="18" x2="200" y2="18" class="ln2"/>' +
+          '<text x="104" y="130" text-anchor="end" class="s2 r">6m 이내</text>' +
+          '<text x="104" y="90" text-anchor="end" class="s2">중간 18m</text>' +
+          '<text x="104" y="24" text-anchor="end" class="s2">최상층</text>' +
+          '<text x="222" y="66" class="s2">Wall Tie</text>' +
+          '<text x="220" y="110" class="s2 r">수직 1/1000</text>' + E,
+        pts: ['Wall Tie: 기초면 6m 이내·중간 18m마다', 'Mast 수직도 1/1000 이내'] },
+      { t: '운반구·시공조건',
+        steps: ['운반구 하강 시 경보음 설정', '안전수칙·최대 적재하중 표시', '강풍 시 설치·해체 작업 중지'] }
+    ] },
+    { h: '건설용 리프트 안전대책', subs: [
+      { t: '안전장치 설치',
+        box: [ { h: '권과방지장치', k: ['최상·최하 초과 운행 방지'] }, { h: '과부하방지장치', k: ['정격하중 초과 시 운행 정지'] }, { h: '비상정지장치', k: ['이상 시 즉시 정지'] } ],
+        to: '방호장치 작동상태 작업 전 점검' },
+      { t: 'Wire Rope 폐기기준',
+        fig: S + '<circle cx="90" cy="75" r="50" class="ln"/><circle cx="90" cy="75" r="12" class="ln"/>' +
+          '<circle cx="90" cy="45" r="14" class="ln"/><circle cx="116" cy="60" r="14" class="ln"/><circle cx="116" cy="90" r="14" class="ln"/>' +
+          '<circle cx="90" cy="105" r="14" class="ln"/><circle cx="64" cy="90" r="14" class="ln"/><circle cx="64" cy="60" r="14" class="ln"/>' +
+          '<line x1="136" y1="42" x2="156" y2="42" class="ld"/><line x1="128" y1="100" x2="156" y2="100" class="ld"/>' +
+          '<text x="160" y="46" class="s2 r">공칭지름 7% 초과 감소</text>' +
+          '<text x="160" y="104" class="s2 r">소선 10% 이상 절단</text>' +
+          '<text x="90" y="144" text-anchor="middle" class="s2">Wire Rope</text>' + E,
+        pts: ['한 꼬임 소선 10% 이상 절단 시 폐기', '공칭지름 7% 초과 감소·심한 변형 폐기'] },
+      { t: '정기점검·관리',
+        steps: ['안전인증·완성검사 후 사용', '최초 설치 후 6개월마다 안전검사', '작업 전 방호장치 상시 점검'] }
+    ] },
+    { h: '장비선정 시 유의사항', subs: [
+      { t: '수직동선 그룹관리',
+        fig: S + '<rect x="40" y="15" width="60" height="120" class="ln"/><line x1="20" y1="135" x2="280" y2="135" class="ln2"/>' +
+          '<line x1="120" y1="133" x2="120" y2="18" class="ar"/><line x1="140" y1="133" x2="140" y2="85" class="ar"/><line x1="160" y1="133" x2="160" y2="110" class="ar"/>' +
+          '<text x="180" y="30" class="s2 r">1층~최상층</text>' +
+          '<text x="180" y="90" class="s2">1~5개층</text>' +
+          '<text x="180" y="120" class="s2">매층 정차</text>' +
+          '<text x="70" y="50" text-anchor="middle" class="s2">초고층</text>' + E,
+        pts: ['리프트 그룹별 운행구간 Zoning', '부하 집중 없게 운행 관리'] },
+      { t: '성능·사양 적정성',
+        box: [ { h: '모터 용량', k: ['적재하중별 양중능력'] }, { h: '운행속도', k: ['고속 100m/min', '중속 60·저속 40m/min'] }, { h: '운송방식', k: ['초고층 풍하중 고려'] } ],
+        to: '양중부하·Cycle Time 고려 기종 결정' }
+    ] }
+  ],
+  end: '건설용 리프트는 설치기준 준수·방호장치 점검·적정 장비선정으로 초고층 수직양중 안전과 효율 확보'
+});
+
+// ================= 1718 초고층 Hoist 양중계획 (NotebookLM 스터디 우수답안) =================
+items.push({ no: 1718, topic: 'Hoist 양중계획', ss: 3,
+  q: '초고층공사의 호이스트를 이용한 양중계획 시 고려사항에 대하여 설명하시오.',
+  src: '스터디 우수답안 요약 (구성: 개요·양중계획 Process 그림 → 배치·설치·운영 고려사항 11항목 → 결론)',
+  tip: '수직 Zoning 그림 + Process(특성분석→Cycle→기종·대수→평준화) 후 배치·설치·운영 단계로 고려사항 정리',
+  key: ['Hoist', '수직 Zoning', '양중 Cycle Time', 'Trolley 방식', '운행속도', 'Common Tower', 'Single·Twin', 'RFID 출입통제'],
+  wwh: ['초고층 수직 양중 핵심장비', '양중계획이 공기·원가 좌우', '배치·설치·운영 단계별 검토'],
+  flow: ['Project 특성분석', '현장조건 분석', '양중횟수·Cycle Time', '기종·대수·배치', '양중 평준화'],
+  figT: '수직 Zoning에 의한 Hoist 양중계획',
+  svg: L +
+    '<line x1="20" y1="262" x2="460" y2="262" class="ln2"/>' +
+    '<path d="M150,262 L150,110 L190,30 L290,30 L330,110 L330,262" class="ln" fill="none"/>' +
+    '<line x1="150" y1="200" x2="330" y2="200" class="dash"/><line x1="150" y1="130" x2="330" y2="130" class="dash"/>' +
+    '<line x1="345" y1="258" x2="345" y2="205" class="ar"/><line x1="365" y1="258" x2="365" y2="135" class="ar"/><line x1="385" y1="258" x2="385" y2="35" class="ar"/>' +
+    '<text x="140" y="205" text-anchor="end">20F</text>' +
+    '<text x="140" y="135" text-anchor="end">40F</text>' +
+    '<text x="182" y="34" text-anchor="end">50F</text>' +
+    '<text x="345" y="198" text-anchor="middle">A</text>' +
+    '<text x="365" y="128" text-anchor="middle">B</text>' +
+    '<text x="385" y="28" text-anchor="middle">C</text>' +
+    '<text x="20" y="250">수직 Zoning</text>' +
+    '<text x="118" y="234" class="n">①</text><text x="395" y="200" class="n">②</text><text x="398" y="70" class="n">③</text>' +
+    E,
+  read: '①층별 수직 Zoning 구분 → ②저층·중층 Hoist는 구간 운행 → ③고층부 Hoist는 고속 직행으로 양중부하 분산',
+  code: '배(특·Z) → 설(C·속·진) → 운(시·동·안)',
+  ov: ['① 초고층 Hoist 양중은 공정·안전·수직동선 확보를 위한 최적 배치와 운영이 핵심', '② 배치·설치·운영 단계별 양중장비 효율 극대화와 안전대책 필요'],
+  tree: { h: '양중계획 Process', cols: [
+      { h: '배치', k: ['현장여건 분석', '운용 효율성'] },
+      { h: '설치', k: ['운송방식·속도', '진입로 기준'] },
+      { h: '운영', k: ['분산 운영', '안전관리 System'] } ],
+    to: '수직 Zoning으로 양중부하 분산·효율 극대화' },
+  blocks: [
+    { h: '배치 계획 시 고려사항', subs: [
+      { t: 'Project·현장조건',
+        box: [ { h: 'Project 특성', k: ['건물 규모·형태', '공사기간·경제성'] }, { h: '현장 조건', k: ['Stock Yard', '진출입 동선·인원'] } ],
+        to: '특성·조건 분석으로 양중부하 산정' },
+      { t: '층별 Zoning 운용',
+        fig: S + '<rect x="40" y="15" width="70" height="120" class="ln"/>' +
+          '<line x1="40" y1="95" x2="110" y2="95" class="dash"/><line x1="40" y1="55" x2="110" y2="55" class="dash"/>' +
+          '<line x1="20" y1="135" x2="200" y2="135" class="ln2"/>' +
+          '<line x1="125" y1="133" x2="125" y2="97" class="ar"/><line x1="140" y1="133" x2="140" y2="57" class="ar"/><line x1="155" y1="133" x2="155" y2="17" class="ar"/>' +
+          '<text x="75" y="120" text-anchor="middle" class="s2">20F</text>' +
+          '<text x="75" y="80" text-anchor="middle" class="s2">40F</text>' +
+          '<text x="75" y="40" text-anchor="middle" class="s2">50F</text>' +
+          '<text x="170" y="70" class="s2 r">양중부하 ↓</text>' +
+          '<text x="170" y="100" class="s2">효율성 ↑</text>' + E,
+        pts: ['층별 운행구간 Zoning 분배', '양중부하 감소·운용효율 향상'] },
+      { t: 'Common Tower 결정',
+        fig: S + '<rect x="30" y="30" width="120" height="90" class="ln"/><rect x="170" y="55" width="30" height="40" class="bx2"/>' +
+          '<line x1="150" y1="75" x2="170" y2="75" class="ln"/>' +
+          '<rect x="205" y="50" width="20" height="15" class="bx"/><rect x="205" y="85" width="20" height="15" class="bx"/>' +
+          '<text x="185" y="140" text-anchor="middle" class="s2">Common Tower</text>' +
+          '<text x="90" y="80" text-anchor="middle" class="s2">건물</text>' +
+          '<text x="232" y="80" class="s2">Twin Car</text>' + E,
+        pts: ['Hoist 수량 고려 Common Tower 적용', 'Core 개수별 Single·Twin 결정'] }
+    ] },
+    { h: '설치 시 고려사항', subs: [
+      { t: 'Cable 운송방식',
+        box: [ { h: 'Drum 방식', k: ['바람 영향 큼'] }, { h: 'Trolley 방식', k: ['바람 영향 적음', '고층 Mast Trolley'] } ],
+        to: '고층건물은 바람 영향 적은 Trolley 방식 적용' },
+      { t: '운행속도 검토',
+        fig: S + '<line x1="30" y1="130" x2="170" y2="130" class="ln"/><line x1="30" y1="130" x2="30" y2="10" class="ln"/>' +
+          '<rect x="45" y="90" width="28" height="40" class="bx"/><rect x="85" y="60" width="28" height="70" class="bx"/><rect x="125" y="28" width="28" height="102" class="bx"/>' +
+          '<text x="59" y="84" text-anchor="middle" class="s2">저속</text>' +
+          '<text x="99" y="54" text-anchor="middle" class="s2">중속</text>' +
+          '<text x="139" y="22" text-anchor="middle" class="s2">고속</text>' +
+          '<text x="180" y="45" class="s2 r">고속 100m/min</text>' +
+          '<text x="180" y="80" class="s2">중속 60m/min</text>' +
+          '<text x="180" y="115" class="s2">저속 40m/min</text>' + E,
+        pts: ['저층 저속 40, 중층 중속 60m/min', '40F 이상 고층부 고속 100m/min'] }
+    ] },
+    { h: '운영 시 고려사항', subs: [
+      { t: '시간대별 분산운영',
+        fig: S + '<line x1="40" y1="125" x2="285" y2="125" class="ln"/><line x1="40" y1="125" x2="40" y2="18" class="ln"/>' +
+          '<path d="M50,122 L70,32 L95,112 L150,36 L205,112 L230,32 L250,122" class="dash" fill="none"/>' +
+          '<path d="M60,122 L110,58 L135,116 L190,58 L215,116" class="rd" fill="none"/>' +
+          '<text x="46" y="14" class="s2">양중</text>' +
+          '<text x="70" y="142" text-anchor="middle" class="s2">7시</text>' +
+          '<text x="150" y="142" text-anchor="middle" class="s2">12시</text>' +
+          '<text x="230" y="142" text-anchor="middle" class="s2">18시</text>' +
+          '<text x="258" y="42" class="s2">인력</text>' +
+          '<text x="258" y="80" class="s2 r">자재</text>' + E,
+        pts: ['출퇴근 Peak Time 인력 우선 양중', '그 외 시간 자재 양중으로 분산'] },
+      { t: '공종별 동선 확보',
+        box: [ { h: '인력 동선', k: ['작업자 승하차 구역'] }, { h: '자재 동선', k: ['하역·적치 구역 분리'] } ],
+        to: '인력·자재 동선 분리로 간섭 최소화' },
+      { t: '안전관리 System',
+        box: [ { h: '방호설비', k: ['방호울·방호선반', '낙하물 방지망'] }, { h: 'Smart 관리', k: ['RFID 출입통제', '실시간 Monitoring'] } ],
+        to: '해체 전 본설 E/V(Double Deck) 전환 검토' }
+    ] }
+  ],
+  end: '초고층 Hoist는 배치·설치·운영 전 단계에서 수직 Zoning과 안전관리를 통합 검토해 양중효율 극대화'
+});
+
+// ================= 1719 협소 도심지 1층 바닥 작업장 (NotebookLM 스터디 우수답안) =================
+items.push({ no: 1719, topic: '1층 바닥 작업장', ss: 1,
+  q: '대지가 협소한 도심지 건축공사에서 골조공사를 효율적으로 시행하기 위한 1층 바닥 작업장 구축방안에 대하여 설명하시오.',
+  src: '스터디 우수답안 요약 (구성: 개요 → 협소대지 종합가설 평면·검토사항(동선·공정·안전) → 1층 작업장 구축방안 9항목 → 결론)',
+  tip: '종합가설 평면도(복공 작업장·T/C·Gate) + 동선·공정·안전 박스 → 진입로·복공·하역 Zone·형틀·레미콘·동선·안전·JIT·Smart 순서',
+  key: ['1층 바닥 작업장', '복공구조물', '진입로 단차', '하역 Zone', 'T/C Hook 동선', '교차 금지', 'Just in Time', 'Pre-fab'],
+  wwh: ['협소대지 1층을 작업장으로 활용', '공간·동선 제약으로 골조 효율 저하', '복공·Zone·동선·JIT로 작업장 구축'],
+  flow: ['종합가설 계획', '진입로·복공 구축', '하역·인양 Zone', '형틀·타설 공간', '동선·안전 관리'],
+  figT: '협소대지 1층 작업장 종합가설 평면',
+  svg: L +
+    '<rect x="110" y="30" width="260" height="200" class="ln2"/>' +
+    '<line x1="40" y1="245" x2="440" y2="245" class="ln"/><line x1="40" y1="272" x2="440" y2="272" class="ln"/>' +
+    '<line x1="300" y1="230" x2="350" y2="230" class="rd"/>' +
+    '<rect x="232" y="40" width="128" height="180" class="bx3"/>' +
+    '<rect x="120" y="40" width="80" height="50" class="bx"/><rect x="120" y="180" width="80" height="40" class="bx"/>' +
+    '<rect x="40" y="60" width="55" height="140" class="conc"/>' +
+    '<rect x="170" y="120" width="16" height="16" class="bx2"/><circle cx="178" cy="128" r="60" class="dash"/>' +
+    '<text x="325" y="264" text-anchor="middle">Gate</text>' +
+    '<text x="120" y="264" text-anchor="middle">Main Road</text>' +
+    '<text x="296" y="135" text-anchor="middle">복공 작업장</text>' +
+    '<text x="160" y="70" text-anchor="middle">야적·가공</text>' +
+    '<text x="160" y="205" text-anchor="middle">사무실</text>' +
+    '<text x="67" y="52" text-anchor="middle">인접건물</text>' +
+    '<text x="178" y="112" text-anchor="middle">T/C</text>' +
+    '<text x="375" y="225" class="n">①</text><text x="240" y="100" class="n">②</text><text x="200" y="160" class="n">③</text>' +
+    E,
+  read: '①Gate로 차량·장비 진입 → ②1층 복공 작업장에서 하역·가공·조립 → ③T/C로 인양해 골조 시공',
+  code: '진·복 → 하·형·레 → 동·안·J·S',
+  ov: ['① 협소한 도심지 골조공사는 공간·동선 제약이 커서 작업장 구축이 핵심', '② 1층 바닥 작업장 구축으로 자재·장비 흐름관리와 공정·안전 확보'],
+  tree: { h: '협소대지 검토사항', cols: [
+      { h: '동선·공간', k: ['차량·장비 진출입', '자재 하역·인양'] },
+      { h: '공정', k: ['Just in Time', 'Pre-fab 자재'] },
+      { h: '안전', k: ['지하구조물 안전', '계측관리'] } ],
+    to: '동선·공정·안전 통합관리로 골조공사 효율 확보' },
+  blocks: [
+    { h: '진입로·복공 구축', subs: [
+      { t: '단차 고려 진입로',
+        fig: S + '<line x1="20" y1="110" x2="110" y2="110" class="ln2"/><line x1="110" y1="110" x2="190" y2="85" class="ln"/>' +
+          '<rect x="190" y="78" width="95" height="10" class="conc"/>' +
+          '<line x1="200" y1="88" x2="200" y2="140" class="ln"/><line x1="270" y1="88" x2="270" y2="140" class="ln"/>' +
+          '<text x="40" y="100" class="s2">도로</text>' +
+          '<text x="125" y="70" class="s2 r">진입 경사로</text>' +
+          '<text x="205" y="65" class="s2">1층 작업장</text>' +
+          '<text x="50" y="132" class="s2">단차 최소화</text>' + E,
+        pts: ['도로와 1층 바닥 단차 최소화', '복공판·EPS 블록으로 진입로 확보'] },
+      { t: '복공·지하구조물 간섭',
+        fig: S + '<rect x="30" y="20" width="120" height="110" class="ln"/>' +
+          '<line x1="70" y1="20" x2="70" y2="130" class="dash"/><line x1="110" y1="20" x2="110" y2="130" class="dash"/>' +
+          '<line x1="30" y1="57" x2="150" y2="57" class="dash"/><line x1="30" y1="94" x2="150" y2="94" class="dash"/>' +
+          '<line x1="30" y1="130" x2="70" y2="94" class="ln2"/>' +
+          '<rect x="66" y="53" width="8" height="8" class="bx2"/><rect x="106" y="53" width="8" height="8" class="bx2"/><rect x="66" y="90" width="8" height="8" class="bx2"/><rect x="106" y="90" width="8" height="8" class="bx2"/>' +
+          '<text x="165" y="40" class="s2">거더-Slab 간섭</text>' +
+          '<text x="165" y="78" class="s2">Post-철골 간섭</text>' +
+          '<text x="165" y="116" class="s2 r">사보강-Strut 간섭</text>' + E,
+        pts: ['복공 거더·Post Pile 위치 사전 검토', '사보강재·Strut과 구조체 간섭 확인'] }
+    ] },
+    { h: '하역·형틀·타설 공간', subs: [
+      { t: '자재 인양·하역 Zone',
+        fig: S + '<rect x="20" y="15" width="200" height="110" class="ln"/>' +
+          '<rect x="30" y="25" width="70" height="40" class="bx"/><rect x="30" y="75" width="70" height="40" class="bx"/>' +
+          '<rect x="150" y="60" width="14" height="14" class="bx2"/><circle cx="157" cy="67" r="45" class="dash"/>' +
+          '<line x1="180" y1="125" x2="210" y2="125" class="rd"/>' +
+          '<text x="65" y="50" text-anchor="middle" class="s2">가공장</text>' +
+          '<text x="65" y="100" text-anchor="middle" class="s2">야적장</text>' +
+          '<text x="157" y="55" text-anchor="middle" class="s2">T/C</text>' +
+          '<text x="230" y="60" class="s2 r">최대 길이</text>' +
+          '<text x="230" y="132" class="s2">Gate</text>' + E,
+        pts: ['T/C 위치 결정·인양 반경 확인', '철근 가공·야적장 및 최대 길이 고려'] },
+      { t: '형틀 조립·해체 공간',
+        box: [ { h: 'System Form', k: ['반복 가설·해체 공간'] }, { h: '해체 Panel', k: ['보관·정비 공간'] }, { h: '적재 관리', k: ['과적 금지', '분산 적치'] } ],
+        to: '형틀 조립·해체 동선과 적치공간 확보' },
+      { t: '레미콘·펌프카 대기',
+        box: [ { h: '대기 공간', k: ['인접 유휴부지 활용'] }, { h: '진입 시간', k: ['차량 대기시간 조정'] } ],
+        to: '레미콘·펌프카 대기·타설 준비공간 확보' }
+    ] },
+    { h: '동선·안전·공정 관리', subs: [
+      { t: '작업·장비 동선 분리',
+        fig: S + '<line x1="60" y1="20" x2="60" y2="131" class="ln"/><line x1="40" y1="20" x2="240" y2="20" class="ln"/>' +
+          '<line x1="200" y1="20" x2="200" y2="55" class="ln"/><rect x="185" y="55" width="30" height="16" class="bx"/>' +
+          '<rect x="110" y="98" width="80" height="22" class="bx2"/><circle cx="125" cy="125" r="5" class="ln"/><circle cx="175" cy="125" r="5" class="ln"/>' +
+          '<line x1="20" y1="131" x2="280" y2="131" class="ln2"/>' +
+          '<line x1="190" y1="76" x2="210" y2="93" class="rd"/><line x1="210" y1="76" x2="190" y2="93" class="rd"/>' +
+          '<text x="225" y="70" class="s2">Hook 동선</text>' +
+          '<text x="225" y="100" class="s2 r">교차 금지</text>' +
+          '<text x="150" y="147" text-anchor="middle" class="s2">차량 동선</text>' + E,
+        pts: ['T/C Hook 동선과 차량 동선 교차 금지', '가공 → 인양 → 조립 Line Flow 구성'] },
+      { t: '안전시설·수직동선',
+        steps: ['개구부 추락방지망·방호선반 설치', '낙하물 방지망 설치', 'Lift Car·Hoist 조기 구축'] },
+      { t: 'JIT 공정계획',
+        fig: S + '<line x1="30" y1="130" x2="280" y2="130" class="ln"/><line x1="30" y1="130" x2="30" y2="18" class="ln"/>' +
+          '<path d="M35,125 L35,60 L95,125 L95,60 L155,125 L155,60 L215,125 L215,60 L270,120" class="rd" fill="none"/>' +
+          '<text x="36" y="14" class="s2">재고량</text>' +
+          '<text x="280" y="146" text-anchor="end" class="s2">시간</text>' +
+          '<text x="100" y="50" class="s2">JIT 반입</text>' +
+          '<text x="200" y="45" class="s2 r">야적 최소</text>' + E,
+        pts: ['Just in Time 반입으로 야적 최소화', 'Pre-fab 자재 사용 극대화'] },
+      { t: 'Smart 안전장비',
+        box: [ { h: 'AI CCTV', k: ['위험구역 감지'] }, { h: 'Wearable·드론', k: ['안전점검·Smart Helmet'] } ],
+        to: '위험성 평가·실시간 관리' }
+    ] }
+  ],
+  end: '협소대지 1층 작업장은 진입로·복공·하역 Zone과 동선 분리, JIT 공정관리로 골조공사 효율과 안전 확보'
+});
+
+// ================= 1720 현장 가설출입문 (용어, NotebookLM 스터디 답안) =================
+items.push({ no: 1720, topic: '가설출입문', ss: 0, term: true,
+  q: '현장 가설출입문 설치 시 고려사항',
+  src: '스터디 답안 요약 (구성: 정의 → 설치 상세·종류(유효폭·유효높이) → 위치 선정·안전관리 고려사항)',
+  tip: '정의 2줄 → 정면 상세 그림 + 종류 4가지 → 유효폭(최소 4m)·유효높이 → 위치 선정·안전관리',
+  key: ['가설출입문', 'Folding·Swing', 'Sliding·Shutter', '유효폭 4m 이상', '유효높이', 'RFID 출입통제', 'CCTV'],
+  wwh: ['근로자·차량·장비 출입시설', '교통장애·안전사고 방지', '위치 선정·규격·출입통제'],
+  flow: ['장비 규격 확인', '위치 선정', '형식 결정', '설치', '출입통제 운영'],
+  figT: '가설출입문 위치·출입통제',
+  svg: L +
+    '<line x1="20" y1="210" x2="460" y2="210" class="ln2"/><line x1="20" y1="262" x2="460" y2="262" class="ln"/>' +
+    '<line x1="60" y1="40" x2="60" y2="200" class="ln"/><line x1="420" y1="40" x2="420" y2="200" class="ln"/>' +
+    '<line x1="60" y1="200" x2="200" y2="200" class="ln"/><line x1="290" y1="200" x2="420" y2="200" class="ln"/>' +
+    '<line x1="200" y1="200" x2="290" y2="200" class="dash"/>' +
+    '<line x1="245" y1="255" x2="245" y2="150" class="ar"/>' +
+    '<rect x="300" y="160" width="40" height="30" class="bx"/><circle cx="380" cy="120" r="8" class="ln"/>' +
+    '<text x="240" y="90" text-anchor="middle" class="t">현장</text>' +
+    '<text x="255" y="190">GATE</text>' +
+    '<text x="238" y="240" text-anchor="end">유효폭 4m 이상</text>' +
+    '<text x="60" y="240">도로</text>' +
+    '<text x="320" y="150" text-anchor="middle">경비실</text>' +
+    '<text x="380" y="100" text-anchor="middle">CCTV</text>' +
+    '<text x="255" y="140" class="n">①</text><text x="300" y="240" class="n">②</text><text x="350" y="190" class="n">③</text>' +
+    E,
+  read: '①차량이 유효폭·높이 확보된 GATE로 진입 → ②도로 차량흐름 영향 적은 위치 → ③경비실·CCTV로 출입 통제',
+  code: '형(F·Sw·Sl·Sh) → 폭·높 → 위·안',
+  ov: ['① 현장 내 근로자·차량 통행 및 건설장비 진·출입을 위한 출입시설', '② 주변 교통·도로 연계 고려, 출입 용이하고 교통장애 적은 곳에 설치'],
+  tree: { h: '가설출입문 형식·규격', cols: [
+      { h: '개폐 방식', k: ['Folding·Swing', 'Sliding·Shutter'] },
+      { h: '유효폭', k: ['최소 4m 이상', '진입 회전반경'] },
+      { h: '유효높이', k: ['최대 장비 높이', '크레인·펌프카'] } ],
+    to: '최대 장비 기준 유효폭·높이 확보' },
+  blocks: [
+    { h: '가설출입문 설치 상세 및 종류', subs: [
+      { t: '출입문 상세',
+        fig: S + '<rect x="30" y="30" width="120" height="95" class="ln"/>' +
+          '<line x1="60" y1="30" x2="60" y2="125" class="ln"/><line x1="90" y1="30" x2="90" y2="125" class="ln"/><line x1="120" y1="30" x2="120" y2="125" class="ln"/>' +
+          '<rect x="150" y="30" width="80" height="25" class="bx3"/><rect x="150" y="55" width="80" height="70" class="ln"/>' +
+          '<rect x="175" y="80" width="25" height="45" class="bx"/><line x1="10" y1="125" x2="290" y2="125" class="ln2"/>' +
+          '<text x="90" y="22" text-anchor="middle" class="s2">GATE</text>' +
+          '<text x="238" y="47" class="s2">분진망</text>' +
+          '<text x="238" y="105" class="s2 r">출입통제</text>' +
+          '<text x="90" y="143" text-anchor="middle" class="s2 r">유효폭 4m 이상</text>' + E,
+        pts: ['차량 GATE + 보행자 출입통제 분리', '상부 분진망·가설울타리 연속 설치'] },
+      { t: '유효폭·유효높이',
+        box: [ { h: '유효폭', k: ['진입·회전반경 고려', '최소 4m 이상'] }, { h: '유효높이', k: ['건설기계 중 최대 높이', '크레인·펌프카 등'] } ],
+        to: '출입 장비 규격 기준으로 결정' }
+    ] },
+    { h: '가설출입문 설치 시 고려사항', subs: [
+      { t: '위치 선정 시',
+        steps: ['대지 내 진입 용이·자재 하역 유리', '전주·가로등·가로수 지장 없는 곳', '인접도로 차량흐름 영향 적은 곳'] },
+      { t: '안전 및 관리',
+        steps: ['차량 진출입 경로 시인성 고려', 'RFID 출입통제 System 설치', 'CCTV 및 경비실 설치'] }
+    ] }
+  ],
+  end: '가설출입문은 장비 규격·교통 영향을 고려해 위치·규격을 정하고 출입통제로 안전 확보'
+});
+
+// ================= 1721 T/C 단계별 검사·사고예방 (NotebookLM 스터디 우수답안) =================
+items.push({ no: 1721, topic: 'T/C 단계별 검사', ss: 5,
+  q: '초고층 공사 시 타워크레인(Tower Crane) 장비의 단계별(설치 시 및 사용 시) 검사 및 사고예방에 대하여 설명하시오.',
+  src: '스터디 우수답안 요약 (구성: 개요·주요 구성요소 그림 → 설치 시 검사(반입자재·기초·Brace) → 사용 시 검사(Mast·Hook·Wire) → 단계별 사고예방 → 결론)',
+  tip: '구성요소 그림 → 설치 시(반입자재·기초·Brace)·사용 시(Mast·Hook·Wire) 검사 → 사고예방(시공계획·기후·정격하중)',
+  key: ['Tower Crane', '반입자재 검사', '비파괴검사', '기초 안전성', 'Brace', '자립높이', 'Wire Rope 폐기기준', '순간풍속 10·20m/s'],
+  wwh: ['초고층 자재 양중 핵심 건설기계', '자립높이 초과·풍하중으로 중대재해', '설치·사용 단계별 검사와 사고예방'],
+  flow: ['반입자재 검사', '기초·Brace 검사', '설치 후 완성검사', '사용 중 정기검사', '단계별 사고예방'],
+  figT: 'Tower Crane 주요 구성요소',
+  svg: L +
+    '<line x1="20" y1="267" x2="460" y2="267" class="ln2"/>' +
+    '<line x1="150" y1="70" x2="150" y2="255" class="ln"/><line x1="170" y1="70" x2="170" y2="255" class="ln"/>' +
+    '<path d="M150,90 L170,110 L150,130 L170,150 L150,170 L170,190 L150,210 L170,230 L150,250" class="ln" fill="none"/>' +
+    '<rect x="120" y="255" width="80" height="12" class="conc"/><rect x="140" y="62" width="40" height="8" class="bx2"/>' +
+    '<line x1="160" y1="62" x2="160" y2="20" class="ln"/>' +
+    '<line x1="170" y1="66" x2="440" y2="66" class="ln"/><line x1="160" y1="22" x2="400" y2="66" class="ln"/>' +
+    '<line x1="150" y1="66" x2="60" y2="66" class="ln"/><line x1="160" y1="22" x2="80" y2="66" class="ln"/>' +
+    '<rect x="60" y="68" width="25" height="22" class="bx"/>' +
+    '<line x1="360" y1="66" x2="360" y2="150" class="ln"/><rect x="352" y="150" width="16" height="12" class="bx"/>' +
+    '<rect x="142" y="100" width="36" height="40" class="dash"/>' +
+    '<rect x="230" y="120" width="70" height="147" class="ln"/><line x1="170" y1="170" x2="230" y2="170" class="ln2"/>' +
+    '<text x="150" y="18" text-anchor="end">Tower Head</text>' +
+    '<text x="260" y="88">Main Jib</text>' +
+    '<text x="20" y="108">Counter Weight</text>' +
+    '<text x="375" y="160">Hook</text>' +
+    '<text x="135" y="127" text-anchor="end" class="s2">Telescoping Cage</text>' +
+    '<text x="140" y="200" text-anchor="end">Mast</text>' +
+    '<text x="180" y="162">Brace</text>' +
+    '<text x="115" y="262" text-anchor="end">기초 Anchor</text>' +
+    '<text x="330" y="140" class="n">①</text><text x="195" y="140" class="n">②</text><text x="205" y="252" class="n">③</text>' +
+    E,
+  read: '①Hook으로 자재 인양 → ②Brace로 Mast를 구조체에 지지 → ③기초 Anchor로 하중을 지반에 전달',
+  code: '설(반·기·B) → 사(M·H·W) → 예(계·기·정)',
+  ov: ['① 초고층 T/C는 자립높이 이상 인상을 위한 Brace와 큰 풍하중을 고려해 설치·사용', '② 설치 시·사용 시 단계별 검사로 안전사고 예방대책 수립 필요'],
+  tree: { h: 'T/C 단계별 검사', cols: [
+      { h: '설치 시', k: ['반입 자재 검사', '기초·Brace 검사'] },
+      { h: '사용 시', k: ['Mast 부재 검사', 'Hook·Wire 검사'] },
+      { h: '사고예방', k: ['시공계획 준수', '기후조건 작업'] } ],
+    to: '설치·사용 단계별 검사로 중대재해 예방' },
+  blocks: [
+    { h: '설치 시 검사', subs: [
+      { t: '반입 자재 검사',
+        box: [ { h: '육안검사', k: ['Mast·Telescoping Cage', '구성 자재 외관'] }, { h: '비파괴검사', k: ['UT·MT', '부재 용접부'] } ],
+        to: '반입 전 연식·노후화 확인 후 설치' },
+      { t: 'T/C 기초 안전성',
+        fig: S + '<rect x="20" y="40" width="12" height="100" class="ln"/>' +
+          '<rect x="110" y="90" width="110" height="35" class="conc"/><line x1="40" y1="90" x2="280" y2="90" class="ln2"/>' +
+          '<line x1="150" y1="90" x2="150" y2="15" class="ln"/><line x1="180" y1="90" x2="180" y2="15" class="ln"/>' +
+          '<line x1="155" y1="80" x2="155" y2="118" class="ln2"/><line x1="175" y1="80" x2="175" y2="118" class="ln2"/>' +
+          '<text x="165" y="142" text-anchor="middle" class="s2">기초 지내력</text>' +
+          '<text x="230" y="112" class="s2">Anchor</text>' +
+          '<text x="40" y="62" class="s2 r">흙막이 안전성</text>' + E,
+        pts: ['기초 지내력·구조 안전성 검사', '흙막이 인접 시 흙막이 안전성 검사'] },
+      { t: 'Brace 설치 검사',
+        fig: S + '<line x1="60" y1="10" x2="60" y2="140" class="ln"/><line x1="75" y1="10" x2="75" y2="140" class="ln"/>' +
+          '<rect x="160" y="40" width="60" height="100" class="ln"/>' +
+          '<line x1="75" y1="60" x2="160" y2="60" class="ln2"/><line x1="75" y1="100" x2="160" y2="100" class="ln2"/>' +
+          '<line x1="20" y1="140" x2="280" y2="140" class="ln2"/>' +
+          '<text x="90" y="25" class="s2 r">최대 자립높이</text>' +
+          '<text x="95" y="86" class="s2">Brace</text>' +
+          '<text x="228" y="64" class="s2">접합부</text>' +
+          '<text x="228" y="120" class="s2">구조체</text>' + E,
+        pts: ['최대 자립높이 초과 시 Brace 설치', 'Brace 접합부·구조체 안전성 검사'] }
+    ] },
+    { h: '사용 시 검사', subs: [
+      { t: 'Mast·Hook 검사',
+        box: [ { h: 'Mast 부재', k: ['Pin 고정·파손 상태', '기초 접합부 균열'] }, { h: 'Hook', k: ['해지장치 파손 상태'] } ],
+        to: '사용 중 부재 결함 조기 발견' },
+      { t: 'Wire Rope 검사',
+        fig: S + '<circle cx="90" cy="75" r="50" class="ln"/><circle cx="90" cy="75" r="12" class="ln"/>' +
+          '<circle cx="90" cy="45" r="14" class="ln"/><circle cx="116" cy="60" r="14" class="ln"/><circle cx="116" cy="90" r="14" class="ln"/>' +
+          '<circle cx="90" cy="105" r="14" class="ln"/><circle cx="64" cy="90" r="14" class="ln"/><circle cx="64" cy="60" r="14" class="ln"/>' +
+          '<line x1="136" y1="42" x2="156" y2="42" class="ld"/><line x1="128" y1="100" x2="156" y2="100" class="ld"/>' +
+          '<text x="160" y="46" class="s2 r">공칭지름 7% 초과 감소</text>' +
+          '<text x="160" y="104" class="s2 r">소선 10% 이상 절단</text>' +
+          '<text x="90" y="144" text-anchor="middle" class="s2">Wire Rope</text>' + E,
+        pts: ['소선 10% 이상 절단·지름 7% 초과 감소', '꼬임·심한 변형·부식 시 사용 금지'] },
+      { t: '정기 안전검사',
+        steps: ['최초 설치 후 6개월마다 안전검사', '작업 전 방호장치 점검', '이상 발견 시 사용중지·보수'] }
+    ] },
+    { h: '단계별 사고예방', subs: [
+      { t: '설치 시공계획 준수',
+        steps: ['T/C 부재 조립순서 준수', 'Setting 위치·자재 반입경로 확인', '인양·상부 연결 작업 시 하부 통제'] },
+      { t: '기후조건 작업중지',
+        fig: S + '<line x1="40" y1="130" x2="160" y2="130" class="ln"/><line x1="40" y1="130" x2="40" y2="18" class="ln"/>' +
+          '<path d="M40,125 Q70,90 120,20" class="rd" fill="none"/>' +
+          '<text x="46" y="16" class="s2">높이</text>' +
+          '<text x="160" y="146" text-anchor="end" class="s2">풍속</text>' +
+          '<text x="175" y="55" class="s2">설치·해체 10m/s</text>' +
+          '<text x="175" y="95" class="s2 r">운전 20m/s</text>' + E,
+        pts: ['설치·해체: 순간풍속 10m/s 초과 중지', '운전: 순간풍속 20m/s 초과 중지'] },
+      { t: '작업반경별 정격하중',
+        fig: S + '<line x1="40" y1="20" x2="40" y2="140" class="ln"/><line x1="40" y1="30" x2="280" y2="30" class="ln"/>' +
+          '<line x1="100" y1="30" x2="100" y2="48" class="ln"/><rect x="88" y="48" width="24" height="16" class="bx"/>' +
+          '<line x1="240" y1="30" x2="240" y2="48" class="ln"/><rect x="232" y="48" width="16" height="10" class="bx"/>' +
+          '<line x1="42" y1="85" x2="238" y2="85" class="ar"/><line x1="20" y1="140" x2="280" y2="140" class="ln2"/>' +
+          '<text x="140" y="105" text-anchor="middle" class="s2">작업반경 R</text>' +
+          '<text x="100" y="128" text-anchor="middle" class="s2">중량물</text>' +
+          '<text x="240" y="128" text-anchor="middle" class="s2 r">하중 감소</text>' + E,
+        pts: ['작업반경별 정격하중표 확인', '최대 인양무게 초과 인양 금지'] }
+    ] }
+  ],
+  end: '초고층 T/C는 자립높이·풍하중을 고려해 설치·사용 단계별 검사를 철저히 하고 사고예방대책 수립'
+});
+
+// ================= 1722 Top-down 가설계획 (NotebookLM 합격자 답안) =================
+items.push({ no: 1722, topic: 'Top-down 가설계획', ss: 1,
+  q: 'Top-down으로 시공할 때 가설계획 수립 시 고려사항에 대하여 설명하시오.',
+  src: '합격자 답안 요약 (구성: 개요·수직동선 가설항목 그림·공정별 투입시기 → 공사 전·지하층·지상층·기준층 및 고층부 고려사항 → 결론)',
+  tip: '수직동선 단면 그림(지하·지상 동시작업) → 공사 전 → 지하층(환기·조명·Super Deck) → 지상층(1층 혼잡) → 고층부(양중·안전·차수)',
+  key: ['Top-down', '수직동선', '공정별 투입시기', '환기시설', '조도 75Lux', 'Super Deck', '1층 혼잡', '낙하물방지망'],
+  wwh: ['지상·지하 동시 작업 공법', '지하 환기·조명, 1층 혼잡 문제', '층별 가설시설 사전 계획'],
+  flow: ['설계도서 검토', '단지 내외부 조건', '지하층 환기·조명', '1층 동선 확보', '양중·안전설비'],
+  figT: '수직동선을 고려한 Top-down 가설 항목',
+  svg: L +
+    '<rect x="20" y="180" width="440" height="80" class="soil"/>' +
+    '<line x1="20" y1="180" x2="460" y2="180" class="ln2"/>' +
+    '<rect x="140" y="180" width="180" height="70" class="ln"/><line x1="140" y1="205" x2="320" y2="205" class="ln"/><line x1="140" y1="230" x2="320" y2="230" class="ln"/>' +
+    '<rect x="160" y="50" width="140" height="130" class="ln"/>' +
+    '<line x1="160" y1="80" x2="300" y2="80" class="dash"/><line x1="160" y1="110" x2="300" y2="110" class="dash"/><line x1="160" y1="140" x2="300" y2="140" class="dash"/>' +
+    '<line x1="60" y1="30" x2="60" y2="180" class="ln"/><line x1="70" y1="30" x2="70" y2="180" class="ln"/><line x1="40" y1="35" x2="250" y2="35" class="ln"/>' +
+    '<line x1="300" y1="165" x2="345" y2="150" class="ln2"/><line x1="300" y1="110" x2="340" y2="95" class="ln2"/>' +
+    '<text x="65" y="25" text-anchor="middle">T/C</text>' +
+    '<text x="150" y="120" text-anchor="end">지상층</text>' +
+    '<text x="130" y="220" text-anchor="end">지하층</text>' +
+    '<text x="350" y="155">방호선반</text>' +
+    '<text x="345" y="100">낙하물방지망</text>' +
+    '<text x="230" y="222" text-anchor="middle">환기·조명</text>' +
+    '<text x="80" y="90" class="n">①</text><text x="305" y="135" class="n">②</text><text x="330" y="215" class="n">③</text>' +
+    E,
+  read: '①T/C로 지상 골조 자재 양중 → ②낙하물방지망·방호선반으로 상부 낙하 방호 → ③지하층은 환기·조명 시설 확보',
+  code: '전(설·단·항) → 지하(환·조·S) → 지상(동·건) → 고(양·안·차)',
+  ov: ['① 가설공사는 본공사 완성을 돕는 시설로 원가·품질·공기·안전에 영향', '② Top-down은 지하층 조명·환기와 1층 혼잡에 유의해 가설계획 수립'],
+  tree: { h: 'Top-down 가설 고려사항', cols: [
+      { h: '공통가설', k: ['수평동선 고려', '관리 용이 배치'] },
+      { h: '직접가설', k: ['수직동선 고려', '안전 설치'] },
+      { h: '투입시기', k: ['공정별 투입', '지하·지상 동시'] } ],
+    to: '지상·지하 동시 작업 고려한 가설계획 수립' },
+  blocks: [
+    { h: '공사 전 사전 고려사항', subs: [
+      { t: '설계도서·설치항목',
+        box: [ { h: '설계도서', k: ['가설 규모 산정', '특수부위 확인'] }, { h: '설치 항목', k: ['위치·기준·규모·시기', '원가 분석 선정'] } ],
+        to: '사전 검토로 가설시설 규모·시기 결정' },
+      { t: '단지 내·외부 조건',
+        box: [ { h: '단지 내부', k: ['지형 고저차', '지하매설물', '대지 경계측량'] }, { h: '단지 외부', k: ['교통량', '인접건물 조사'] } ],
+        to: '공사 방해요소 사전 검토' }
+    ] },
+    { h: '지하층 고려사항', subs: [
+      { t: '환기시설 검토',
+        steps: ['지하 작업시간 확인', '작업자·장비 수 검토', '환기 위치·설비 수량 결정'] },
+      { t: '조명시설 검토',
+        fig: S + '<rect x="140" y="20" width="40" height="14" class="bx2"/>' +
+          '<line x1="150" y1="34" x2="110" y2="110" class="dash"/><line x1="170" y1="34" x2="210" y2="110" class="dash"/>' +
+          '<line x1="40" y1="115" x2="280" y2="115" class="ln2"/>' +
+          '<text x="190" y="30" class="s2">LED 램프</text>' +
+          '<text x="160" y="92" text-anchor="middle" class="s2 r">75 Lux 이상</text>' +
+          '<text x="160" y="138" text-anchor="middle" class="s2">작업면 조도 확보</text>' + E,
+        pts: ['작업시간 고려 램프·설비 선정', '작업면 조도 75Lux 이상 확보'] },
+      { t: 'Super Deck 설치',
+        fig: S + '<rect x="20" y="40" width="100" height="12" class="conc"/><rect x="180" y="40" width="100" height="12" class="conc"/>' +
+          '<rect x="120" y="40" width="60" height="12" class="bx3"/>' +
+          '<line x1="20" y1="130" x2="280" y2="130" class="ln2"/>' +
+          '<line x1="150" y1="52" x2="150" y2="105" class="ln"/><rect x="138" y="105" width="24" height="14" class="bx"/>' +
+          '<text x="20" y="30" class="s2">1층 Slab</text>' +
+          '<text x="190" y="30" class="s2 r">Super Deck</text>' +
+          '<text x="40" y="120" class="s2">지하 굴착</text>' +
+          '<text x="170" y="95" class="s2">자재 인양</text>' + E,
+        pts: ['지하 굴토로 자재 하역 곤란', '이동식 Super Deck로 자재 인양'] }
+    ] },
+    { h: '지상층 고려사항', subs: [
+      { t: '1층 작업동선 확보',
+        fig: S + '<rect x="30" y="20" width="170" height="100" class="ln"/>' +
+          '<rect x="40" y="30" width="55" height="20" class="bx"/><rect x="40" y="90" width="55" height="20" class="bx"/>' +
+          '<line x1="200" y1="55" x2="200" y2="85" class="rd"/><line x1="200" y1="70" x2="270" y2="70" class="ar"/>' +
+          '<text x="67" y="45" text-anchor="middle" class="s2">사무실</text>' +
+          '<text x="67" y="105" text-anchor="middle" class="s2">창고</text>' +
+          '<text x="215" y="60" class="s2">Gate</text>' +
+          '<text x="145" y="75" text-anchor="middle" class="s2 r">작업동선</text>' +
+          '<text x="140" y="140" text-anchor="middle" class="s2">임시 Ramp</text>' + E,
+        pts: ['1층 혼잡 고려 작업동선 확보', '임시 Ramp·EPS 블록·H-Beam 동선'] },
+      { t: '가설건물·전기·용수',
+        box: [ { h: '가설 건물', k: ['수평동선 고려', '현장 인접 배치'] }, { h: '전기·용수', k: ['사전 사용량 확인', 'Zoning별 설치'] } ],
+        to: '현장관리 용이한 위치에 배치' }
+    ] },
+    { h: '기준층 및 고층부 고려사항', subs: [
+      { t: '양중장비 배치',
+        fig: S + '<rect x="30" y="20" width="200" height="110" class="ln"/>' +
+          '<rect x="80" y="25" width="60" height="18" class="bx3"/>' +
+          '<rect x="95" y="75" width="12" height="12" class="bx2"/><rect x="185" y="75" width="12" height="12" class="bx2"/>' +
+          '<circle cx="191" cy="81" r="50" class="dash"/><line x1="230" y1="105" x2="230" y2="125" class="rd"/>' +
+          '<text x="75" y="38" text-anchor="end" class="s2">야적장</text>' +
+          '<text x="101" y="105" text-anchor="middle" class="s2">T/C1</text>' +
+          '<text x="191" y="110" text-anchor="middle" class="s2">T/C2</text>' +
+          '<text x="240" y="125" class="s2">Gate</text>' + E,
+        pts: ['설치 면적·양중량 고려 대수 산정', '야적장 위치 고려 장비 위치 선정'] },
+      { t: '안전설비 선설치',
+        steps: ['낙하물방지망·방호선반 설치', '개구부 덮개·안전난간대 설치', '공정 감안 최대한 빠른 시기 선설치'] },
+      { t: '빗물 유입 방지',
+        fig: S + '<rect x="30" y="50" width="240" height="10" class="conc"/><rect x="140" y="38" width="10" height="12" class="bx2"/>' +
+          '<line x1="120" y1="60" x2="120" y2="125" class="ln2"/><line x1="200" y1="60" x2="200" y2="130" class="ln"/>' +
+          '<text x="40" y="40" class="s2">EV Hall</text>' +
+          '<text x="158" y="32" class="s2 r">방수턱</text>' +
+          '<text x="128" y="110" class="s2">PVC 배관</text>' +
+          '<text x="210" y="90" class="s2">EV 내부</text>' + E,
+        pts: ['EV Hall 방수턱·PVC 배관 설치', '빗물 유입 차단으로 하부층 보호'] }
+    ] }
+  ],
+  end: 'Top-down 가설계획은 지상·지하 동시 작업을 고려해 층별 가설시설을 사전 계획·관리'
+});
+
+// ================= 1723 시스템비계 시공순서·유의사항 (NotebookLM 스터디 답안) =================
+items.push({ no: 1723, topic: '시스템비계', ss: 2,
+  q: '주상복합 현장 1층(층고 8m)에 시스템비계 적용 시 시공순서와 사용 시 유의사항에 대하여 설명하시오.',
+  src: '스터디 답안 요약 (구성: 개요 → 구성요소 그림 → 시공순서 → 시공 전(설계검토·현장점검·서류점검)·시공 중(수직수평·벽이음·가새·안전관리) 유의사항 → 결론)',
+  tip: '구성요소 그림 → 시공순서(Jack Base→수직·수평재→가새→발판·난간, 해체 역순) → 층고 8m 출입구 트러스·버팀대 → 가새 40~60°·난간 0.9m',
+  key: ['시스템비계', 'Jack Base', '수직재·수평재·가새재', '층고 8m', '트러스', '버팀대', '가새 40~60°', '안전난간 0.9m'],
+  wwh: ['공장 제작 부재 현장 조립 가설구조물', '층고 8m 고소작업 추락·붕괴 위험', '시공순서 준수·시공 전·중 관리'],
+  flow: ['Jack Base 설치', '수직재·수평재 조립', '가새재·벽이음', '작업발판·안전난간', '해체는 역순'],
+  figT: '시스템비계 구성요소 (층고 8m)',
+  svg: L +
+    '<line x1="20" y1="256" x2="460" y2="256" class="ln2"/>' +
+    '<line x1="80" y1="40" x2="80" y2="240" class="ln"/><line x1="160" y1="40" x2="160" y2="240" class="ln"/><line x1="240" y1="40" x2="240" y2="240" class="ln"/><line x1="320" y1="40" x2="320" y2="240" class="ln"/><line x1="400" y1="40" x2="400" y2="240" class="ln"/>' +
+    '<line x1="80" y1="40" x2="400" y2="40" class="ln"/><line x1="80" y1="107" x2="400" y2="107" class="ln"/><line x1="80" y1="174" x2="400" y2="174" class="ln"/><line x1="80" y1="240" x2="400" y2="240" class="ln"/>' +
+    '<line x1="80" y1="240" x2="160" y2="174" class="ln2"/><line x1="160" y1="174" x2="240" y2="107" class="ln2"/><line x1="240" y1="107" x2="320" y2="40" class="ln2"/>' +
+    '<rect x="74" y="240" width="12" height="16" class="bx2"/><rect x="154" y="240" width="12" height="16" class="bx2"/><rect x="234" y="240" width="12" height="16" class="bx2"/><rect x="314" y="240" width="12" height="16" class="bx2"/><rect x="394" y="240" width="12" height="16" class="bx2"/>' +
+    '<line x1="70" y1="40" x2="70" y2="240" class="ld"/>' +
+    '<text x="20" y="30">층고 8m</text>' +
+    '<text x="410" y="60">수직재</text>' +
+    '<text x="410" y="112">작업발판</text>' +
+    '<text x="410" y="180">수평재</text>' +
+    '<text x="410" y="250" class="s2">Jack Base</text>' +
+    '<text x="15" y="150">가새재</text>' +
+    '<text x="40" y="232" class="n">①</text><text x="170" y="150" class="n">②</text><text x="250" y="30" class="n">③</text>' +
+    E,
+  read: '①Jack Base로 수평·수직 조정 → ②수직재·수평재·가새재 조립 → ③작업발판·안전난간 설치 (해체는 역순)',
+  code: '순(J·수·가·발) → 전(설·현·서) → 중(수·벽·가·안)',
+  ov: ['① 시스템비계는 수직·수평·가새재 등 각 부재를 공장 제작해 현장 조립하는 가설구조물', '② 층고 8m 고소작업장 작업발판을 지지하므로 시공순서·유의사항 준수 필요'],
+  tree: { h: '시스템비계 구성요소', cols: [
+      { h: '수직재', k: ['하중 지지', '받침철물 연결'] },
+      { h: '수평재', k: ['수직재 직각 연결', '작업발판 지지'] },
+      { h: '가새재', k: ['횡력 저항', '40~60° 설치'] } ],
+    to: '부재 공장 제작·현장 조립 가설구조물' },
+  blocks: [
+    { h: '시스템비계 시공순서', subs: [
+      { t: '구성요소',
+        fig: S + '<line x1="40" y1="20" x2="40" y2="125" class="ln"/><line x1="120" y1="20" x2="120" y2="125" class="ln"/>' +
+          '<line x1="40" y1="30" x2="120" y2="30" class="ln2"/><rect x="40" y="58" width="80" height="6" class="bx3"/>' +
+          '<line x1="40" y1="100" x2="120" y2="100" class="ln"/><line x1="40" y1="100" x2="120" y2="64" class="ln"/>' +
+          '<rect x="34" y="125" width="12" height="8" class="bx2"/><rect x="114" y="125" width="12" height="8" class="bx2"/>' +
+          '<line x1="10" y1="133" x2="290" y2="133" class="ln2"/>' +
+          '<text x="140" y="34" class="s2">안전난간</text>' +
+          '<text x="140" y="66" class="s2">작업발판</text>' +
+          '<text x="140" y="100" class="s2">수평재·가새</text>' +
+          '<text x="140" y="127" class="s2 r">Jack Base</text>' + E,
+        pts: ['수직재·수평재·가새재 공장 제작', '현장 조립 후 작업발판 지지'] },
+      { t: '시공순서',
+        steps: ['Jack Base 설치·수평 조정', '수직재·수평재 조립', '가새재·벽이음(버팀대) 설치', '작업발판·안전난간, 해체는 역순'] }
+    ] },
+    { h: '시공 전 유의사항', subs: [
+      { t: '설계검토 (층고 8m)',
+        fig: S + '<line x1="40" y1="20" x2="40" y2="130" class="ln"/><line x1="80" y1="20" x2="80" y2="130" class="ln"/>' +
+          '<line x1="200" y1="20" x2="200" y2="130" class="ln"/><line x1="240" y1="20" x2="240" y2="130" class="ln"/>' +
+          '<line x1="40" y1="20" x2="80" y2="20" class="ln"/><line x1="200" y1="20" x2="240" y2="20" class="ln"/>' +
+          '<line x1="80" y1="40" x2="200" y2="40" class="ln"/><line x1="80" y1="60" x2="200" y2="60" class="ln"/>' +
+          '<path d="M80,60 L100,40 L120,60 L140,40 L160,60 L180,40 L200,60" class="ln" fill="none"/>' +
+          '<line x1="10" y1="130" x2="290" y2="130" class="ln2"/><line x1="260" y1="20" x2="260" y2="130" class="ld"/>' +
+          '<text x="140" y="30" text-anchor="middle" class="s2">트러스</text>' +
+          '<text x="140" y="100" text-anchor="middle" class="s2">출입구</text>' +
+          '<text x="266" y="80" class="s2 r">8m</text>' + E,
+        pts: ['층고 8m 출입구 상부 트러스 설치', 'H/C·T/C 등 간섭구간 사전 확인'] },
+      { t: '현장 점검',
+        box: [ { h: '지반 상태', k: ['무른 지반 버림 Conc'] }, { h: '현장 정리', k: ['자재 정리·안전 확보'] }, { h: '자재 검수', k: ['부재 손상 여부'] } ],
+        to: '설치 전 지반·자재 상태 확인' },
+      { t: '서류 점검',
+        box: [ { h: '안전관리계획서', k: ['31m 이상 비계 대상'] }, { h: '구조계산서', k: ['벽이음·버팀대 간격', '조립도 변경 여부'] }, { h: '작업허가서', k: ['비계 구조 변경 시'] } ],
+        to: '서류 검토 후 작업 착수' }
+    ] },
+    { h: '시공 중(사용 시) 유의사항', subs: [
+      { t: '수직·수평 유지',
+        fig: S + '<rect x="70" y="20" width="14" height="90" class="bx"/><line x1="77" y1="110" x2="77" y2="125" class="ln"/>' +
+          '<rect x="60" y="125" width="34" height="5" class="bx2"/><rect x="50" y="130" width="54" height="8" class="bx3"/>' +
+          '<line x1="50" y1="138" x2="280" y2="138" class="ln2"/>' +
+          '<text x="100" y="40" class="s2">수직재</text>' +
+          '<text x="100" y="100" class="s2 r">겹침 1/3 이상</text>' +
+          '<text x="110" y="124" class="s2">받침철물</text>' +
+          '<text x="45" y="136" text-anchor="end" class="s2">깔목</text>' + E,
+        pts: ['수직재·받침철물 겹침 1/3 이상', '연약지반 깔판·깔목 설치'] },
+      { t: '벽이음·버팀대',
+        steps: ['구조계산서 간격대로 벽이음 설치', '층고 8m 1층은 버팀대로 보강', '벽이음 간격은 제조사 기준 준수'] },
+      { t: '가새재·안전난간',
+        fig: S + '<line x1="40" y1="25" x2="40" y2="125" class="ln"/><line x1="100" y1="25" x2="100" y2="125" class="ln"/><line x1="160" y1="25" x2="160" y2="125" class="ln"/><line x1="220" y1="25" x2="220" y2="125" class="ln"/>' +
+          '<line x1="40" y1="25" x2="220" y2="25" class="ln"/><line x1="40" y1="75" x2="220" y2="75" class="ln"/><line x1="40" y1="125" x2="220" y2="125" class="ln"/>' +
+          '<line x1="40" y1="125" x2="100" y2="75" class="ln2"/><line x1="100" y1="75" x2="160" y2="25" class="ln2"/><line x1="160" y1="125" x2="220" y2="75" class="ln2"/>' +
+          '<rect x="235" y="15" width="20" height="115" class="conc"/>' +
+          '<text x="130" y="16" text-anchor="middle" class="s2">가새재</text>' +
+          '<text x="258" y="70" class="s2">건물</text>' +
+          '<text x="45" y="145" class="s2 r">40~60°</text>' +
+          '<text x="160" y="145" class="s2">난간 0.9m 이상</text>' + E,
+        pts: ['가새재는 수평면에 40~60° 설치', '안전난간 높이 0.9m 이상·건물측 설치'] },
+      { t: '안전관리 철저',
+        box: [ { h: '현장 통제', k: ['하부 접근 금지'] }, { h: '기상 악화', k: ['강풍·강우 시 작업 금지'] }, { h: '착용 관리', k: ['안전대 고리 체결'] } ],
+        to: '작업 중 통제·기상·보호구 관리' }
+    ] }
+  ],
+  end: '층고 8m 시스템비계는 시공순서 준수와 트러스·버팀대·가새 설치, 안전관리로 붕괴·추락 예방'
 });
 
 // @@END

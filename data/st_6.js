@@ -3,6 +3,23 @@ window.MO = window.MO || {};
 (function () {
 var S = '<svg viewBox="0 0 300 150">', E = '</svg>';
 var items = [];
+// 커튼월 접합부 구조개선 3종 (원본 손답안 구도: 상향 이음 / 물끊기·Air Pocket / 미로)
+var F_CWJ3 = S +
+  '<polygon points="15,10 85,10 85,48 15,60" class="bx2"/><polygon points="15,70 85,58 85,112 15,112" class="bx2"/>' +
+  '<rect x="115" y="10" width="70" height="46" class="bx2"/><rect x="115" y="66" width="70" height="46" class="bx2"/>' +
+  '<rect x="128" y="56" width="8" height="10" class="bx3"/><circle cx="160" cy="61" r="4" class="ln"/>' +
+  '<polygon points="215,10 285,10 285,40 255,40 255,50 215,50" class="bx2"/><polygon points="215,60 245,60 245,50 285,50 285,112 215,112" class="bx2"/>' +
+  '<text x="50" y="135" text-anchor="middle" class="s2">상향 이음</text>' +
+  '<text x="150" y="135" text-anchor="middle" class="s2">물끊기·Air</text>' +
+  '<text x="250" y="135" text-anchor="middle" class="s2">미로 형태</text>' + E;
+// 온도변화·층간변위 추종 (원본: 멀리언 수축·팽창 + 층간변위 δ)
+var F_CWDRIFT = S +
+  '<line x1="50" y1="15" x2="50" y2="115" class="ln2"/><line x1="62" y1="15" x2="62" y2="115" class="ln2"/>' +
+  '<line x1="85" y1="60" x2="85" y2="22" class="ar"/><line x1="85" y1="70" x2="85" y2="108" class="ar"/>' +
+  '<line x1="190" y1="15" x2="190" y2="120" class="ln"/><line x1="190" y1="120" x2="270" y2="15" class="rd"/>' +
+  '<line x1="190" y1="50" x2="250" y2="50" class="ln"/><line x1="190" y1="85" x2="250" y2="85" class="ln"/>' +
+  '<text x="96" y="45" class="s2">팽창</text><text x="96" y="100" class="s2">수축</text>' +
+  '<text x="30" y="140" class="s2">온도변화</text><text x="200" y="140" class="s2">층간변위 δ</text>' + E;
 
 // ================= 1601 실링재 =================
 items.push({ no: 1601, topic: '실링재', ss: 76,
@@ -507,9 +524,9 @@ items.push({ no: 1606, topic: '커튼월 누수', ss: 61,
           '<text x="160" y="75" text-anchor="middle" class="s2">Transom</text>' +
           '<text x="170" y="104" class="s2">Weep Hole</text>' + E,
         pts: ['Transom 거터 → 멀리언으로 유도', 'Glazing Pocket 물 → Weep Hole 배출'] },
-      { t: '층간변위 추종 설계',
-        box: [ { h: '수평방향', k: ['부재 Sliding 추종'] }, { h: '수직·회전', k: ['회전(Rocking) 추종'] } ],
-        to: '층간변위 흡수로 접합부 파손·누수 방지' }
+      { t: '온도·층간변위 추종',
+        fig: F_CWDRIFT,
+        pts: ['멀리언 수축·팽창 여유 확보', '층간변위: Sliding·Rocking 추종'] }
     ] },
     { h: '누수 방지대책 (시공적 측면)', subs: [
       { t: 'Seal재 시공기준',
@@ -533,8 +550,8 @@ items.push({ no: 1606, topic: '커튼월 누수', ss: 61,
         box: [ { h: '취약부', k: ['Glazing Pocket', 'AL Bar'] }, { h: '개선', k: ['단열재·단열바 처리', '단열라인 끊김 방지'] } ],
         to: '단열성능 확보로 결로수 누수 방지' },
       { t: 'Stack Joint 구조개선',
-        box: [ { h: '상향구배·물끊기', k: ['중력·표면장력 제어'] }, { h: 'Air Pocket', k: ['모세관 현상 제어'] }, { h: '미로 형성', k: ['운동에너지 소멸'] } ],
-        to: '접합부 틈으로 물의 이동 가능성 제어' }
+        fig: F_CWJ3,
+        pts: ['상향 이음·물끊기: 중력·표면장력 제어', 'Air Pocket·미로: 모세관·운동E 소멸'] }
     ] },
     { h: '누수 방지대책 (시험·유지관리)', subs: [
       { t: '단계별 성능시험',
@@ -1064,6 +1081,301 @@ items.push({ no: 1612, topic: '철골 용접변형', ss: 52,
     ] }
   ],
   end: '발생 변형은 가열·기계적 교정(2차 잔류응력 유발), 용접 전·중·후 단계별 조치로 원천 예방이 핵심'
+});
+
+// ================= 1613 석재 표면 마무리·설치공법 =================
+items.push({ no: 1613, topic: '석재 마무리·설치공법', ss: 0,
+  q: '석공사에서 석재 표면 마무리의 종류와 설치공법에 대하여 설명하시오.',
+  src: '스터디 우수답안 요약 (구성: 개요 → 표면 마무리 3분류(손다듬·화염연마·분사) 입체도 → 건식(Fastener·Anchor·Truss·Open Joint) → 습식(온통사춤·깔기 Mortar) → GPC → 결론)',
+  tip: '마무리 3분류(손다듬·화염연마·분사)를 부위별 입체도로, 설치공법은 건식·습식·GPC 단면 그림으로',
+  key: ['혹두기·잔다듬·줄다듬', '버너구이', '물갈기·본갈기', 'Sand Blast', 'Fastener (Grouting·Non-Grouting)', 'Open Joint', '온통사춤', '깔기 Mortar', 'GPC'],
+  wwh: ['석재 표면 질감·설치방식', '외관·내구성·미끄럼 방지', '부위별 적정 마무리·공법 선정'],
+  flow: ['현장여건 검토', '마무리 선정', '설치공법 선정', '시공기준 준수', '외관·품질 확보'],
+  figT: '부위별 석재 표면 마무리',
+  svg: '<svg viewBox="0 0 480 280">' +
+    '<rect x="60" y="30" width="30" height="150" class="bx3"/>' +
+    '<rect x="90" y="30" width="240" height="150" class="bx2"/>' +
+    '<line x1="90" y1="80" x2="330" y2="80" class="ln"/><line x1="90" y1="130" x2="330" y2="130" class="ln"/>' +
+    '<circle cx="120" cy="50" r="2" class="dotf"/><circle cx="160" cy="62" r="2" class="dotf"/><circle cx="200" cy="48" r="2" class="dotf"/><circle cx="240" cy="64" r="2" class="dotf"/><circle cx="280" cy="52" r="2" class="dotf"/>' +
+    '<line x1="110" y1="88" x2="110" y2="122" class="ln"/><line x1="140" y1="88" x2="140" y2="122" class="ln"/><line x1="170" y1="88" x2="170" y2="122" class="ln"/><line x1="200" y1="88" x2="200" y2="122" class="ln"/><line x1="230" y1="88" x2="230" y2="122" class="ln"/><line x1="260" y1="88" x2="260" y2="122" class="ln"/><line x1="290" y1="88" x2="290" y2="122" class="ln"/>' +
+    '<polyline points="100,160 120,145 140,165 160,148 180,166 200,146 220,164 240,147 260,165 280,148 300,163 320,150" fill="none" class="ln"/>' +
+    '<polygon points="60,180 330,180 380,230 110,230" class="bx"/>' +
+    '<rect x="110" y="230" width="270" height="20" class="bx3"/>' +
+    '<text x="20" y="22" class="s2">Sand Blast</text>' +
+    '<text x="345" y="60">잔다듬</text>' +
+    '<text x="345" y="110">줄다듬</text>' +
+    '<text x="345" y="160">혹두기</text>' +
+    '<text x="190" y="212">물갈기·본갈기</text>' +
+    '<text x="390" y="246">버너구이</text>' +
+    '<text x="390" y="266" class="s2">Non-slip</text>' +
+    '<text x="338" y="24" class="n">①</text><text x="70" y="222" class="n">②</text><text x="452" y="246" class="n">③</text>' +
+    '</svg>',
+  read: '①벽 외부는 손다듬(혹두기·줄다듬·잔다듬) 질감 → ②바닥·내부는 물갈기·본갈기 연마 → ③계단·Ramp 는 버너구이로 미끄럼 방지',
+  code: '손(혹·잔·줄) 화(버너·갈기) 분(샌드·솔) / 건(F·A·T·O) 습(온·깔) GPC',
+  ov: ['① 석재는 강도·내구성이 우수하고 외관이 미려한 내·외부 마감재, 마무리 종류별로 질감 표현',
+       '② 표면 마무리 종류와 설치부위·공법별 특징을 고려해 공법 선정, 시공성·외관 확보'],
+  tree: { h: '석재 표면 마무리 종류', cols: [
+      { h: '손다듬', k: ['혹두기', '정다듬·잔다듬', '줄다듬'] },
+      { h: '화염·연마', k: ['버너구이', '본갈기', '물갈기'] },
+      { h: '분사', k: ['Sand Blast', '솔다듬', '브러쉬'] }],
+    to: '석공사 마감 위치별 적정 마무리 선정' },
+  blocks: [
+    { h: '석재 표면 마무리 종류', subs: [
+      { t: '손다듬',
+        fig: S + '<rect x="15" y="20" width="80" height="80" class="bx2"/><rect x="110" y="20" width="80" height="80" class="bx2"/><rect x="205" y="20" width="80" height="80" class="bx2"/>' +
+          '<polyline points="20,60 30,45 40,70 50,42 60,68 70,46 80,66 90,50" fill="none" class="ln"/>' +
+          '<circle cx="125" cy="40" r="2" class="dotf"/><circle cx="150" cy="55" r="2" class="dotf"/><circle cx="175" cy="38" r="2" class="dotf"/><circle cx="130" cy="78" r="2" class="dotf"/><circle cx="165" cy="85" r="2" class="dotf"/>' +
+          '<line x1="220" y1="28" x2="220" y2="92" class="ln"/><line x1="235" y1="28" x2="235" y2="92" class="ln"/><line x1="250" y1="28" x2="250" y2="92" class="ln"/><line x1="265" y1="28" x2="265" y2="92" class="ln"/>' +
+          '<text x="55" y="125" text-anchor="middle" class="s2">혹두기</text>' +
+          '<text x="150" y="125" text-anchor="middle" class="s2">잔다듬</text>' +
+          '<text x="245" y="125" text-anchor="middle" class="s2">줄다듬</text>' + E,
+        pts: ['혹두기 → 정다듬 → 잔다듬 → 줄다듬', '거친 자연 질감, 외벽·기단부'] },
+      { t: '화염·연마',
+        fig: S + '<rect x="20" y="100" width="120" height="25" class="bx2"/><line x1="40" y1="30" x2="80" y2="80" class="ln2"/><line x1="82" y1="84" x2="90" y2="98" class="rd"/>' +
+          '<rect x="170" y="100" width="120" height="25" class="bx2"/><ellipse cx="230" cy="90" rx="35" ry="8" class="bx3"/><line x1="230" y1="82" x2="230" y2="30" class="ln2"/>' +
+          '<text x="20" y="25" class="s2">버너</text>' +
+          '<text x="98" y="80" class="s2">30~40mm</text>' +
+          '<text x="240" y="40" class="s2">연마기</text>' +
+          '<text x="80" y="145" text-anchor="middle" class="s2">버너구이</text>' +
+          '<text x="230" y="145" text-anchor="middle" class="s2">물갈기·본갈기</text>' + E,
+        pts: ['버너구이: 미끄럼 방지, 계단·바닥', '본갈기·물갈기: 광택, 내부 바닥·벽'] },
+      { t: '분사',
+        box: [ { h: 'Sand Blast', k: ['모래 고압 분사', '균일한 거친 면'] }, { h: '솔다듬·브러쉬', k: ['Brush 마감', '부드러운 질감'] } ],
+        to: '분사 마감으로 미끄럼 방지·질감 표현' }
+    ] },
+    { h: '설치공법 (건식공법)', subs: [
+      { t: 'Fastener 형식',
+        fig: S + '<rect x="20" y="10" width="40" height="120" class="conc"/><polyline points="60,60 110,60 110,45" fill="none" class="ln2"/>' +
+          '<rect x="60" y="62" width="20" height="16" class="bx3"/><line x1="110" y1="52" x2="140" y2="52" class="ln"/>' +
+          '<rect x="140" y="10" width="25" height="120" class="bx2"/>' +
+          '<text x="40" y="146" text-anchor="middle" class="s2">구조체</text>' +
+          '<text x="152" y="146" text-anchor="middle" class="s2">석재</text>' +
+          '<text x="180" y="30" class="s2">꽂음촉</text>' +
+          '<text x="180" y="56" class="s2">Fastener</text>' +
+          '<text x="180" y="85" class="s2">에폭시</text>' + E,
+        pts: ['Grouting: 에폭시 충전 고정', 'Non-Grouting: Slot Hole 오차 조정', '고정철물 전부 STS304'] },
+      { t: 'Anchor 긴결공법',
+        box: [ { h: '상부 Fastener', k: ['석재 고정용'] }, { h: '하부 Fastener', k: ['석재 지지용'] } ],
+        to: '상부 석재 하중이 하부 석재로 전달되지 않게 긴결' },
+      { t: '강재 Truss 지지',
+        steps: ['지상에서 Truss 에 석재 부착', 'Unit 화 후 양중 설치', 'Unit Joint 처리'] },
+      { t: 'Open Joint 공법',
+        fig: S + '<rect x="60" y="10" width="20" height="130" class="conc"/>' +
+          '<polygon points="150,10 175,10 175,60 160,60 160,66 150,66" class="bx2"/><polygon points="150,74 160,74 160,68 175,68 175,140 150,140" class="bx2"/>' +
+          '<line x1="260" y1="64" x2="185" y2="64" class="ar"/>' +
+          '<text x="265" y="70" class="s2">P</text>' +
+          '<text x="105" y="70" class="s2">P1</text>' +
+          '<text x="25" y="70" class="s2">P2</text>' +
+          '<text x="115" y="35" text-anchor="middle" class="s2">등압공간</text>' +
+          '<text x="215" y="125" class="s2">P=P1&gt;P2</text>' + E,
+        pts: ['석재 사이 Sealant 없음, 등압공간', '틈으로 물 이동·압력차 제거, 통기'] }
+    ] },
+    { h: '설치공법 (습식공법·GPC)', subs: [
+      { t: '온통사춤 (외벽)',
+        fig: S + '<rect x="20" y="10" width="50" height="115" class="conc"/><rect x="70" y="10" width="40" height="115" class="bx3"/><rect x="110" y="10" width="25" height="115" class="bx2"/>' +
+          '<polyline points="55,40 122,40 122,32" fill="none" class="ln2"/><line x1="70" y1="132" x2="110" y2="132" class="ld"/>' +
+          '<text x="150" y="44" class="s2">연결철물 D10</text>' +
+          '<text x="150" y="85" class="s2">사춤 Mortar</text>' +
+          '<text x="150" y="118" class="s2">석재</text>' +
+          '<text x="72" y="147" class="s2">40mm</text>' + E,
+        pts: ['구조체~석재 40mm 사춤 Mortar', '사춤 1:3, 종방향 철근 @600 D10'] },
+      { t: '깔기 Mortar (바닥)',
+        fig: S + '<rect x="20" y="100" width="260" height="40" class="conc"/><rect x="20" y="70" width="260" height="30" class="bx3"/>' +
+          '<rect x="20" y="50" width="128" height="20" class="bx2"/><rect x="152" y="50" width="128" height="20" class="bx2"/>' +
+          '<text x="40" y="40" class="s2">석재</text>' +
+          '<text x="150" y="90" text-anchor="middle" class="s2">깔기 Mortar (1:3)</text>' +
+          '<text x="150" y="126" text-anchor="middle" class="s2">구조체 Slab</text>' +
+          '<text x="200" y="40" class="s2">40~70mm</text>' + E,
+        pts: ['된비빔 Mortar 40~70mm 깔기', 'Cement paste 살포, 고무망치 다짐'] },
+      { t: 'GPC 공법',
+        fig: S + '<rect x="20" y="40" width="260" height="60" class="conc"/><rect x="20" y="100" width="260" height="18" class="bx2"/>' +
+          '<polyline points="100,100 120,60 140,100" fill="none" class="ln2"/><polyline points="180,100 200,60 220,100" fill="none" class="ln2"/>' +
+          '<line x1="150" y1="34" x2="150" y2="58" class="ld"/>' +
+          '<text x="150" y="28" text-anchor="middle" class="s2">꺾쇠 Anchor</text>' +
+          '<text x="30" y="140" class="s2">석재 (화강석)</text>' +
+          '<text x="200" y="140" class="s2">PC Concrete</text>' + E,
+        pts: ['석판 뒷면 꺾쇠 → PC 일체 생산', '공기단축·원가절감·안전성 확보'] }
+    ] }
+  ],
+  end: '현장여건 검토 → 적정 마무리·설치공법 선정 → 시공기준 준수로 공법별 품질과 외관 확보'
+});
+
+// ================= 1614 커튼월 조인트 유형·누수 =================
+items.push({ no: 1614, topic: '커튼월 Joint 유형·누수', ss: 61,
+  q: '커튼월 조인트의 유형과 누수원인 및 방지대책에 대하여 설명하시오.',
+  src: '스터디 우수답안 요약 (구성: 개요 → Joint 유형(Closed·Open) 단면 → 역학적·설계적 원인 6그림 → 재료·시공·환경 원인 → 구조개선·변위·Sealant 기준·Mock-up 대책 → 결론)',
+  tip: 'Joint 유형(Closed·Open) 단면 + 역학적 원인 6그림(중력·표면장력·모세관·운동E·기압차·3요소)이 핵심',
+  key: ['Closed Joint', 'Open Joint (등압)', '1차·2차 Seal', '물·틈·압력차', '중력·표면장력·모세관', '운동에너지·기압차', '3면 접착 방지', 'Mock-up Test'],
+  wwh: ['커튼월 Joint 의 누수', '마감·단열 손상, 수밀성 저하', 'Joint 구조개선·Sealant 기준'],
+  flow: ['Joint 유형 선정', '구조개선 설계', '변위 추종', 'Sealant 기준 시공', 'Mock-up·점검'],
+  figT: '커튼월 누수의 역학적 원인',
+  svg: '<svg viewBox="0 0 480 280">' +
+    '<rect x="20" y="20" width="440" height="240" class="bx"/>' +
+    '<line x1="166" y1="20" x2="166" y2="260" class="ln"/><line x1="313" y1="20" x2="313" y2="260" class="ln"/><line x1="20" y1="140" x2="460" y2="140" class="ln"/>' +
+    '<polygon points="50,30 140,30 140,60 50,72" class="bx2"/><polygon points="50,82 140,70 140,105 50,105" class="bx2"/><line x1="40" y1="70" x2="70" y2="77" class="ar"/>' +
+    '<rect x="196" y="30" width="90" height="35" class="bx2"/><rect x="196" y="75" width="90" height="30" class="bx2"/><polyline points="186,62 200,68 240,68" fill="none" class="ar"/>' +
+    '<rect x="343" y="30" width="90" height="38" class="bx2"/><rect x="343" y="72" width="90" height="33" class="bx2"/><line x1="335" y1="70" x2="390" y2="70" class="ar"/>' +
+    '<rect x="50" y="150" width="90" height="35" class="bx2"/><rect x="50" y="195" width="90" height="30" class="bx2"/><line x1="26" y1="175" x2="70" y2="190" class="ar"/>' +
+    '<rect x="196" y="150" width="90" height="35" class="bx2"/><rect x="196" y="195" width="90" height="30" class="bx2"/><line x1="180" y1="190" x2="270" y2="190" class="ar"/>' +
+    '<circle cx="370" cy="185" r="22" class="ln"/><circle cx="405" cy="185" r="22" class="ln"/><circle cx="387" cy="210" r="22" class="ln"/>' +
+    '<text x="93" y="130" text-anchor="middle">중력</text>' +
+    '<text x="240" y="130" text-anchor="middle">표면장력</text>' +
+    '<text x="388" y="130" text-anchor="middle">모세관</text>' +
+    '<text x="93" y="252" text-anchor="middle">운동에너지</text>' +
+    '<text x="240" y="252" text-anchor="middle">기압차</text>' +
+    '<text x="388" y="252" text-anchor="middle">물·틈·압력차</text>' +
+    '<text x="30" y="60" class="n">①</text><text x="420" y="160" class="n">②</text><text x="160" y="232" class="n">③</text>' +
+    '</svg>',
+  read: '①중력·표면장력·모세관으로 틈 사이 물 이동 → ②물·틈·압력차 3요소 동시 작용 시 누수 → ③운동에너지·기압차 제거(미로·등압)로 차단',
+  code: '유형: 클로즈(1·2차 Seal) 오픈(등압) / 원인: 중·표·모·운·기 / 대책: 구·변·실·3면·목업',
+  ov: ['① 커튼월은 공장 생산 경량 외벽, 건식 조립으로 Joint 부위에서 누수 빈번 발생',
+       '② 물·틈·압력차 누수 원인을 설계·재료·시공·관리 측면에서 차단하는 대책 필요'],
+  tree: { h: '커튼월 누수의 주요 원인', cols: [
+      { h: '역학적·설계적', k: ['중력·표면장력', '모세관·운동E', '기압차'] },
+      { h: '재료·시공적', k: ['구조/방수용 혼용', '층간변위 추종불량', 'Bond Breaker 누락'] },
+      { h: '환경·관리적', k: ['실내 환기 부족', '내·외부 온도차', '정기 점검 미흡'] }],
+    to: '물·틈·압력차 중 하나만 제거해도 누수 방지' },
+  blocks: [
+    { h: '커튼월 Joint 유형', subs: [
+      { t: 'Closed Joint',
+        fig: S + '<line x1="90" y1="15" x2="90" y2="130" class="ln2"/><line x1="210" y1="15" x2="210" y2="130" class="ln2"/>' +
+          '<circle cx="96" cy="30" r="6" class="rf"/><circle cx="204" cy="30" r="6" class="rf"/>' +
+          '<polyline points="110,40 110,70 150,70 130,105" fill="none" class="ln"/><line x1="130" y1="105" x2="112" y2="128" class="ar"/>' +
+          '<line x1="68" y1="56" x2="92" y2="36" class="ld"/><line x1="232" y1="56" x2="208" y2="36" class="ld"/>' +
+          '<text x="10" y="30" class="s2">실외</text><text x="245" y="30" class="s2">실내</text>' +
+          '<text x="10" y="64" class="s2">1차 Seal</text><text x="234" y="64" class="s2">2차 Seal</text>' +
+          '<text x="150" y="128" class="s2">배수구멍</text>' + E,
+        pts: ['1차 Seal 파손 시 2차 Seal 전 배수', '틈새 제거하는 수밀 System'] },
+      { t: 'Open Joint',
+        fig: S + '<rect x="40" y="10" width="30" height="50" class="bx2"/><rect x="40" y="80" width="30" height="60" class="bx2"/>' +
+          '<polyline points="70,80 100,80 100,64" fill="none" class="ln2"/>' +
+          '<rect x="230" y="10" width="30" height="130" class="bx"/><line x1="200" y1="114" x2="230" y2="100" class="ld"/>' +
+          '<text x="10" y="76" class="s2">Po</text>' +
+          '<text x="190" y="76" class="s2">Pc</text>' +
+          '<text x="150" y="40" text-anchor="middle" class="s2">등압공간</text>' +
+          '<text x="160" y="128" class="s2">기밀층</text>' + E,
+        pts: ['Po ≒ Pc → 압력차 제거, 소량 유입 허용', '외부 우수막 + 내부 기밀층'] }
+    ] },
+    { h: '커튼월 누수 원인', subs: [
+      { t: '역학적·설계적',
+        box: [ { h: '물', k: ['빗물·결로수'] }, { h: '틈', k: ['Joint·Sealant 파손'] }, { h: '압력차', k: ['중력·모세관·기압차'] } ],
+        to: '3요소 동시 작용 시 누수 발생' },
+      { t: '재료·시공적',
+        box: [ { h: 'Sealant', k: ['구조용/방수용 혼용', 'Bond Breaker 미사용'] }, { h: 'C/W 자재', k: ['온도변화 추종 불량', '가공·조립 오류'] } ],
+        to: '자재 성능·시공 정밀도 부족' },
+      { t: '환경·관리적',
+        box: [ { h: '환경', k: ['실내 환기·통풍 부족', '내·외부 온도차'] }, { h: '관리', k: ['생활습관', '주기적 점검 미흡'] } ],
+        to: '결로수·노후로 인한 누수' }
+    ] },
+    { h: '커튼월 누수 방지대책', subs: [
+      { t: '접합부 구조개선', fig: F_CWJ3,
+        pts: ['이음 방향 상향, 물끊기·Air Pocket', '미로 형태로 운동에너지 소멸'] },
+      { t: '온도·층간변위 고려', fig: F_CWDRIFT,
+        pts: ['수축·팽창 Joint 여유 확보', '층간변위 δ 추종 Fastener'] },
+      { t: 'Sealant 폭·깊이',
+        fig: S + '<rect x="40" y="30" width="80" height="90" class="conc"/><rect x="180" y="30" width="80" height="90" class="conc"/>' +
+          '<rect x="120" y="30" width="60" height="40" class="bx3"/><circle cx="150" cy="80" r="10" class="rf"/>' +
+          '<line x1="120" y1="20" x2="180" y2="20" class="ld"/><line x1="150" y1="128" x2="150" y2="92" class="ld"/>' +
+          '<text x="146" y="14" class="s2">W</text>' +
+          '<text x="104" y="55" class="s2">D</text>' +
+          '<text x="150" y="142" text-anchor="middle" class="s2">Back-up재</text>' + E,
+        pts: ['W≥15mm: ½W<D≤⅔W', '10≤W<15mm: ⅔W≤D<W', 'Bond Breaker 로 3면 접착 방지'] },
+      { t: '성능검증·점검',
+        steps: ['적정 Sealant (KS 인증) 사용', '사전 Mock-up Test 성능검증', '기온·날씨 고려 환기, 정기 점검'] }
+    ] }
+  ],
+  end: '누수방지 핵심은 Joint 유형별 설계 검토와 Sealant·C/W 자재 관리, 주기적 점검·관리'
+});
+
+// ================= 1615 옥상정원 방수·방근 =================
+items.push({ no: 1615, topic: '옥상정원 방수·방근', ss: 73,
+  q: '옥상정원을 위한 방수·방근공법 적용 시 시공형태별 특징과 시공환경에 따른 유의사항에 대하여 설명하시오.',
+  src: '스터디 우수답안 요약 (구성: 개요 → 옥상정원 구성요소 단면 → 시공형태별 특징(저관리경량형·관리중량형) → 사전검토 → 방수층 → 방근층 → 배수·Filter층 → 결론)',
+  tip: '구성요소 단면(방수→방근→배수→여과→토양) + 경량형·중량형 비교 + 시공단계별(사전검토·방수·방근·배수) 유의사항',
+  key: ['옥상정원 구성요소', '저관리 경량형', '관리 중량형', '방근층', '방수 치켜올림', '배수층·토양여과층', '담수시험 48h', '시트 겹침 100mm'],
+  wwh: ['옥상 녹화층 하부 방수·방근', '누수·뿌리 침투·하중 문제', '형태별 계획 + 단계별 관리'],
+  flow: ['사전검토', '바탕처리', '방수층', '방근층', '배수·여과층', '토양·식재'],
+  figT: '옥상정원의 구성요소',
+  svg: '<svg viewBox="0 0 480 280">' +
+    '<rect x="40" y="80" width="20" height="180" class="conc"/>' +
+    '<rect x="60" y="225" width="320" height="35" class="conc"/>' +
+    '<rect x="60" y="216" width="320" height="9" class="bx3"/>' +
+    '<rect x="60" y="207" width="320" height="9" class="bx2"/>' +
+    '<rect x="60" y="190" width="320" height="17" class="bx"/>' +
+    '<line x1="60" y1="185" x2="380" y2="185" class="ln dash"/>' +
+    '<rect x="60" y="130" width="320" height="55" class="soil"/>' +
+    '<polyline points="64,216 64,110" fill="none" class="rd"/>' +
+    '<line x1="220" y1="130" x2="220" y2="85" class="ln2"/><circle cx="220" cy="62" r="26" class="bx2"/>' +
+    '<line x1="380" y1="155" x2="396" y2="116" class="ld"/><line x1="380" y1="185" x2="396" y2="141" class="ld"/>' +
+    '<line x1="380" y1="198" x2="396" y2="166" class="ld"/><line x1="380" y1="211" x2="396" y2="191" class="ld"/>' +
+    '<line x1="380" y1="220" x2="396" y2="216" class="ld"/><line x1="380" y1="242" x2="396" y2="246" class="ld"/>' +
+    '<text x="400" y="120" class="s2">육성토양층</text>' +
+    '<text x="400" y="145" class="s2">토양여과층</text>' +
+    '<text x="400" y="170" class="s2">배수층</text>' +
+    '<text x="400" y="195" class="s2">방근층</text>' +
+    '<text x="400" y="220" class="s2">방수층</text>' +
+    '<text x="400" y="250" class="s2">구조체</text>' +
+    '<text x="70" y="100" class="n">①</text><text x="140" y="70" class="n">②</text><text x="320" y="120" class="n">③</text>' +
+    '</svg>',
+  read: '①방수층을 파라펫까지 치켜올림 → ②방근층으로 뿌리 침투 차단 → ③배수층·여과층으로 토양 유실·정체수 방지',
+  code: '형태: 경량(초화·200↓) 중량(교목·200↑) / 단계: 검토·방수·방근·배수',
+  ov: ['① 옥상정원은 상부에 토양·식재·배수계를 구성하는 녹화공법, 구조체 방수·방근이 핵심',
+       '② 방수층·방근층 재료 선정, 공법별 시공 적정성, 배수·하중 관리 통합 검토 필요'],
+  tree: { h: '옥상정원 하자 요인', cols: [
+      { h: '방수', k: ['바탕 함수율 과다', '치켜올림 부족', '이음부 처리불량'] },
+      { h: '방근', k: ['뿌리 침투', '방근층 겹침 불량'] },
+      { h: '배수·하중', k: ['배수층 막힘', '토양 유실', '녹화하중 과다'] }],
+    to: '방수·방근·배수·하중을 형태별로 통합 관리' },
+  blocks: [
+    { h: '시공형태별 특징', subs: [
+      { t: '경량형·중량형',
+        fig: S + '<rect x="20" y="110" width="110" height="20" class="conc"/><rect x="20" y="95" width="110" height="15" class="soil"/>' +
+          '<line x1="40" y1="95" x2="40" y2="86" class="ln"/><line x1="70" y1="95" x2="70" y2="86" class="ln"/><line x1="100" y1="95" x2="100" y2="86" class="ln"/>' +
+          '<rect x="170" y="110" width="110" height="20" class="conc"/><rect x="170" y="60" width="110" height="50" class="soil"/>' +
+          '<line x1="225" y1="60" x2="225" y2="34" class="ln2"/><circle cx="225" cy="20" r="14" class="bx2"/>' +
+          '<text x="75" y="70" text-anchor="middle" class="s2">200mm 이하</text>' +
+          '<text x="225" y="90" text-anchor="middle" class="s2">200mm 초과</text>' +
+          '<text x="75" y="146" text-anchor="middle" class="s2">저관리 경량형</text>' +
+          '<text x="225" y="146" text-anchor="middle" class="s2">관리 중량형</text>' + E,
+        pts: ['경량형: 이끼·초화류, 토심 200mm 이하', '중량형: 관목·교목, 토심 200mm 초과'] },
+      { t: '하중·녹화방식',
+        box: [ { h: '저관리 경량형', k: ['120kgf/m² 내외', '전면 녹화'] }, { h: '관리 중량형', k: ['300kgf/m² 이상', '부분 녹화'] } ],
+        to: '하중·관리 수준에 따라 형태 선정' }
+    ] },
+    { h: '시공환경 유의사항 (사전검토)', subs: [
+      { t: '방수 System 결정',
+        box: [ { h: '공법', k: ['비노출·노출 공법', '공법별 방근층 검토'] }, { h: '조건', k: ['옥상녹화 방수 성능', '지역조건·환경'] } ],
+        to: '녹화형태에 맞는 방수·방근 System 결정' },
+      { t: '구조검토·법령',
+        steps: ['녹화하중 반영', 'Simulation 구조 안전성 검토', '조경 관계법령·인센티브 확인'] }
+    ] },
+    { h: '방수층·방근층 시공단계', subs: [
+      { t: '바탕면 처리',
+        fig: S + '<polyline points="40,20 40,100" fill="none" class="ln2"/><line x1="40" y1="100" x2="250" y2="120" class="ln2"/>' +
+          '<rect x="250" y="116" width="20" height="14" class="bx3"/><line x1="120" y1="86" x2="180" y2="92" class="ar"/>' +
+          '<line x1="230" y1="134" x2="252" y2="126" class="ld"/>' +
+          '<text x="50" y="30" class="s2">파라펫</text>' +
+          '<text x="100" y="74" class="s2">물흐름 구배</text>' +
+          '<text x="160" y="146" class="s2">루프드레인</text>' + E,
+        pts: ['바탕 건조·레이턴스 제거, 구배 확보', '균열부 V-Cutting + 실링 보강'] },
+      { t: '방근층 연장 설치',
+        fig: S + '<rect x="30" y="20" width="30" height="120" class="conc"/><rect x="60" y="120" width="220" height="20" class="conc"/>' +
+          '<polyline points="64,40 64,116 280,116" fill="none" class="rd"/><rect x="68" y="60" width="212" height="54" class="soil"/>' +
+          '<line x1="96" y1="28" x2="66" y2="42" class="ld"/>' +
+          '<text x="100" y="32" class="s2">방수·방근층</text>' +
+          '<text x="100" y="52" class="s2">토양면 위로 연장</text>' +
+          '<text x="175" y="92" text-anchor="middle" class="s2">육성토양</text>' + E,
+        pts: ['방수·방근층 토양면 위로 치켜올림', '방근 시트: TPO·EPDM·PVC 등'] },
+      { t: '이음부·담수시험',
+        steps: ['Expansion Joint 설치기준 준수', '시트 겹침 폭 100mm 이상', '담수시험 48h 이상'] }
+    ] },
+    { h: '배수층·Filter층 시공단계', subs: [
+      { t: '배수층·여과층',
+        box: [ { h: '배수층', k: ['배수판 밀실 시공', '배수구 막힘 방지'] }, { h: '토양여과층', k: ['Filter 겹침 시공', '토양 유실 방지'] } ],
+        to: '배수·여과층 시공으로 방수층 보호' }
+    ] }
+  ],
+  end: '누수·뿌리침투 방지, 하중·배수계획, 식재·유지관리를 통합 고려, 특히 관통부·모서리 집중관리'
 });
 
 window.MO['st6'] = { title: '스터디 우수답안 · 마감·커튼월·공사관리', items: items };

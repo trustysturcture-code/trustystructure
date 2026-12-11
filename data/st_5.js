@@ -335,6 +335,87 @@ F.t333 = '<svg viewBox="0 0 300 150">' +
   '<text x="214" y="128" class="s2 r">30cm 인양</text>' +
   '<text x="10" y="70" class="s2">신호수 3m 이격</text>' +
   '</svg>';
+// 현장용접 검사: 트임새 모양
+F.qGroove = '<svg viewBox="0 0 300 150">' +
+  '<polygon points="40,60 125,60 143,92 143,100 40,100" class="bx2"/>' +
+  '<polygon points="260,60 175,60 157,92 157,100 260,100" class="bx2"/>' +
+  '<line x1="125" y1="60" x2="113" y2="40" class="ln2 dash"/><line x1="175" y1="60" x2="187" y2="40" class="ln2 dash"/>' +
+  '<path d="M113,40 Q150,26 187,40" fill="none" class="ln"/>' +
+  '<line x1="268" y1="60" x2="268" y2="92" class="ln2"/>' +
+  '<line x1="143" y1="104" x2="143" y2="114" class="ln2"/><line x1="157" y1="104" x2="157" y2="114" class="ln2"/>' +
+  '<text x="150" y="18" text-anchor="middle" class="s2">개선각도</text>' +
+  '<text x="264" y="50" text-anchor="end" class="s2">개선깊이</text>' +
+  '<text x="150" y="130" text-anchor="middle" class="s2 r">루트간격</text>' +
+  '<text x="30" y="140" class="s2">I·V·X·K형</text>' +
+  '</svg>';
+// 현장용접 검사: 구속법·모아대기법 (Jig)
+F.qJig = '<svg viewBox="0 0 300 150">' +
+  '<rect x="30" y="110" width="240" height="12" class="bx2"/>' +
+  '<rect x="30" y="50" width="24" height="60" class="bx3"/><rect x="246" y="50" width="24" height="60" class="bx3"/>' +
+  '<line x1="42" y1="30" x2="42" y2="88" class="ln"/><line x1="258" y1="30" x2="258" y2="88" class="ln"/>' +
+  '<rect x="54" y="88" width="88" height="12" class="bx2"/><rect x="158" y="88" width="88" height="12" class="bx2"/>' +
+  '<polygon points="142,88 158,88 150,100" class="rf"/>' +
+  '<line x1="153" y1="88" x2="182" y2="72" class="ln2"/>' +
+  '<text x="64" y="36" class="s2">Clamp</text>' +
+  '<text x="98" y="80" text-anchor="middle" class="s2">모재</text>' +
+  '<text x="186" y="70" class="s2 r">용접부</text>' +
+  '<text x="150" y="142" text-anchor="middle" class="s2">Jig 고정</text>' +
+  '</svg>';
+// 현장용접 검사: 상황별 용접자세
+F.qPos = '<svg viewBox="0 0 300 150">' +
+  '<polygon points="10,130 200,130 260,100 70,100" class="bx"/>' +
+  '<rect x="110" y="30" width="100" height="85" class="bx"/>' +
+  '<rect x="210" y="24" width="80" height="8" class="bx2"/>' +
+  '<polygon points="210,32 210,40 218,32" class="rf"/>' +
+  '<line x1="40" y1="122" x2="95" y2="122" class="rd"/>' +
+  '<line x1="112" y1="70" x2="158" y2="70" class="rd"/>' +
+  '<line x1="160" y1="32" x2="160" y2="113" class="rd"/>' +
+  '<text x="10" y="146" class="s2">1G 아래보기</text>' +
+  '<text x="104" y="74" text-anchor="end" class="s2">2G 수평</text>' +
+  '<text x="216" y="82" class="s2">3G 수직</text>' +
+  '<text x="222" y="52" class="s2 r">4G 위보기</text>' +
+  '</svg>';
+// 현장용접 검사: 운봉자세
+F.qRod = '<svg viewBox="0 0 300 150">' +
+  '<rect x="40" y="110" width="220" height="14" class="bx2"/>' +
+  '<path d="M134,110 Q150,98 166,110 Z" class="rf"/>' +
+  '<line x1="148" y1="104" x2="218" y2="28" class="ln"/><line x1="156" y1="108" x2="226" y2="32" class="ln"/>' +
+  '<line x1="152" y1="104" x2="152" y2="40" class="ln2 dash"/>' +
+  '<path d="M152,62 Q170,56 188,64" fill="none" class="ln2"/>' +
+  '<text x="146" y="56" text-anchor="end" class="s2 r">10~20°</text>' +
+  '<text x="146" y="82" text-anchor="end" class="s2">운봉각도</text>' +
+  '<text x="232" y="40" class="s2">용접봉</text>' +
+  '<text x="50" y="142" class="s2">모재</text>' +
+  '<text x="170" y="142" class="s2">운봉속도 일정</text>' +
+  '</svg>';
+// 현장용접 검사: 외관검사
+F.qVis = '<svg viewBox="0 0 300 150">' +
+  '<rect x="30" y="90" width="240" height="20" class="bx2"/>' +
+  '<path d="M120,90 Q150,70 180,90 Z" class="rf"/>' +
+  '<circle cx="204" cy="84" r="2" class="rf"/><circle cx="214" cy="80" r="2" class="rf"/><circle cx="98" cy="84" r="2" class="rf"/>' +
+  '<polygon points="180,90 188,90 184,96" class="bx"/>' +
+  '<line x1="126" y1="86" x2="92" y2="70" class="ln2"/><line x1="185" y1="96" x2="200" y2="120" class="ln2"/>' +
+  '<text x="150" y="58" text-anchor="middle" class="s2">비드 형상</text>' +
+  '<text x="222" y="72" class="s2">Spatter</text>' +
+  '<text x="30" y="66" class="s2">Slag 부착</text>' +
+  '<text x="200" y="134" class="s2 r">Under Cut</text>' +
+  '<text x="30" y="134" class="s2">육안·게이지</text>' +
+  '</svg>';
+// 현장용접 검사: 비파괴시험
+F.qNDT = '<svg viewBox="0 0 300 150">' +
+  '<rect x="20" y="70" width="260" height="22" class="bx2"/>' +
+  '<polygon points="140,70 160,70 150,92" class="rf"/>' +
+  '<rect x="50" y="24" width="24" height="14" class="bx3"/>' +
+  '<line x1="62" y1="38" x2="40" y2="70" class="ln2 dash"/><line x1="62" y1="38" x2="84" y2="70" class="ln2 dash"/>' +
+  '<rect x="30" y="96" width="64" height="6" class="bx3"/>' +
+  '<rect x="196" y="56" width="24" height="14" class="bx3"/>' +
+  '<line x1="204" y1="70" x2="156" y2="88" class="ln2 dash"/>' +
+  '<text x="82" y="34" class="s2 r">RT 방사선</text>' +
+  '<text x="62" y="124" text-anchor="middle" class="s2">필름</text>' +
+  '<text x="226" y="50" class="s2 r">UT 탐촉자</text>' +
+  '<text x="150" y="124" text-anchor="middle" class="s2">내부결함</text>' +
+  '<text x="196" y="124" class="s2">MT·PT 표면</text>' +
+  '</svg>';
 
 window.MO.st5 = { title: '스터디 우수답안 · 철골·강구조', items: [
 // ───────── 1501 용접변형 ─────────
@@ -773,6 +854,76 @@ window.MO.st5 = { title: '스터디 우수답안 · 철골·강구조', items: [
     ] }
   ],
   end: 'Telescoping 중 추락·모멘트 불균형 전도·와이어로프 파단 낙하 예방 → 하중 준수·정기점검·매뉴얼 기반 작업관리'
+},
+// ───────── 1509 현장용접 검사방법 ─────────
+{ no: 1509, topic: '현장용접 검사', ss: 51,
+  q: '철골공사 현장용접 검사방법에 대하여 설명하시오.',
+  src: '스터디 우수답안 요약 (구성: 개요 → 용접결함 유형 그림 → 결함 원인 3분류 → 용접 전·중·후 검사방법 → 결론 / 첨삭 지적 반영: 트임새·구속·모아대기·자세, WPS·WPQ)',
+  tip: '대제목 = 용접 전·중·후 검사 순서, 결함유형 단면 그림 1개 + 트·구·모·자(용접 전) 꼭 쓰기',
+  key: ['트임새(개선) 모양', '구속법·모아대기법', '용접자세 1G~4G', 'WPS·WPQ', '운봉각도 10~20°', '대칭법·후퇴법·비석법', 'Macro Test', 'RT·UT·MT·PT'],
+  wwh: ['용접 전·중·후 단계별 품질검사', '결함 → 내력 저하·응력집중 방지', '트임새·용접봉·외관·비파괴 검사'],
+  flow: ['트임새·구속 검사', '용접자세·WPQ 확인', '용접봉·운봉·전류', '외관·절단검사', '비파괴시험 (RT·UT)'],
+  figT: '용접결함의 유형 (형상·표면·내부)',
+  svg: '<svg viewBox="0 0 480 280">' +
+    '<rect x="30" y="170" width="420" height="26" class="bx2"/>' +
+    '<rect x="110" y="50" width="14" height="120" class="bx2"/>' +
+    '<path d="M110,150 Q96,160 84,170 L110,170 Z" class="rf"/>' +
+    '<polygon points="124,170 124,154 140,170" class="rf"/>' +
+    '<polygon points="140,170 148,170 144,177" class="bx"/>' +
+    '<line x1="96" y1="180" x2="140" y2="180" class="rd dash"/><line x1="100" y1="186" x2="136" y2="186" class="rd dash"/>' +
+    '<polygon points="300,170 340,170 324,196 316,196" class="rf"/>' +
+    '<polyline points="318,172 322,180 317,188" fill="none" class="ln"/>' +
+    '<circle cx="332" cy="173" r="3" class="bx"/><circle cx="327" cy="186" r="3" class="bx"/>' +
+    '<rect x="309" y="180" width="6" height="4" class="bx3"/>' +
+    '<line x1="80" y1="146" x2="92" y2="164" class="ln2"/>' +
+    '<line x1="160" y1="136" x2="145" y2="170" class="ln2"/>' +
+    '<line x1="110" y1="216" x2="115" y2="188" class="ln2"/>' +
+    '<line x1="345" y1="136" x2="321" y2="176" class="ln2"/>' +
+    '<line x1="398" y1="152" x2="336" y2="172" class="ln2"/>' +
+    '<line x1="365" y1="228" x2="329" y2="189" class="ln2"/>' +
+    '<line x1="290" y1="228" x2="311" y2="185" class="ln2"/>' +
+    '<text x="20" y="140">Over Lap</text>' +
+    '<text x="150" y="130">Under Cut</text>' +
+    '<text x="60" y="232">Lamellar Tearing</text>' +
+    '<text x="340" y="130">Crack</text>' +
+    '<text x="402" y="157">Pit</text>' +
+    '<text x="360" y="244">Blow hole</text>' +
+    '<text x="226" y="244">Slag 혼입</text>' +
+    '<text x="134" y="100" class="n">①</text><text x="292" y="150" class="n">②</text><text x="420" y="214" class="n">③</text>' +
+    '</svg>',
+  read: '①형상결함: Over Lap·Under Cut·Lamellar Tearing → ②표면결함: Crack·Pit → ③내부결함: Blow hole·Slag 혼입',
+  code: '전 트·구·모·자 / 중 봉·운·순·전 / 후 외·절·비',
+  ov: ['① 철골 용접부 결함은 구조체 내력을 저하시키고 응력집중으로 강도를 상실시키는 원인',
+       '② 용접 전·중·후 검사방법을 기준대로 실시하여 철저한 품질관리 필요'],
+  tree: { h: '용접결함 원인', cols: [
+      { h: '재료관리', k: ['소재 표면불량', '용접봉 건조불량', '용접봉 규격 부적합'] },
+      { h: '작업기술', k: ['전류·전압 부적정', '용접속도 과속·저속', '운봉방법 부적절'] },
+      { h: '시공환경', k: ['저온·강풍·우천', '모재 구속 과다', '차폐 불량'] }],
+    to: '재료관리 불량·용접기술 미숙·시공환경 관리 미흡으로 발생' },
+  blocks: [
+    { h: '용접 전 검사', subs: [
+      { t: '트임새 모양 검사', fig: F.qGroove, pts: ['용접부위·용도별 개선부 형상 준수', '개선각도·개선깊이·루트간격 확인'] },
+      { t: '구속법·모아대기법', fig: F.qJig, pts: ['용접변형 억제용 Jig·Clamp 고정상태', '모재 정렬·단차 확인'] },
+      { t: '상황별 용접자세', fig: F.qPos, pts: ['1G 아래·2G 수평·3G 수직·4G 위보기', '자세별 검토 및 계획 수립', 'WPS 적합·WPQ 기량 Test 확인'] }
+    ] },
+    { h: '용접 중 검사', subs: [
+      { t: '용접봉 검사',
+        box: [ { h: '규격·종류', k: ['E43·E50·저수소계', '보관상태 (밀폐)'] }, { h: '건조·외관', k: ['피복 박리·균열', '유효기간 경과 여부'] } ],
+        to: '용접봉 규격·건조상태 확인으로 결함 예방' },
+      { t: '운봉자세·방법', fig: F.qRod, pts: ['운봉각도 10~20°', '운봉속도 일정 유지'] },
+      { t: '용접순서', fig: F.wSeq, pts: ['변형 방지 위한 순서계획 검토', '대칭법·후퇴법·비석법'] },
+      { t: '전류·극성 확인',
+        steps: ['용접봉 직경에 맞는 전류범위 설정', 'DC(+,-)·AC 적정성, 접지상태', 'Arc 안정성·계측기 정상 여부'] }
+    ] },
+    { h: '용접 후 검사', subs: [
+      { t: '외관검사', fig: F.qVis, pts: ['비드 형상·표면결함·Slag 부착', '용접선·Spatter 상태'] },
+      { t: '절단검사 (Macro)',
+        box: [ { h: 'Macro Test', k: ['용입·융합상태', '비드 단면 형상'] }, { h: '내부결함', k: ['절단면 확인', '파괴검사'] } ],
+        to: '시험편 절단으로 용입·내부결함 확인' },
+      { t: '비파괴시험 (NDT)', fig: F.qNDT, pts: ['RT 방사선·UT 초음파: 내부결함', 'MT 자분·PT 침투: 표면결함'] }
+    ] }
+  ],
+  end: '용접 전·중·후 단계별 검사내용·방법 준수 → 결함 조기 발견·보완으로 용접품질 확보'
 }
 ] };
 })();

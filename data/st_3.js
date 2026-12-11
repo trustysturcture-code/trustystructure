@@ -162,6 +162,39 @@ var eE = S('<rect x="100" y="35" width="80" height="80" class="bx"/>' +
   '<text x="120" y="85" class="s2">개구부</text>' +
   '<text x="40" y="145" class="s2">설비 Sleeve 간섭 방지</text>');
 
+// ---------- 1306 거푸집 시공계획·공법선정 (NotebookLM 스터디 답안) ----------
+var gProc = S('<rect x="20" y="8" width="110" height="24" class="bx"/><rect x="20" y="44" width="110" height="24" class="bx"/>' +
+  '<rect x="20" y="80" width="110" height="24" class="bx"/><rect x="20" y="116" width="110" height="24" class="bx"/>' +
+  '<line x1="75" y1="32" x2="75" y2="43" class="ar"/><line x1="75" y1="68" x2="75" y2="79" class="ar"/><line x1="75" y1="104" x2="75" y2="115" class="ar"/>' +
+  '<line x1="146" y1="38" x2="80" y2="38" class="ld"/><line x1="146" y1="74" x2="80" y2="74" class="ld"/><line x1="146" y1="110" x2="80" y2="110" class="ld"/>' +
+  '<text x="75" y="25" text-anchor="middle" class="s2">도면·마감 검토</text>' +
+  '<text x="75" y="61" text-anchor="middle" class="s2">시공조건 파악</text>' +
+  '<text x="75" y="97" text-anchor="middle" class="s2">제작도면 작성</text>' +
+  '<text x="75" y="133" text-anchor="middle" class="s2 b">본 시공</text>' +
+  '<text x="150" y="42" class="s2">형상·동선·Span</text>' +
+  '<text x="150" y="78" class="s2 r">공법 선정</text>' +
+  '<text x="150" y="114" class="s2">Sample 시공</text>');
+var gQty = S('<line x1="30" y1="10" x2="30" y2="130" class="ln"/><line x1="30" y1="130" x2="280" y2="130" class="ln"/>' +
+  '<rect x="50" y="105" width="40" height="25" class="bx3"/><rect x="130" y="80" width="40" height="50" class="bx3"/><rect x="210" y="34" width="40" height="96" class="bx3"/>' +
+  '<text x="70" y="98" text-anchor="middle" class="s2 r">10~15㎡</text>' +
+  '<text x="150" y="73" text-anchor="middle" class="s2 r">20~30㎡</text>' +
+  '<text x="230" y="27" text-anchor="middle" class="s2 r">40~60㎡</text>' +
+  '<text x="70" y="146" text-anchor="middle" class="s2">목재</text>' +
+  '<text x="150" y="146" text-anchor="middle" class="s2">AL·System</text>' +
+  '<text x="230" y="146" text-anchor="middle" class="s2">Deck</text>' +
+  '<text x="38" y="20" class="s2">1인 1일</text>');
+var gSel = S('<circle cx="150" cy="75" r="28" class="ln"/>' +
+  '<rect x="10" y="10" width="84" height="26" class="bx"/><rect x="206" y="10" width="84" height="26" class="bx"/>' +
+  '<rect x="10" y="112" width="84" height="26" class="bx"/><rect x="108" y="118" width="84" height="26" class="bx"/><rect x="206" y="112" width="84" height="26" class="bx"/>' +
+  '<line x1="94" y1="30" x2="127" y2="60" class="ln2"/><line x1="206" y1="30" x2="173" y2="60" class="ln2"/>' +
+  '<line x1="94" y1="118" x2="127" y2="90" class="ln2"/><line x1="150" y1="103" x2="150" y2="118" class="ln2"/><line x1="206" y1="118" x2="173" y2="90" class="ln2"/>' +
+  '<text x="150" y="80" text-anchor="middle" class="s2 r">선정</text>' +
+  '<text x="52" y="28" text-anchor="middle" class="s2">구조·하중</text>' +
+  '<text x="248" y="28" text-anchor="middle" class="s2">시공·작업성</text>' +
+  '<text x="52" y="130" text-anchor="middle" class="s2">경제성</text>' +
+  '<text x="150" y="136" text-anchor="middle" class="s2">안전·품질</text>' +
+  '<text x="248" y="130" text-anchor="middle" class="s2">공정관리</text>');
+
 window.MO['st3'] = { title: '스터디 우수답안 · 거푸집·데크', items: [
 // ───────── 1301 거푸집 설치시 안전성 검토 ─────────
 { no: 1301, topic: '거푸집 안전성 검토', ss: 24,
@@ -416,6 +449,54 @@ window.MO['st3'] = { title: '스터디 우수답안 · 거푸집·데크', items
     ] }
   ],
   end: 'Deck Plate는 공기단축·품질균일성에 유리한 공법으로 구조검토와 시공관리로 안전성·경제성 확보'
+},
+// ───────── 1306 거푸집 시공계획·공법선정 ─────────
+{ no: 1306, topic: '거푸집 시공계획·공법선정', ss: 22,
+  q: '거푸집의 시공계획 및 공법선정에 대하여 설명하시오.',
+  src: '스터디 우수답안 요약 (구성: 개요·부위별 거푸집 선정 그림 → 시공계획(수립절차·세부 고려사항) → 공법선정(분류·선정 고려사항) → 결론)',
+  tip: '부위별(고층·기준층·저층·지하층) 거푸집 단면도 + 수립절차 4단계 + 분류(재료·전용·특수 System) + 선정 고려사항 5요소',
+  key: ['부위별 거푸집 선정', 'Rail Climbing (ACS·RCS)', 'Slip Form', 'AL Form', 'Table Form·Deck Plate', 'Tie-less Form', '수립절차 4단계', '1인 1일 작업량', '선정 고려사항 5요소'],
+  wwh: ['부위별 최적 거푸집 계획·선정', '구체 품질·안전·공기·원가 좌우', '수립절차 → 분류 → 선정 고려사항'],
+  flow: ['도면·마감 검토', '시공조건 파악', '공법 선정', '제작도면 작성', 'Sample 시공', '본 시공'],
+  figT: '부위별 거푸집 선정 (고층·기준층·지하층)', svg: '<svg viewBox="0 0 480 280"><line x1="20" y1="200" x2="460" y2="200" class="ln"/><rect x="190" y="30" width="100" height="170" class="bx"/><rect x="226" y="22" width="28" height="178" class="ln2 dash"/><line x1="190" y1="70" x2="290" y2="70" class="ln2"/><line x1="190" y1="110" x2="290" y2="110" class="ln2"/><rect x="130" y="150" width="220" height="50" class="bx"/><rect x="130" y="200" width="220" height="50" class="conc"/><line x1="138" y1="45" x2="188" y2="50" class="ld"/><line x1="100" y1="100" x2="188" y2="100" class="ld"/><line x1="128" y1="230" x2="140" y2="226" class="ld"/><text x="20" y="50" class="bl">Rail Climbing</text><text x="20" y="105" class="bl">AL Form</text><text x="20" y="235" class="bl">Tie-less Form</text><text x="300" y="55" class="b">고층: 풍하중</text><text x="300" y="130" class="b">기준층: 반복</text><text x="360" y="235" class="b">지하: 측압</text><text x="300" y="30" class="n">①</text><text x="300" y="100" class="n">②</text><text x="360" y="268" class="n">③</text></svg>',
+  read: '①고층부 풍하중·전용성 → Rail Climbing → ②기준층 동일 평면 반복 → AL Form 전용 → ③지하층 측압·높은 층고 → Tie-less Form',
+  code: '절차 도·시·제·본 / 선정 구·시·경·안·공',
+  ov: ['① 거푸집 공사는 구조체 품질·안전을 좌우 → 체계적 시공계획과 공법선정이 핵심',
+       '② 구조특성·시공성·경제성·안전을 종합 검토하여 최적의 거푸집 System 적용'],
+  tree: { h: '부위별 거푸집 선정', cols: [
+      { h: '고층·기준층', k: ['Rail Climbing', 'AL Form 전용', '풍하중 영향'] },
+      { h: '저층', k: ['다양한 용도', '가변성 요구', '특수제작 Form'] },
+      { h: '지하층', k: ['측압·높은 층고', 'Tie-less Form', '안전성 고려'] }],
+    to: '부위 특성별 최적 거푸집 System 조합' },
+  blocks: [
+    { h: '부위별 거푸집 선정 및 역할', subs: [
+      { t: '부위별 거푸집 선정',
+        box: [ { h: '외벽·코어', k: ['Rail Climbing', 'Slip Form'] }, { h: '내벽', k: ['AL Form'] }, { h: '바닥', k: ['AL·Table Form', 'Deck Plate'] } ],
+        to: '지하 합벽: Tie-less Form' },
+      { t: '거푸집의 역할',
+        box: [ { h: '구조적 역할', k: ['형상·치수 유지', '측압·하중 안전', '콘크리트 강도 확보'] }, { h: '마감 바탕 역할', k: ['수직·수평도 확보', '탈형면 품질', '개구부 정밀도'] } ],
+        to: '구조체 품질·마감 정밀도 동시 확보' }
+    ] },
+    { h: '거푸집의 시공계획', subs: [
+      { t: '시공계획 수립절차', fig: gProc,
+        pts: ['형상·동선·층고·Span·마감 특징 파악', '시공조건 파악 → 공법 선정', '제작도면 → Sample 시공 → 본 시공'] },
+      { t: '1인 1일 작업량', fig: gQty,
+        pts: ['목재 10~15㎡, AL·System 20~30㎡', 'Deck Plate 40~60㎡', '작업량 기준 인력·공정 산정'] },
+      { t: '세부 고려사항',
+        steps: ['타 공사와의 간섭사항 확인', '자재 반입·양중 장비 검토', '타설·양생 → 진동·적재하중 검토', '마감 선검토, 공정·품질·원가·안전'] }
+    ] },
+    { h: '거푸집 공사 공법선정', subs: [
+      { t: '재료·전용 System',
+        box: [ { h: '재료', k: ['목재·철강재·AL', 'Plastic·종이·EPS'] }, { h: '벽', k: ['Gang·Climbing', 'Slip Form'] }, { h: '바닥·일체', k: ['Table·Deck·Waffle', 'Tunnel·Traveling'] } ],
+        to: '합벽: Tie-less Form' },
+      { t: '특수 System',
+        box: [ { h: 'Drop·비탈형', k: ['AL Form·Sky Deck', 'PC·EPS·Rib Lath'] }, { h: '마감·노출', k: ['Textile Form', 'Stay-in-place'] }, { h: '무지주', k: ['Bow Beam', 'Pecco Beam'] } ],
+        to: '공기·품질·안전 목표에 맞춰 System 선택' },
+      { t: '공법 선정 고려사항', fig: gSel,
+        pts: ['구조·하중 검토, 시공성·작업성', '경제성·자원관리, 안전·품질관리', '공정관리 종합 검토'] }
+    ] }
+  ],
+  end: '거푸집 시공계획·공법선정은 구조특성·시공성·경제성·안전 종합 검토로 공기·품질 최적화'
 }
 ] };
 })();

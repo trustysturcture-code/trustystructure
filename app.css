@@ -563,3 +563,20 @@ body.noside main{max-width:1000px;margin:0 auto}
 .wrrel{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:4px 0 8px;font-size:13px}
 .wrrel b{margin-right:4px}
 .wrrel .btn{font-size:12px;padding:2px 8px}
+/* 📚 공정별 답안 찾기 (#cat) */
+.setseg .catlink{display:block;width:100%;margin-top:4px;text-align:center;border:1px solid var(--blue);border-radius:9px;padding:5px 6px;font-weight:700;font-size:13px;color:var(--blue);text-decoration:none}
+.catbar input{width:100%;max-width:520px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;font-size:15px;margin:6px 0}
+.catbar h2 small{font-weight:400;font-size:13px;color:var(--mut,#777)}
+.catsec h3{margin:18px 0 8px;border-bottom:2px solid var(--blue);padding-bottom:4px}
+.catsec h3 small{font-weight:400;font-size:13px}
+.catit{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+.catit.hasapp{border-left:4px solid var(--blue)}
+.catq{font-weight:700;line-height:1.5}
+.cattg{display:inline-block;font-size:11.5px;border:1px solid var(--line);border-radius:8px;padding:0 6px;margin-right:2px;font-weight:400}
+.catbest{margin:6px 0 2px;padding:5px 8px;border-radius:8px;background:rgba(255,200,0,.14);font-size:13.5px}
+.catv{margin:4px 0 2px 18px;padding:0;font-size:13px;color:var(--mut,#666)}
+.catv li{margin:1px 0}
+.catapp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.catapp .btn{padding:3px 10px;font-size:12.5px}
+.catn{margin-left:auto;color:var(--mut,#888)}
+html.eink .catbest{background:none;border:2px solid #000}
