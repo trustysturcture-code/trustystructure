@@ -148,6 +148,32 @@
   const lvOf = no => (srs[no] && srs[no].box) || 0;
   const cats = ['전체', ...Array.from(new Set(Q.map(x => x.cat)))];
 
+  // ---------- 검색 공통: 대소문자·띄어쓰기 무시, 초성(ㅂㄷ)·치는 중인 글자(붇, 부드)도 찾기 ----------
+  const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ', JONG = ' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ';
+  const JN = { 'ㄳ': ['ㄱ', 'ㅅ'], 'ㄵ': ['ㄴ', 'ㅈ'], 'ㄶ': ['ㄴ', 'ㅎ'], 'ㄺ': ['ㄹ', 'ㄱ'], 'ㄻ': ['ㄹ', 'ㅁ'], 'ㄼ': ['ㄹ', 'ㅂ'], 'ㄽ': ['ㄹ', 'ㅅ'], 'ㄾ': ['ㄹ', 'ㅌ'], 'ㄿ': ['ㄹ', 'ㅍ'], 'ㅀ': ['ㄹ', 'ㅎ'], 'ㅄ': ['ㅂ', 'ㅅ'] };
+  const isSyl = c => c >= '가' && c <= '힣', isCho = c => CHO.includes(c) && c !== '';
+  const dec = c => { const n = c.charCodeAt(0) - 0xAC00; return [Math.floor(n / 588), Math.floor(n % 588 / 28), n % 28]; };
+  const syl = (a, b, k) => String.fromCharCode(0xAC00 + a * 588 + b * 28 + k);
+  const sq = t => String(t || '').toLowerCase().replace(/\s+/g, '');
+  function eqc(tc, qc, last) { // 한 글자 비교: 자음만 쳤으면 초성 비교, 마지막 글자는 받침 없이 쳐도 맞음(드→등)
+    if (tc === qc) return true;
+    if (isCho(qc)) return isSyl(tc) && CHO[dec(tc)[0]] === qc;
+    if (last && isSyl(qc) && isSyl(tc)) { const a = dec(qc), b = dec(tc); return a[2] === 0 && a[0] === b[0] && a[1] === b[1]; }
+    return false;
+  }
+  function seq(t, q) {
+    if (t.includes(q)) return true;
+    if (!/[가-힣ㄱ-ㅎ]/.test(q)) return false;
+    for (let i = 0; i + q.length <= t.length; i++) { let ok = true; for (let k = 0; k < q.length && ok; k++) ok = eqc(t[i + k], q[k], k === q.length - 1); if (ok) return true; }
+    return false;
+  }
+  function hit(text, q) {
+    q = sq(q); if (!q) return true; const t = sq(text);
+    if (seq(t, q)) return true;
+    const L = q[q.length - 1]; // 치는 중 받침이 다음 글자 첫소리로 갈 수 있음: 붇 → 부ㄷ, 닭 → 달ㄱ
+    if (isSyl(L)) { const [a, b, k] = dec(L); if (k) { const j = JONG[k], [k1, c2] = JN[j] || ['', j]; return seq(t, q.slice(0, -1) + syl(a, b, k1 ? JONG.indexOf(k1) : 0) + c2); } }
+    return false;
+  }
   // ---------- sidebar ----------
   function renderChips() {
     const typs = ['전체', '⭐별표', ...(Q.some(x => x.freq) ? ['🔥기출'] : []), ...Array.from(new Set(Q.map(x => x.bkind).filter(Boolean)))];
@@ -155,10 +181,10 @@
       (typs.length > 1 ? '<div class="typrow"><b>유형</b>' + typs.map(t => `<button class="${t === state.typ ? 'on' : ''}" data-typ="${esc(t)}">${esc(t)}</button>`).join('') + '</div>' : '');
   }
   function filtered() {
-    const q = state.q.trim().toLowerCase();
+    const q = state.q;
     return Q.filter(x => (state.cat === '전체' || x.cat === state.cat) &&
       (state.typ === '전체' || (state.typ === '⭐별표' ? !!LSG.get('amg_star', {})[SET + ':' + x.no] : state.typ === '🔥기출' ? !!x.freq : x.bkind === state.typ)) &&
-      (!q || (x.no + ' ' + x.title + ' ' + (x.dtag || '') + ' ' + arr(x.key).join(' ')).toLowerCase().includes(q)));
+      hit(x.no + ' ' + x.title + ' ' + (x.dtag || '') + ' ' + arr(x.key).join(' '), q));
   }
   function markList() {
     const on = document.querySelector('#list .li.on'); if (on) on.classList.remove('on');
@@ -927,8 +953,8 @@
     const [k, n] = String(a).split(':'), lb = { st: '스터디', mo: '모의고사', sw: '용어', ss: '서술100' }[k] || k;
     return '<button class="btn" data-goset="' + esc(k) + ':' + (+n) + '">▶ 앱 답안 ' + lb + ' ' + (+n) + '</button>';
   }
-  function catPage() {
-    const M = catData(), gs = CATG.filter(g => (M[g] || []).length), q = catQ.trim().toLowerCase();
+  function catPage(only) {
+    const M = catData(), gs = CATG.filter(g => (M[g] || []).length), q = catQ;
     let tot = 0, totV = 0, totA = 0; gs.forEach(g => M[g].forEach(it => { tot++; totV += (it.vs || []).length; if ((it.app || []).length) totA++; }));
     let h = '<div class="panel noprint printbar catbar"><h2>📚 공정별 답안 찾기 <small>NotebookLM 답안지 정리</small></h2>' +
       '<p>문제 ' + tot + '개 · 답안 ' + totV + '편 · 앱 답안 연결 ' + totA + '개. ⭐ = 같은 문제 답안 중 가장 잘된 답안(앱 답안은 이 답안을 기준으로 요약). ' +
@@ -936,11 +962,12 @@
       '<input id="catSearch" type="search" placeholder="문제·키워드 검색 (예: 앵커, 누수, 용접)" value="' + esc(catQ) + '">' +
       '<div class="chips" id="catG"><button class="' + (!catG ? 'on' : '') + '" data-cg="">전체 ' + tot + '</button>' + gs.map(g => '<button class="' + (g === catG ? 'on' : '') + '" data-cg="' + esc(g) + '">' + esc(g) + ' ' + M[g].length + '</button>').join('') + '</div>' +
       '<div class="chips" id="catT">' + ['', '서술', '용어', '모의고사'].map(t => '<button class="' + (t === catT ? 'on' : '') + '" data-ct="' + t + '">' + (t || '모든 형식') + '</button>').join('') + '</div></div>';
+    let r = '', nq = 0;
     (catG ? [catG] : gs).forEach(g => {
-      const L = M[g].filter(it => (!catT || it.t === catT) && (!q || (it.q + ' ' + (it.vs || []).map(v => v.k + ' ' + (v.w || '')).join(' ')).toLowerCase().includes(q)));
-      if (!L.length) return;
+      const L = M[g].filter(it => (!catT || it.t === catT) && hit(it.q + ' ' + (it.vs || []).map(v => v.k + ' ' + (v.w || '')).join(' '), q));
+      if (!L.length) return; nq += L.length;
       L.sort((a, b) => (b.app || []).length - (a.app || []).length || (a.t > b.t ? 1 : a.t < b.t ? -1 : 0));
-      h += '<section class="catsec"><h3>' + esc(g) + ' <small>' + L.length + '문제</small></h3>' + L.map(it => {
+      r += '<section class="catsec"><h3>' + esc(g) + ' <small>' + L.length + '문제</small></h3>' + L.map(it => {
         const V = it.vs || [], best = V.find(v => v.s);
         return '<div class="catit' + ((it.app || []).length ? ' hasapp' : '') + '"><div class="catq"><span class="cattg">' + esc(it.t || '서술') + '</span> ' + esc(it.q) + '</div>' +
           (best ? '<div class="catbest">⭐ <b>' + esc(best.k) + '</b>' + (best.w ? ' — ' + esc(best.w) : '') + '</div>' : '') +
@@ -948,9 +975,17 @@
           '<div class="catapp">' + ((it.app || []).length ? it.app.map(catAppBtn).join('') : '<small>앱 답안 없음 (원본만)</small>') + '<small class="catn">답안 ' + V.length + '편</small></div></div>';
       }).join('') + '</section>';
     });
-    return h;
+    r = (sq(q) ? '<p class="catcnt">검색 결과 ' + nq + '문제</p>' : '') + (r || '<p class="catcnt">검색 결과 없음 — 띄어쓰기 없이, 또는 초성(예: ㅂㄷㅊㅎ)으로도 찾을 수 있습니다.</p>');
+    return only ? r : h + '<div id="catRes">' + r + '</div>';
   }
-  function catRender() { main.innerHTML = catPage(); const s = $('#catSearch'); if (s) s.addEventListener('input', e => { catQ = e.target.value; const p = s.selectionStart; catRender(); const n = $('#catSearch'); n.focus(); n.setSelectionRange(p, p); }); }
+  // 한글 입력 중(조합 중)에 검색칸을 다시 만들면 'ㅂㅜㄷㅡㅇ'처럼 자모가 풀어지므로, 검색칸은 그대로 두고 결과만 바꾼다
+  let catT0 = 0;
+  function catResults() { cancelAnimationFrame(catT0); catT0 = requestAnimationFrame(() => { const R = $('#catRes'); if (R) R.innerHTML = catPage(true); }); }
+  function catRender() {
+    main.innerHTML = catPage(); const s = $('#catSearch'); if (!s) return;
+    s.addEventListener('input', e => { catQ = e.target.value; catResults(); });
+    s.addEventListener('compositionend', e => { catQ = e.target.value; catResults(); });
+  }
   document.addEventListener('click', e => {
     const cq = e.target.closest('[data-catq]'); if (cq) { catQ = cq.dataset.catq; catG = ''; catT = ''; return; }
     const b = e.target.closest('[data-cg],[data-ct]'); if (!b || printMode !== '#cat') return;
