@@ -515,7 +515,7 @@
     else if (p[0] === 'gen') genPage(p[1] ? decodeURIComponent(p[1]) : '');
     else home();
   }
-  window.AIM = { render, ctx: null, pre: '', search, docs };
+  window.AIM = { render, ctx: null, pre: '', search, docs, llm, hasKey, pjson, PG, gOf, provName: () => provName(cfg()) };
 
   document.addEventListener('click', async e => {
     const t = e.target, c = t.closest('[id],[data-aiq],[data-grkey],[data-grdel],[data-gendel],[data-mydel],[data-cite],[data-fab],[data-pali],[data-askk]');

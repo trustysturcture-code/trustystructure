@@ -108,7 +108,7 @@
     }).catch(() => {});
   }
   // 오닉스 앱 1.0(사진 선택 창 없음) → 새 앱 받기 안내. github.com 링크는 앱이 외부 브라우저로 열어 내려받게 됨
-  if (/AmgiMasterApp\/1\.0\b/.test(navigator.userAgent)) updateBanner('📲 새 앱(1.1)이 나왔습니다. AI 채점에서 답안 사진을 올리려면 한 번 새로 설치하세요. 학습 기록은 그대로 남습니다. <a class="btn p" href="https://github.com/trustysturcture-code/trustystructure/raw/main/amgi.apk">새 앱 받기</a> <small>(받은 뒤 알림이나 파일 관리자 → Download → amgi.apk 를 누르세요)</small>');
+  if (/AmgiMasterApp\/1\.[01]\b/.test(navigator.userAgent)) updateBanner('📲 새 앱(1.2)이 나왔습니다. 🎧 음성 듣기와 AI 채점 사진 올리기를 쓰려면 한 번 새로 설치하세요. 학습 기록은 그대로 남습니다. <a class="btn p" href="https://github.com/trustysturcture-code/trustystructure/raw/main/amgi.apk">새 앱 받기</a> <small>(받은 뒤 알림이나 파일 관리자 → Download → amgi.apk 를 누르세요)</small>');
   function esc0(t) { return String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); }
   const main = $('#main');
   const LS = {
@@ -602,6 +602,7 @@
 
   // ---------- tabs ----------
   const views = {
+    listen() { if (window.LSN) window.LSN.view(); else wrView(); },
     read() {
       const x = cur(); if (!x) return main.innerHTML = '<div class="panel">데이터가 없습니다.</div>';
       const bar = `<div class="cz-bar"><b>합격답안</b><button class="btn ${readMode === 'sum' ? 'p' : ''}" data-rm="sum">📄 요약</button><button class="btn ${readMode === 'det' ? 'p' : ''}" data-rm="det">📚 디테일</button><span style="flex:1"></span><span class="kbd-hint">Space 다음 · Shift+Space 이전</span></div>`;
@@ -779,7 +780,8 @@
     // 화면이 다 그려진 뒤 다시 맞춤 (그 사이 스크롤 저장은 잠시 멈춤)
     posHold = Date.now() + 900; window.scrollTo(0, p || 0);
     if (p) [120, 450].forEach(ms => setTimeout(() => { if (state.tab === tab) window.scrollTo(0, p); }, ms));
-    if (['read', 'cloze', 'd1', 'ans', 'pen', 'simple', 'wr'].includes(tab)) pushRecent();
+    if (['read', 'cloze', 'd1', 'ans', 'pen', 'simple', 'wr', 'listen'].includes(tab)) pushRecent();
+    if (tab !== 'listen' && window.LSN) window.LSN.stop();
   }
   // ---------- 학습 위치 기억: 문항·탭별 스크롤 + 최근 학습 + ⭐ 표시 (세트 공통 저장) ----------
   const LSG = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
@@ -822,7 +824,7 @@
   function isStar(x) { return !!LSG.get('amg_star', {})[starKey(x)]; }
   function toggleStar() { const x = cur(); if (!x) return; const S = LSG.get('amg_star', {}); const k = starKey(x); if (S[k]) delete S[k]; else S[k] = { set: SET, no: x.no, title: x.title, t: Date.now() }; LSG.set('amg_star', S); renderList(); markList(); const b = document.querySelector('#starBtn'); if (b) b.textContent = S[k] ? '★' : '☆'; }
   let lastOpenT = 0, posHold = 0;
-  function open(no) { const now = Date.now(); if (now - lastOpenT < 220) return; lastOpenT = now; POS[SET + ':' + state.tab + ':' + state.cur] = Math.round(window.scrollY); LSG.set('amg_pos', POS); state.cur = +no; LS.set('amg_cur', state.cur); markList(); $('#side').classList.remove('show'); show(['cloze', 'read', 'd1', 'ans', 'pen', 'simple'].includes(state.tab) ? state.tab : 'read'); }
+  function open(no) { const now = Date.now(); if (now - lastOpenT < 220) return; lastOpenT = now; POS[SET + ':' + state.tab + ':' + state.cur] = Math.round(window.scrollY); LSG.set('amg_pos', POS); state.cur = +no; LS.set('amg_cur', state.cur); markList(); $('#side').classList.remove('show'); show(['cloze', 'read', 'd1', 'ans', 'pen', 'simple', 'listen'].includes(state.tab) ? state.tab : 'read'); }
 
   let lastTapEl = null, lastTapT = 0;
   document.addEventListener('click', e => {
@@ -833,14 +835,14 @@
     if (t.closest('.viewer')) return;
     if (t.dataset && t.dataset.pen) return penAction(t.dataset.pen);
     if (t.dataset && t.dataset.gotab) return show(t.dataset.gotab);
-    if (t.dataset && t.dataset.goset) { const [gs, gn, gt] = t.dataset.goset.split(':'); if (printMode) { history.replaceState(null, '', location.pathname + location.search); printMode = ''; document.body.classList.remove('allmode', 'catmode', 'aimode'); if (gs === SET) { renderChips(); renderList(); } } return goRecent(gs, +gn, gt || (gs === 'ss' ? state.tab : 'wr')); }
+    const gsEl = t.closest('[data-goset]'); if (gsEl) { const [gs, gn, gt] = gsEl.dataset.goset.split(':'); if (printMode) { history.replaceState(null, '', location.pathname + location.search); printMode = ''; document.body.classList.remove('allmode', 'catmode', 'aimode'); if (window.LSN) window.LSN.stop(); if (gs === SET) { renderChips(); renderList(); } } return goRecent(gs, +gn, gt || (gs === 'ss' ? state.tab : 'wr')); }
     if (t.id === 'starBtn') return toggleStar();
     const rb = t.closest('[data-rset]'); if (rb) return goRecent(rb.dataset.rset, +rb.dataset.rno, rb.dataset.rtab);
     if (t.id === 'resumeBtn') { const r = LSG.get('amg_recent', [])[1] || LSG.get('amg_recent', [])[0]; if (r) return goRecent(r.set, r.no, r.tab); }
     if (t.dataset && t.dataset.pentry) { state.cur = +t.dataset.pentry; LS.set('amg_cur', state.cur); renderList(); return show('pen'); }
     const fsv = t.closest('figure svg, .svgw svg, .asheet .sv svg, .sumv svg');
     if (fsv && !t.closest('.hide') && !t.closest('.penpage')) { const fg = t.closest('figure'); const cap = fg && fg.querySelector('figcaption'); return openViewer(fsv, cap ? cap.textContent : ((document.querySelector('.d1 .figt, .al.h b') || {}).textContent || '')); }
-    const tb = t.closest('#tabs button'); if (tb) return show(tb.dataset.tab);
+    const tb = t.closest('#tabs button'); if (tb) { if (printMode) { history.replaceState(null, '', location.pathname + location.search); printMode = ''; document.body.classList.remove('allmode', 'd1print', 'catmode', 'aimode', 'ansprint'); if (window.LSN) window.LSN.stop(); renderChips(); renderList(); } return show(tb.dataset.tab); } // #ai·#listen 등 전체화면에서 탭을 눌러도 문항 화면으로 돌아옴
     const li = t.closest('.li'); if (li) return open(li.dataset.no);
     const ch = t.closest('#catChips button'); if (ch) { if (ch.dataset.typ) state.typ = ch.dataset.typ; else state.cat = ch.dataset.c; renderChips(); renderList(); return; }
     const go = t.closest('[data-go]'); if (go && go.dataset.go) return open(go.dataset.go);
@@ -1002,6 +1004,7 @@
   function route() {
     const h = location.hash;
     document.body.classList.remove('allmode', 'd1print', 'catmode', 'aimode');
+    if (window.LSN) window.LSN.stop();
     if (h === '#d1') {
       printMode = h; document.body.classList.add('allmode', 'd1print');
       main.innerHTML = printBar(`디테일원 도해 답안지 전체본 (${Q.length}문항)`, ONLINE ? '72문항을 한 번에 넘겨보는 화면입니다. 인쇄는 PC 프로그램(index.html#d1) 또는 만들어 둔 PDF로 하세요.' : '아래 버튼 또는 Ctrl+P → 대상 "PDF로 저장", 용지 A4 세로, 배경 그래픽 체크. 문항이 쪽 경계에서 잘리지 않게 배치됩니다.') +
@@ -1013,6 +1016,8 @@
       fitAns(main); zoomAns();
     } else if (h === '#cat') {
       printMode = h; document.body.classList.add('allmode', 'catmode'); catRender();
+    } else if (h.indexOf('#listen') === 0 && window.LSN) {
+      printMode = h; document.body.classList.add('allmode', 'aimode'); window.LSN.page(h);
     } else if (h.indexOf('#ai') === 0 && window.AIM) {
       printMode = h; document.body.classList.add('allmode', 'aimode'); window.AIM.render(h);
     } else if (h === '#all') {
@@ -1027,7 +1032,7 @@
   }
   window.addEventListener('hashchange', route);
   // AI 모듈(ai.js)에서 쓰는 연결 고리: 현재 세트·문항, 문항 이동
-  window.AMG = { SET, SETS, SETN, get cur() { return cur(); }, Q, fmt, plain, esc, route, isPrint: () => !!printMode };
+  window.AMG = { SET, SETS, SETN, get cur() { return cur(); }, get tab() { return state.tab; }, Q, fmt, plain, esc, route, isPrint: () => !!printMode, wrCard, open, filtered, goRecent, navBtns, isMO };
   // 다크모드여도 인쇄는 흰 종이·검은 글씨로
   let thBeforePrint = null;
   window.addEventListener('beforeprint', () => { thBeforePrint = document.documentElement.dataset.theme || ''; document.documentElement.dataset.theme = 'light'; });
