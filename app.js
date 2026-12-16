@@ -831,7 +831,7 @@
     if (t.closest('.viewer')) return;
     if (t.dataset && t.dataset.pen) return penAction(t.dataset.pen);
     if (t.dataset && t.dataset.gotab) return show(t.dataset.gotab);
-    if (t.dataset && t.dataset.goset) { const [gs, gn] = t.dataset.goset.split(':'); if (printMode) { history.replaceState(null, '', location.pathname + location.search); printMode = ''; document.body.classList.remove('allmode', 'catmode'); if (gs === SET) { renderChips(); renderList(); } } return goRecent(gs, +gn, gs === 'ss' ? state.tab : 'wr'); }
+    if (t.dataset && t.dataset.goset) { const [gs, gn, gt] = t.dataset.goset.split(':'); if (printMode) { history.replaceState(null, '', location.pathname + location.search); printMode = ''; document.body.classList.remove('allmode', 'catmode', 'aimode'); if (gs === SET) { renderChips(); renderList(); } } return goRecent(gs, +gn, gt || (gs === 'ss' ? state.tab : 'wr')); }
     if (t.id === 'starBtn') return toggleStar();
     const rb = t.closest('[data-rset]'); if (rb) return goRecent(rb.dataset.rset, +rb.dataset.rno, rb.dataset.rtab);
     if (t.id === 'resumeBtn') { const r = LSG.get('amg_recent', [])[1] || LSG.get('amg_recent', [])[0]; if (r) return goRecent(r.set, r.no, r.tab); }
@@ -999,7 +999,7 @@
   let printMode = '';
   function route() {
     const h = location.hash;
-    document.body.classList.remove('allmode', 'd1print', 'catmode');
+    document.body.classList.remove('allmode', 'd1print', 'catmode', 'aimode');
     if (h === '#d1') {
       printMode = h; document.body.classList.add('allmode', 'd1print');
       main.innerHTML = printBar(`디테일원 도해 답안지 전체본 (${Q.length}문항)`, ONLINE ? '72문항을 한 번에 넘겨보는 화면입니다. 인쇄는 PC 프로그램(index.html#d1) 또는 만들어 둔 PDF로 하세요.' : '아래 버튼 또는 Ctrl+P → 대상 "PDF로 저장", 용지 A4 세로, 배경 그래픽 체크. 문항이 쪽 경계에서 잘리지 않게 배치됩니다.') +
@@ -1011,6 +1011,8 @@
       fitAns(main); zoomAns();
     } else if (h === '#cat') {
       printMode = h; document.body.classList.add('allmode', 'catmode'); catRender();
+    } else if (h.indexOf('#ai') === 0 && window.AIM) {
+      printMode = h; document.body.classList.add('allmode', 'aimode'); window.AIM.render(h);
     } else if (h === '#all') {
       printMode = h; document.body.classList.add('allmode');
       main.innerHTML = printBar(`${SETS[SET]} 합격자 답안 전체본 (${Q.length}문항)`, ONLINE ? '72문항 합격답안을 한 번에 넘겨보는 화면입니다.' : '아래 버튼 또는 Ctrl+P → "PDF로 저장"하면 문항별 1쪽 답안집이 됩니다.') +
@@ -1022,6 +1024,8 @@
     window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route);
+  // AI 모듈(ai.js)에서 쓰는 연결 고리: 현재 세트·문항, 문항 이동
+  window.AMG = { SET, SETS, SETN, get cur() { return cur(); }, Q, fmt, plain, esc, route, isPrint: () => !!printMode };
   // 다크모드여도 인쇄는 흰 종이·검은 글씨로
   let thBeforePrint = null;
   window.addEventListener('beforeprint', () => { thBeforePrint = document.documentElement.dataset.theme || ''; document.documentElement.dataset.theme = 'light'; });
