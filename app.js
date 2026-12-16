@@ -107,6 +107,8 @@
       if (v.version !== APP_VERSION) updateBanner(`🔔 새 버전 v${esc0(v.version)} 이 있습니다. ${esc0(v.note || '')} <a class="btn p" href="${UPDATE_URL}">온라인 최신판 열기</a>`);
     }).catch(() => {});
   }
+  // 오닉스 앱 1.0(사진 선택 창 없음) → 새 앱 받기 안내. github.com 링크는 앱이 외부 브라우저로 열어 내려받게 됨
+  if (/AmgiMasterApp\/1\.0\b/.test(navigator.userAgent)) updateBanner('📲 새 앱(1.1)이 나왔습니다. AI 채점에서 답안 사진을 올리려면 한 번 새로 설치하세요. 학습 기록은 그대로 남습니다. <a class="btn p" href="https://github.com/trustysturcture-code/trustystructure/raw/main/amgi.apk">새 앱 받기</a> <small>(받은 뒤 알림이나 파일 관리자 → Download → amgi.apk 를 누르세요)</small>');
   function esc0(t) { return String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); }
   const main = $('#main');
   const LS = {
