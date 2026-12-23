@@ -70,7 +70,7 @@
     Object.keys(SS).map(Number).sort((a, b) => a - b).forEach(no => { const w = SS[no]; push('ss', no, w.title, '서술', w.cat, flat(w, [], 0).join(' '), { figT: w.figT || '' }); });
     Object.keys(window.MO || {}).forEach(g => arr(window.MO[g].items).forEach(it => {
       const set = it.no < 1000 ? 'mo' : it.no < 2000 ? 'st' : 'sw';
-      push(set, it.no, it.q, it.term || it.no >= 2000 ? '용어' : '서술', null, flat(it, [], 0).join(' '), { figT: it.figT || '', grp: window.MO[g].title || g, ssno: it.ss });
+      push(set, it.no, it.q, it.term || it.no >= 2000 ? '용어' : '서술', null, flat(it, [], 0).join(' '), { figT: it.figT || '', grp: window.MO[g].title || g, ssno: it.ss, g: it.g && PG.includes(it.g) ? it.g : undefined });
     }));
     LSG.get('amg_mycards', []).forEach(c => push('my', c.id, c.title, c.type || '용어', null, flat(c, [], 0).join(' '), { card: c, g: c.g && PG.includes(c.g) ? c.g : null }));
     D.forEach(d => { if (!d.g) d.g = gOf(null, d.title, d.text.slice(0, 300)); });
